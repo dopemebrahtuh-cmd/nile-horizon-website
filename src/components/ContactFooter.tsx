@@ -46,8 +46,24 @@ export function ContactFooter({
   });
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [returnUrl, setReturnUrl] = useState(
+    'https://www.nilehorizongeneraltrading.com/?sent=1#tenders'
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setReturnUrl(`${window.location.origin}${window.location.pathname}?sent=1#tenders`);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sent') === '1') {
+      setSubmitted(true);
+      window.history.replaceState({}, '', `${window.location.pathname}#tenders`);
+      const footerEl = document.getElementById('tenders');
+      if (footerEl) {
+        footerEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, []);
 
   useEffect(() => {
     if (selectedDiscipline) {
@@ -88,76 +104,19 @@ export function ContactFooter({
     return next;
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (submitting) return;
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    if (submitting) {
+      e.preventDefault();
+      return;
+    }
     const nextErrors = validate();
     setErrors(nextErrors);
-    setSubmitError(null);
-    if (Object.keys(nextErrors).length > 0) return;
-
-    setSubmitting(true);
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 20000);
-
-    try {
-      const formData = new FormData();
-      formData.append('name', form.entityName.trim());
-      formData.append('email', form.executiveEmail.trim());
-      formData.append('phone', form.phone.trim() || 'Not provided');
-      formData.append('discipline', form.discipline);
-      formData.append('message', form.projectScope.trim());
-      formData.append(
-        '_subject',
-        `Callback Request (${form.discipline}) — ${form.entityName.trim()}`
-      );
-      formData.append('_replyto', form.executiveEmail.trim());
-      formData.append('_template', 'table');
-      formData.append('_captcha', 'false');
-      formData.append('_honey', '');
-
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${COMPANY_INFO.email}`,
-        {
-          method: 'POST',
-          headers: {
-            Accept: 'application/json',
-          },
-          body: formData,
-          signal: controller.signal,
-        }
-      );
-
-      const data = await response.json().catch(() => null);
-      const serverMessage =
-        typeof data?.message === 'string' ? data.message : '';
-
-      if (response.ok && (data?.success === 'true' || data?.success === true)) {
-        setSubmitted(true);
-      } else if (serverMessage.toLowerCase().includes('activat')) {
-        setSubmitError(
-          `One-time activation needed: please check ${COMPANY_INFO.email} (including Spam) and click "Activate Form", then submit again.`
-        );
-      } else {
-        setSubmitError(
-          serverMessage ||
-            'Unable to send your message right now. Please try again in a moment.'
-        );
-      }
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') {
-        setSubmitError(
-          'Sending timed out. Please check your connection and tap Submit again.'
-        );
-      } else {
-        setSubmitError(
-          'Network error while sending your message. Please check your connection and try again.'
-        );
-      }
-    } finally {
-      window.clearTimeout(timeoutId);
-      setSubmitting(false);
+    if (Object.keys(nextErrors).length > 0) {
+      e.preventDefault();
+      return;
     }
+    // Allow native browser form POST to FormSubmit (no CORS / preflight errors on mobile)
+    setSubmitting(true);
   };
 
   const handleReset = () => {
@@ -169,7 +128,7 @@ export function ContactFooter({
       projectScope: '',
     });
     setErrors({});
-    setSubmitError(null);
+    setSubmitting(false);
     setSubmitted(false);
   };
 
@@ -204,11 +163,15 @@ export function ContactFooter({
                 Message Sent
               </h3>
               <p className="mt-2.5 text-sm text-slate-200 max-w-md mx-auto leading-relaxed">
-                Thank you, <span className="font-semibold text-white">{form.entityName}</span>.
-                Your inquiry for{' '}
-                <span className="font-semibold text-asher-gold">{form.discipline}</span> has been
-                sent to <span className="text-white">{COMPANY_INFO.email}</span>. Our team will
-                get back to you shortly.
+                Thank you
+                {form.entityName ? (
+                  <>
+                    , <span className="font-semibold text-white">{form.entityName}</span>
+                  </>
+                ) : null}
+                . Your inquiry has been sent to{' '}
+                <span className="text-white">{COMPANY_INFO.email}</span>. Our team will get
+                back to you shortly.
               </p>
               <div className="mt-7 flex items-center justify-center">
                 <button
@@ -221,7 +184,23 @@ export function ContactFooter({
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-7">
+            <form
+              action={`https://formsubmit.co/${COMPANY_INFO.email}`}
+              method="POST"
+              onSubmit={handleSubmit}
+              noValidate
+              className="mt-8 space-y-7"
+            >
+              <input
+                type="hidden"
+                name="_subject"
+                value={`Callback Request (${form.discipline}) — ${form.entityName.trim() || 'Website Inquiry'}`}
+              />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_next" value={returnUrl} />
+              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+
               <div>
                 <label
                   htmlFor="entityName"
@@ -231,7 +210,9 @@ export function ContactFooter({
                 </label>
                 <input
                   id="entityName"
+                  name="name"
                   type="text"
+                  required
                   value={form.entityName}
                   onChange={(e) => {
                     setForm({ ...form, entityName: e.target.value });
@@ -258,7 +239,9 @@ export function ContactFooter({
                 </label>
                 <input
                   id="executiveEmail"
+                  name="email"
                   type="email"
+                  required
                   value={form.executiveEmail}
                   onChange={(e) => {
                     setForm({ ...form, executiveEmail: e.target.value });
@@ -292,6 +275,7 @@ export function ContactFooter({
                   </span>
                   <input
                     id="callbackPhone"
+                    name="phone"
                     type="tel"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -310,6 +294,7 @@ export function ContactFooter({
                 </label>
                 <select
                   id="discipline"
+                  name="discipline"
                   value={form.discipline}
                   onChange={(e) => setForm({ ...form, discipline: e.target.value })}
                   className="w-full bg-transparent border-0 border-b border-slate-300/75 px-0 py-2.5 text-sm sm:text-base text-white focus:outline-none focus:border-asher-gold transition-colors cursor-pointer"
@@ -331,7 +316,9 @@ export function ContactFooter({
                 </label>
                 <textarea
                   id="projectScope"
+                  name="message"
                   rows={3}
+                  required
                   value={form.projectScope}
                   onChange={(e) => {
                     setForm({ ...form, projectScope: e.target.value });
@@ -349,16 +336,6 @@ export function ContactFooter({
                   </p>
                 )}
               </div>
-
-              {submitError && (
-                <div
-                  role="alert"
-                  className="flex items-start gap-2 rounded-md border border-rose-400/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
-                >
-                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" aria-hidden="true" />
-                  <span>{submitError}</span>
-                </div>
-              )}
 
               {/* Exact Asher Power centered clean gold text Submit button */}
               <div className="pt-2 flex justify-center">
