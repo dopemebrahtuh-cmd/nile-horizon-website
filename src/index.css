@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Exact Asher Power deep midnight navy surfaces */
+  --color-asher-navy: #112136;
+  --color-asher-navy-deep: #0c1828;
+  --color-asher-card: #172b44;
+  --color-asher-card-hover: #1d3554;
+  --color-asher-hero-blue: #18649a;
+
+  /* Exact Asher Power burnished amber-gold system */
+  --color-asher-gold: #e3a734;
+  --color-asher-gold-light: #ecb444;
+  --color-asher-gold-deep: #c98322;
+  --color-asher-gold-rule: #ad6c16;
+
+  /* Subtle semantic accents for safety chart / status */
+  --color-nile-blue: #4ea8ee;
+  --color-nile-green: #22c55e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    background-color: #112136;
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Signature Asher Power gold card gradient frame */
+.asher-gold-frame {
+  background: linear-gradient(180deg, #e1a636 0%, #c67f21 100%);
+  box-shadow: 0 14px 32px -12px rgba(4, 10, 20, 0.55);
+}
+
+/* Full-bleed burnished gold editorial band */
+.asher-gold-band {
+  background: linear-gradient(180deg, #c57c22 0%, #dc9b30 55%, #e1a436 100%);
+}
+
+/* Subtle engineering schematic blueprint grid backdrop */
+.asher-blueprint-bg {
+  background-color: #112136;
+  background-image:
+    linear-gradient(to right, rgba(120, 170, 225, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 170, 225, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(120, 170, 225, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 170, 225, 0.025) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

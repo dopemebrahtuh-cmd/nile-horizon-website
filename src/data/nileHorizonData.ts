@@ -1,0 +1,492 @@
+export const SITE_ASSETS = {
+  logo: '/assets/extracted/logo.png',
+  heroEngineer: '/assets/extracted/hero_engineer.jpg',
+  aboutWomanEngineer: '/assets/extracted/about_woman_engineer.jpg',
+  capHvTower: '/assets/extracted/cap_hv_tower.jpg',
+  capSubstation: '/assets/extracted/cap_substation.jpg',
+  capRenewable: '/assets/extracted/cap_renewable.jpg',
+  capAutomation: '/assets/extracted/cap_automation.jpg',
+  capEvCharging: '/assets/extracted/cap_ev_charging.jpg',
+  capHvac: '/assets/extracted/cap_hvac.jpg',
+  valuesHardhat: '/assets/extracted/values_hardhat.jpg',
+  safetyEngineer: '/assets/extracted/safety_engineer.jpg',
+  communitySkyline: '/assets/extracted/community_skyline.jpg',
+  // Subtle hero atmosphere backdrop from earlier generation kept optional
+  heroBackdrop: '/src/assets/images/hero_industrial_power_1796499143180.jpg',
+} as const;
+
+export const COMPANY_INFO = {
+  brandShort: 'NILE HORIZON',
+  brandFull: 'NILE HORIZON GENERAL TRADING PLC',
+  brandTitleCase: 'Nile Horizon General Trading PLC',
+  taglineBanner: 'YOUR VISION, OUR HORIZON. . SAFETY FIRST.',
+  safetyPrefix: 'SAFETY FIRST:',
+  mottoQuoted: '"Your vision, our horizon"',
+  copyrightLine: '"Your vision, our horizon" – Nile Horizon General Trading PLC © 2026.',
+  footerSummary:
+    'Pioneering heavyweight logistics, structural civil engineering supply, and sovereign utility infrastructure across East Africa.',
+  headquartersLabel: 'CORPORATE HEADQUARTERS',
+  headquarters: 'Sheger City, Melka Nono Sub City, Bero Wereda, Ethiopia',
+  tradeRegistration: 'Trade Registration No: ET-MTC-2026-948271',
+  email: 'nilehorizongt@gmail.com',
+  emailSubtext: '24/7 Operations & Emergency Dispatch',
+  phones: [
+    { number: '+251913421883', href: 'tel:+251913421883', desk: 'PROCUREMENT DESK' },
+    { number: '+251913800644', href: 'tel:+251913800644', desk: 'OPERATIONS DESK' },
+    { number: '+251713421883', href: 'tel:+251713421883', desk: 'PROJECTS DESK' },
+  ],
+  complianceTitle: 'ZERO LOST-TIME INJURY TARGET',
+  complianceSub: 'ISO 45001 & ISO 14001 Compliant Operations Grid',
+  credentials: ['GRADE 1 INDUSTRIAL GENERAL TRADING', 'VERIFIED STATE PARTNER'],
+  sovereignReliability: {
+    title: 'SOVEREIGN RELIABILITY',
+    body: 'Fully licensed for pan-African cross-border strategic material transit and industrial equipment procurement.',
+    cta: '24/7 DISPATCH CONTROL',
+  },
+} as const;
+
+export const HERO_CONTENT = {
+  headlineLead: 'A Leader in',
+  headlineAccent: 'Mechanical & Electrical',
+  headlineTail: 'Construction, Industrial Infrastructure, and Energy Services',
+  description:
+    'NILE HORIZON GENERAL TRADING PLC is a leader in mechanical and electrical construction, industrial and energy infrastructure, and building services. Our companies build, power, service, and protect the sophisticated and dynamic systems that create facility environments — from electrical grid infrastructure to high-performance mechanical systems.',
+  primaryCta: 'EXPLORE OUR CAPABILITIES',
+  secondaryCta: 'VIEW SAFETY CHART',
+  stats: [
+    {
+      id: 'companies',
+      value: '100+',
+      title: 'Operating Companies',
+      description: 'Coordinated multi-disciplinary network spanning East Africa & beyond.',
+      accent: 'blue' as const,
+    },
+    {
+      id: 'incident-rate',
+      value: '52%',
+      title: 'Lower Incident Rate',
+      description: 'Consistently below nationwide industrial benchmark standards.',
+      accent: 'gold' as const,
+    },
+    {
+      id: 'zero-injuries',
+      value: 'Zero Injuries Commitment',
+      title: 'Target: Continuous Zero Lost-Time',
+      description: 'NATIONAL FOOTPRINT',
+      accent: 'green' as const,
+    },
+  ],
+} as const;
+
+export const ABOUT_CONTENT = {
+  kicker: 'ABOUT NILE HORIZON',
+  headlineLead: 'Building Ethiopia’s Future with',
+  headlineAccent: 'Precision and Strength.',
+  paragraphs: [
+    'Nile Horizon General Trading PLC is a trusted partner in modern construction, structural steelwork, and industrial development. Backed by a dedicated team of engineers, project managers, and industry specialists, we bridge the gap between high-grade material supply and world-class project execution. Whether developing commercial complexes or heavy industrial facilities, we are committed to delivering projects on time, within budget, and to the highest standards of safety and quality.',
+    'At Nile Horizon General Trading PLC, we deliver end-to-end construction, industrial infrastructure, and general trading solutions. Combining modern engineering, strict safety standards, and reliable supply chains, we turn ambitious blueprints into lasting landmarks.',
+  ],
+  cta: 'START A CONVERSATION',
+  pillarsKicker: 'WHY CHOOSE US',
+  pillarsHeadingLead: 'Core',
+  pillarsHeadingAccent: 'Pillars',
+  pillarsIntro:
+    'Six disciplines that every Nile Horizon contract draws on — from the first site investigation through to final handover.',
+  pillars: [
+    {
+      number: '01',
+      id: 'modern-construction',
+      title: 'Modern Construction',
+      description:
+        'Commercial complexes and mixed-use developments delivered end-to-end — site establishment, substructure, superstructure and handover under one accountable contract.',
+      accent: 'blue' as const,
+    },
+    {
+      number: '02',
+      id: 'structural-steelwork',
+      title: 'Structural Steelwork',
+      description:
+        'Heavy structural steel fabrication, erection and bolted/welded connection for industrial plants, warehouses and multi-storey frames.',
+      accent: 'gold' as const,
+    },
+    {
+      number: '03',
+      id: 'industrial-development',
+      title: 'Industrial Development',
+      description:
+        'Heavy industrial facilities, utility buildings and process infrastructure engineered for demanding duty and built to the highest safety standard.',
+      accent: 'blue' as const,
+    },
+    {
+      number: '04',
+      id: 'high-grade-material-supply',
+      title: 'High-Grade Material Supply',
+      description:
+        'Verified steel, cement, mechanical and finishing material supply chains that bridge the gap between procurement and site delivery.',
+      accent: 'green' as const,
+    },
+    {
+      number: '05',
+      id: 'engineering-project-management',
+      title: 'Engineering & Project Management',
+      description:
+        'A dedicated team of engineers, project managers and industry specialists planning, coordinating and controlling every phase of the build.',
+      accent: 'gold' as const,
+    },
+    {
+      number: '06',
+      id: 'safety-quality-schedule',
+      title: 'Safety, Quality & Schedule',
+      description:
+        'Zero-injury programmes, open-book quality control and schedules completed on time and within budget — the standard every project is measured against.',
+      accent: 'green' as const,
+    },
+  ],
+} as const;
+
+export type CapabilityFilter = 'all' | 'power' | 'clean' | 'systems';
+
+export interface CapabilityCard {
+  id: string;
+  filterGroup: Exclude<CapabilityFilter, 'all'>;
+  tag: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  disciplineOption: string;
+  image: string;
+  imageAlt: string;
+}
+
+export const CAPABILITIES_CONTENT = {
+  kicker: 'COMPREHENSIVE CAPABILITIES',
+  headlineLead: 'Sovereign & Enterprise',
+  headlineAccent: 'Infrastructure Services',
+  intro:
+    "You'll find NILE HORIZON GENERAL TRADING PLC companies at work in virtually every sector of the economy for both commercial and public sector clients. They build, power, service, and protect the sophisticated and dynamic systems that create facility environments, from electrical and lighting infrastructure to mechanical and HVAC equipment to security, fire protection, and much more.",
+  quote:
+    'Every structure we build and every system we wire is driven by uncompromising safety, technical excellence, and integrity.',
+  actions: [
+    { id: 'build', title: 'Build', subtitle: 'Deliver reliable infrastructure' },
+    { id: 'power', title: 'Power', subtitle: 'Keep critical systems running' },
+    { id: 'service', title: 'Service', subtitle: 'Maintain for long-term performance' },
+    { id: 'protect', title: 'Protect', subtitle: 'People, assets, and the environment' },
+  ],
+  cards: [
+    {
+      id: 'hv-infrastructure',
+      filterGroup: 'power',
+      tag: 'HV INFRASTRUCTURE',
+      title: 'Electrical & High Voltage Infrastructure',
+      description:
+        'Turnkey overhead transmission corridors, pylon grid erection, live-line maintenance, and heavy industrial distribution spanning regional interconnections.',
+      ctaLabel: 'GRID SPECIFICATION GRADE 1',
+      disciplineOption: 'Electrical Grid & High Voltage',
+      image: SITE_ASSETS.capHvTower,
+      imageAlt: 'High-voltage steel transmission tower and overhead grid insulators',
+    },
+    {
+      id: 'substations',
+      filterGroup: 'power',
+      tag: 'SUBSTATIONS',
+      title: 'Mechanical, Transformers & Substation Power',
+      description:
+        'Civil substation bases, heavy oil-immersed step-up step-down transformer integration, busbar installations, and thermal testing under load.',
+      ctaLabel: 'STATION POWER & BUSBAR SYSTEMS',
+      disciplineOption: 'Mechanical, Transformers & Substation Power',
+      image: SITE_ASSETS.capSubstation,
+      imageAlt: 'Heavy oil-immersed power transformer inside a utility substation',
+    },
+    {
+      id: 'clean-generation',
+      filterGroup: 'clean',
+      tag: 'CLEAN GENERATION',
+      title: 'Renewable Energy & Green Grid Systems',
+      description:
+        'Multi-megawatt solar photovoltaic farms, wind turbine interconnection corridors, and hybrid battery energy storage solutions (BESS).',
+      ctaLabel: 'UTILITY RENEWABLE INTEGRATION',
+      disciplineOption: 'Renewable Energy & Green Grid Systems',
+      image: SITE_ASSETS.capRenewable,
+      imageAlt: 'Utility solar photovoltaic panels and wind turbines on green hills',
+    },
+    {
+      id: 'automation',
+      filterGroup: 'systems',
+      tag: 'AUTOMATION',
+      title: 'Switchgear, Building Automation & Control Panels',
+      description:
+        'Low-to-medium voltage switchgear rooms, programmable logic controllers (PLCs), relay racks, and automated facility supervisory telemetry.',
+      ctaLabel: 'SCADA & REDUNDANT LOGIC',
+      disciplineOption: 'Switchgear, Building Automation & Control Panels',
+      image: SITE_ASSETS.capAutomation,
+      imageAlt: 'DIN-rail industrial circuit breakers and control panel wiring',
+    },
+    {
+      id: 'fleet-mobility',
+      filterGroup: 'clean',
+      tag: 'FLEET MOBILITY',
+      title: 'Modern Fleet EV Charging & Energy Hubs',
+      description:
+        'High-capacity DC fast-charging distribution networks, public sector bus transit electrification hubs, and automated load balancing depots.',
+      ctaLabel: 'ULTRA-FAST MEGAWATT CHARGING',
+      disciplineOption: 'Modern Fleet EV Charging & Energy Hubs',
+      image: SITE_ASSETS.capEvCharging,
+      imageAlt: 'Electric vehicle plugged into a modern DC fast-charging station',
+    },
+    {
+      id: 'mechanical-plants',
+      filterGroup: 'systems',
+      tag: 'MECHANICAL PLANTS',
+      title: 'Commercial HVAC & Air Handling Solutions',
+      description:
+        'Chilled-water central plants, precision hospital clean-room air conditioning, high-volume rooftop units, and building management integration.',
+      ctaLabel: 'CRITICAL CLIMATE CONTROL',
+      disciplineOption: 'Commercial HVAC & Air Handling Solutions',
+      image: SITE_ASSETS.capHvac,
+      imageAlt: 'Technicians installing commercial rooftop HVAC ducting and condenser units',
+    },
+  ] as CapabilityCard[],
+} as const;
+
+export const VALUES_CONTENT = {
+  kicker: 'GUIDING PRINCIPLES',
+  headlineLead: 'Our',
+  headlineAccent: 'Values',
+  intro:
+    "Here at NILE HORIZON GENERAL TRADING PLC, we're driven by values. We use them as a metric, a guideline, a way to ensure that each activity we engage in is aligned with the principles we believe in. We bring our best to our organization everyday, and our values speak to that commitment.",
+  pillars: [
+    {
+      id: 'mission-first',
+      tag: 'OPERATIONAL DISCIPLINE',
+      title: 'MISSION FIRST',
+      subtitle:
+        'Every infrastructure contract demands absolute execution fidelity, statutory compliance, and rigorous engineering stewardship.',
+      footerLabel: 'PILLAR 01 / NILE GOVERNANCE',
+      footerCta: 'ZERO DEVIATIONS',
+      tone: 'blue' as const,
+      items: [
+        {
+          title: 'INTEGRITY',
+          description:
+            'In everything we do. We hold ourselves to uncompromising ethical metrics in government tendering, materials sourcing, and contract delivery.',
+        },
+        {
+          title: 'DISCIPLINE',
+          description:
+            'Execution with precision, efficiency, competence and professionalism. From high-voltage wire stringing to critical mechanical installations.',
+        },
+        {
+          title: 'TRANSPARENCY',
+          description:
+            'Sharing information to facilitate better communication. Open-book project milestones, telemetry sharing, and transparent risk assessments.',
+        },
+      ],
+    },
+    {
+      id: 'people-always',
+      tag: 'HUMAN CENTRICITY',
+      title: 'PEOPLE ALWAYS',
+      subtitle:
+        "Our craftspeople, field engineers, and partner communities form the indestructible core of Nile Horizon's operational success.",
+      footerLabel: 'PILLAR 02 / NILE GOVERNANCE',
+      footerCta: '100% PROTECTED WORKFORCE',
+      tone: 'gold' as const,
+      items: [
+        {
+          title: 'MUTUAL RESPECT AND TRUST',
+          description:
+            'Treating people with dignity and consideration and encouraging openness and cooperation across all organizational levels.',
+        },
+        {
+          title: 'COMMITMENT TO SAFETY',
+          description:
+            'Zero injuries is always the goal. Non-negotiable stop-work authority granted to every single individual on every active jobsite.',
+        },
+        {
+          title: 'TEAMWORK',
+          description:
+            'Working together to develop and unleash our full potential to achieve exceptional results for our customers and shareholders.',
+        },
+      ],
+    },
+  ],
+} as const;
+
+export const GOLDEN_TRIAD_CONTENT = {
+  kicker: 'THE GOLDEN TRIAD',
+  headline: 'SAFETY, QUALITY & PRODUCTIVITY INTEGRATED',
+  intro:
+    'NILE HORIZON GENERAL TRADING PLC and its approximately 100 operating companies believe that only by integrating safety, quality, and productivity can we provide the high-quality services expected of us. Striving for an injury-free environment is a company-wide core value.',
+  indexCard: {
+    label: 'SAFETY PERFORMANCE INDEX',
+    metric: '-52%',
+    caption: 'Lower Than National Industry Benchmark',
+    badge: 'RECOGNIZED BY LEADING INSURERS AS STANDARD-BETTER',
+  },
+  campaign: {
+    label: 'OFFICIAL SAFETY CAMPAIGN DIRECTIVES',
+    headlineLead: 'BE VIGILANT! WHILE YOU WORK,',
+    headlineAccent: 'INJURIES LURK.',
+    warningTitle: "ACCIDENTS DON'T ANNOUNCE. THEY POUNCE.",
+    warningBody:
+      "They're hiding. Waiting. Hoping you'll lose focus, slip up or take a shortcut. Accidents don't announce. They pounce.",
+    goalTitle: 'ZERO INJURIES IS ALWAYS THE GOAL.',
+    goalBody:
+      'Every jobsite undergoes daily pre-task hazard analysis (PTHA), mandatory arc-flash inspections, high-angle harness checks, and lockout/tagout protocol verification before power or mechanical tooling activates.',
+  },
+  steps: [
+    {
+      id: 'safety-first',
+      title: '1. SAFETY FIRST',
+      body: 'Intense focus on good work practice to reduce inherent risk and prevent risky behavior. Good performance reinforced by our ongoing Be Vigilant! program.',
+      cta: 'BEHAVIORAL SAFETY PROTOCOL',
+      accent: 'gold' as const,
+    },
+    {
+      id: 'quality-control',
+      title: '2. QUALITY CONTROL',
+      body: '"Productivity Plus Program" – sharing vetted products and processes across ~100 operating companies, distributing publications with safety, quality, investment, and payback criteria.',
+      cta: 'PRODUCTIVITY PLUS PROGRAM',
+      accent: 'blue' as const,
+    },
+    {
+      id: 'true-productivity',
+      title: '3. TRUE PRODUCTIVITY',
+      body: "Not about shortcuts – it's about creating the right conditions for schedules and plans to be completed on time or with time advantage. Pre-planning, setup, deploying trained workers with the right tools, and correct supervision.",
+      cta: 'PRECISION LOGISTICS & PLANNING',
+      accent: 'green' as const,
+    },
+  ],
+  synthesis: {
+    label: 'CONTRACTOR VALUE SYNTHESIS',
+    body: 'The integration of safety, quality and productivity has successfully reduced injuries and injury costs while improving quality and productivity. This makes NILE HORIZON GENERAL TRADING PLC one of the safest and most efficient specialty contractors — and the right choice for your next commercial construction and facilities services project.',
+    cta: 'VERIFY SAFETY METRICS',
+  },
+  chartYears: [
+    { year: '2022', national: 3.1, nileHorizon: 1.72 },
+    { year: '2023', national: 3.0, nileHorizon: 1.56 },
+    { year: '2024', national: 2.9, nileHorizon: 1.44 },
+    { year: '2025', national: 2.85, nileHorizon: 1.38 },
+    { year: '2026', national: 2.8, nileHorizon: 1.34 },
+  ],
+} as const;
+
+export const AFFILIATIONS_CONTENT = {
+  kicker: 'INSTITUTIONAL RECOGNITION',
+  headlineLead: 'AFFILIATION & PROFESSIONAL',
+  headlineAccent: 'ACCREDITATIONS',
+  intro:
+    'NILE HORIZON GENERAL TRADING PLC companies are affiliated with a number of commercial construction, mechanical, electrical, facilities management, building commissioning, HVAC, life safety, and energy service associations.',
+  items: [
+    { code: 'IEEE', name: 'Power & Energy', tone: 'blue' as const },
+    { code: 'NECA', name: 'National Electrical Contractors', tone: 'gold' as const },
+    { code: 'ASHRAE', name: 'HVAC & Refrigeration', tone: 'blue' as const },
+    { code: 'NFPA', name: 'Fire Protection', tone: 'gold' as const },
+    { code: 'USGBC', name: 'LEED Certified Grid', tone: 'green' as const },
+    { code: 'ISO', name: '9001 / 45001', tone: 'gold' as const },
+  ],
+} as const;
+
+export const COMMUNITY_CONTENT = {
+  kicker: 'CORPORATE STEWARDSHIP',
+  headlineLead: 'COMMUNITIES FOR A CAUSE:',
+  headlineAccent: 'TOUCHING LIVES',
+  headlineTail: 'BEYOND CONSTRUCTION',
+  intro:
+    "NILE HORIZON GENERAL TRADING PLC's long history of corporate responsibility is built on a commitment to touch the lives of people in meaningful ways. In the communities in which we work, NILE HORIZON GENERAL TRADING PLC companies believe in getting involved. You'll find our employees engaging in a variety of charitable causes, community outreach programs, and other philanthropic activities in their local markets.",
+  cards: [
+    {
+      id: 'stem',
+      metric: '2,400+',
+      title: 'YOUTH STEM & TRADES APPRENTICESHIPS',
+      body: 'Funding electrical lineman academies, high-voltage technical labs, and mechanical vocational apprenticeships that prepare regional talent for well-compensated industrial careers.',
+      cta: 'SPONSORED LINEMAN ACADEMIES',
+      accent: 'blue' as const,
+    },
+    {
+      id: 'disaster-relief',
+      metric: '100+',
+      title: 'LOCAL DISASTER RELIEF & ENERGY RESILIENCE',
+      body: 'Emergency rapid deployment of utility transformers, mobile microgrids, and humanitarian drinking water pumping infrastructure following climate and weather emergencies.',
+      cta: 'CRITICAL EMERGENCY GRID RESPONSE',
+      accent: 'gold' as const,
+    },
+    {
+      id: 'environment',
+      metric: '50,000+',
+      title: 'ENVIRONMENTAL STEWARDSHIP & URBAN GREENING',
+      body: 'Aggressive carbon offset restoration, native watershed protection along major transmission right-of-ways, and over 50,000 cumulative employee volunteer hours.',
+      cta: 'ACTIVE VOLUNTEER COMMUNITY HOURS',
+      accent: 'green' as const,
+    },
+  ],
+} as const;
+
+export const TENDER_PORTAL_CONTENT = {
+  kicker: 'PROCUREMENT & TENDER PORTAL',
+  headlineLead: 'PARTNER WITH NILE HORIZON FOR YOUR',
+  headlineAccent: 'NEXT AMBITIOUS PROJECT',
+  intro:
+    'Engage our master estimating and project engineering divisions for sovereign utilities, commercial megaprojects, and multi-facility industrial modernization.',
+  primaryCta: 'REQUEST PROJECT CONSULTATION',
+  secondaryCta: 'DOWNLOAD SAFETY & CAPABILITIES BROCHURE',
+  formTitle: 'EXPEDITED INQUIRY',
+  responseLabel: 'LEVEL 1 RESPONSE',
+  disciplines: [
+    'Electrical Grid & High Voltage',
+    'Mechanical, Transformers & Substation Power',
+    'Renewable Energy & Green Grid Systems',
+    'Switchgear, Building Automation & Control Panels',
+    'Modern Fleet EV Charging & Energy Hubs',
+    'Commercial HVAC & Air Handling Solutions',
+    'Modern Construction & Structural Steelwork',
+    'High-Grade Material Supply & General Trading',
+  ],
+  submitCta: 'SUBMIT TO TECHNICAL DESK',
+} as const;
+
+export const CONTACT_SECTION_CONTENT = {
+  kicker: 'CONTACT US',
+  headlineLead: 'Reach the desk that',
+  headlineAccent: 'delivers',
+  intro:
+    'Call, email or write to the Nile Horizon head office — our estimating and project engineering divisions respond to every enquiry, from a single service call to a multi-site capital programme.',
+} as const;
+
+export const FOOTER_NAV = {
+  enterpriseTitle: 'ENTERPRISE',
+  enterpriseLinks: [
+    { label: 'About Nile Horizon', href: '#about' },
+    { label: 'Core Values & Governance', href: '#values' },
+    { label: 'Strategic Consortiums', href: '#affiliations' },
+    { label: 'QHSE Standards', href: '#safety' },
+  ],
+  operationsTitle: 'OPERATIONS',
+  operationsLinks: [
+    { label: 'Delivered Projects', href: '#projects' },
+    { label: 'Capacity & Productivity', href: '#productivity' },
+    { label: 'Community & ESG Impact', href: '#community' },
+    { label: 'Tenders & Proposals', href: '#tenders' },
+    { label: 'Supply Chain Verification', href: '#pillars' },
+  ],
+  legalLinks: [
+    {
+      id: 'legal',
+      label: 'Legal & Compliance',
+      title: 'Legal & Compliance',
+      body: 'Nile Horizon General Trading PLC operates under Ethiopian Trade Registration No: ET-MTC-2026-948271 and holds Grade 1 Industrial General Trading status. All commercial contracts, sovereign utility tenders, and cross-border material logistics adhere strictly to applicable national statutes, ISO 9001, ISO 45001, and ISO 14001 compliance grids.',
+    },
+    {
+      id: 'anti-bribery',
+      label: 'Anti-Bribery Policy',
+      title: 'Anti-Bribery & Ethical Tendering Policy',
+      body: 'In accordance with our Integrity pillar, Nile Horizon General Trading PLC maintains a zero-tolerance policy toward bribery, facilitation payments, bid rigging, and undisclosed conflicts of interest across government tendering, materials sourcing, and subcontract delivery. Open-book project milestones and transparent risk assessments apply to every contract.',
+    },
+    {
+      id: 'ethics',
+      label: 'Ethics Hotline',
+      title: 'Confidential Ethics & Stop-Work Hotline',
+      body: 'Every employee, subcontractor, supplier, and client representative holds non-negotiable stop-work authority and confidential access to our governance desk. Report safety hazards, compliance concerns, or ethical matters 24/7 via nilehorizongt@gmail.com or directly through our Operations Desk at +251913800644.',
+    },
+  ],
+} as const;

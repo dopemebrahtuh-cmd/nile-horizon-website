@@ -1,0 +1,6 @@
+{
+  "name": "Nile Horizon General Trading PLC",
+  "description": "Industrial infrastructure, mechanical and electrical construction, structural steelwork, and verified material procurement across Ethiopia and East Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
