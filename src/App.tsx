@@ -199,6 +199,7 @@ export default function App() {
                 onBackHome={() => handleNavigate('home')}
               />
               <AffiliationsCommunitySection
+                hideAffiliationsHeader
                 onOpenInquiry={(topic) => scrollToTenders(undefined, topic)}
               />
             </>

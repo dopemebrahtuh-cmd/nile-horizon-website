@@ -1,10 +1,10 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import {
   AlertCircle,
-  ArrowUpRight,
   CheckCircle2,
   ChevronDown,
   Globe,
+  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -45,6 +45,8 @@ export function ContactFooter({
     projectScope: '',
   });
   const [errors, setErrors] = useState<InquiryErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -86,12 +88,54 @@ export function ContactFooter({
     return next;
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
     const nextErrors = validate();
     setErrors(nextErrors);
+    setSubmitError(null);
     if (Object.keys(nextErrors).length > 0) return;
-    setSubmitted(true);
+
+    setSubmitting(true);
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(COMPANY_INFO.email)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: form.entityName.trim(),
+            email: form.executiveEmail.trim(),
+            phone: form.phone.trim() || 'Not provided',
+            discipline: form.discipline,
+            message: form.projectScope.trim(),
+            _subject: `Callback Request (${form.discipline}) — ${form.entityName.trim()}`,
+            _replyto: form.executiveEmail.trim(),
+            _template: 'table',
+            _captcha: 'false',
+            _honey: '',
+          }),
+        }
+      );
+
+      const data = await response.json().catch(() => null);
+      if (response.ok && (data?.success === 'true' || data?.success === true)) {
+        setSubmitted(true);
+      } else {
+        setSubmitError(
+          'Unable to send your message right now. Please try again in a moment.'
+        );
+      }
+    } catch {
+      setSubmitError(
+        'Network error while sending your message. Please check your connection and try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -103,6 +147,7 @@ export function ContactFooter({
       projectScope: '',
     });
     setErrors({});
+    setSubmitError(null);
     setSubmitted(false);
   };
 
@@ -134,31 +179,20 @@ export function ContactFooter({
                 aria-hidden="true"
               />
               <h3 className="mt-4 font-display text-2xl font-bold text-asher-gold">
-                Submitted to Technical Desk
+                Message Sent
               </h3>
               <p className="mt-2.5 text-sm text-slate-200 max-w-md mx-auto leading-relaxed">
                 Thank you, <span className="font-semibold text-white">{form.entityName}</span>.
                 Your inquiry for{' '}
-                <span className="font-semibold text-asher-gold">{form.discipline}</span> is
-                ready to dispatch to{' '}
-                <span className="text-white">{COMPANY_INFO.email}</span>.
+                <span className="font-semibold text-asher-gold">{form.discipline}</span> has been
+                sent to <span className="text-white">{COMPANY_INFO.email}</span>. Our team will
+                get back to you shortly.
               </p>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
-                    `Callback Request (${form.discipline}) — ${form.entityName}`
-                  )}&body=${encodeURIComponent(
-                    `Entity / Authority Name: ${form.entityName}\nEmail: ${form.executiveEmail}\nPhone: ${form.phone || 'Not provided'}\nInfrastructure Discipline: ${form.discipline}\n\nMessage / Project Scope:\n${form.projectScope}`
-                  )}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors"
-                >
-                  <span>Send via Email App</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+              <div className="mt-7 flex items-center justify-center">
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-5 py-3 text-sm font-semibold text-asher-gold border border-asher-gold/60 hover:bg-asher-gold/10 rounded-md transition-colors cursor-pointer"
+                  className="px-6 py-3 text-sm font-semibold text-asher-gold border border-asher-gold/60 hover:bg-asher-gold/10 rounded-md transition-colors cursor-pointer"
                 >
                   New Request
                 </button>
@@ -294,13 +328,31 @@ export function ContactFooter({
                 )}
               </div>
 
+              {submitError && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2 rounded-md border border-rose-400/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
+                >
+                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" aria-hidden="true" />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
               {/* Exact Asher Power centered clean gold text Submit button */}
               <div className="pt-2 flex justify-center">
                 <button
                   type="submit"
-                  className="px-10 py-3 text-lg font-normal text-asher-gold hover:text-white underline-offset-8 hover:underline decoration-asher-gold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-asher-gold rounded-md"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 px-10 py-3 text-lg font-normal text-asher-gold hover:text-white underline-offset-8 hover:underline decoration-asher-gold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-asher-gold rounded-md"
                 >
-                  Submit
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    'Submit'
+                  )}
                 </button>
               </div>
             </form>

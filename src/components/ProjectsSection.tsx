@@ -80,10 +80,22 @@ export function ProjectsSection({
     return () => window.removeEventListener('keydown', onKey);
   }, [lightboxProject]);
 
+  const constructionSectorIds: ProjectSectorId[] = [
+    'construction-steelwork',
+    'road-civil-works',
+    'tower-telecom-works',
+  ];
+
+  const orderedProjects = [...DELIVERED_PROJECTS].sort((a, b) => {
+    const aIdx = PROJECT_SECTORS.findIndex((s) => s.id === a.sectorId);
+    const bIdx = PROJECT_SECTORS.findIndex((s) => s.id === b.sectorId);
+    return aIdx - bIdx;
+  });
+
   const filteredProjects =
     activeSector === 'all'
-      ? DELIVERED_PROJECTS
-      : DELIVERED_PROJECTS.filter((p) => p.sectorId === activeSector);
+      ? orderedProjects
+      : orderedProjects.filter((p) => p.sectorId === activeSector);
 
   const visibleProjects =
     mode === 'page' || showAllInPreview || activeSector !== 'all'
@@ -253,41 +265,69 @@ export function ProjectsSection({
             <div
               role="tablist"
               aria-label="Filter projects by technical sector"
-              className="flex flex-wrap gap-2.5"
+              className="space-y-4"
             >
-              {PROJECT_SECTORS.map((sector) => {
-                const isActive = activeSector === sector.id;
-                const count = countForSector(sector.id);
-                return (
-                  <button
-                    key={sector.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveSector(sector.id)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-bold rounded-md border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-asher-gold ${
-                      isActive
-                        ? 'bg-asher-gold text-asher-navy border-asher-gold shadow-md'
-                        : 'bg-asher-card text-slate-100 border-white/15 hover:border-asher-gold/70 hover:text-asher-gold'
-                    }`}
-                  >
-                    <SectorIcon
-                      id={sector.id}
-                      className={`h-4 w-4 shrink-0 ${
-                        isActive ? 'text-asher-navy' : 'text-asher-gold'
-                      }`}
-                    />
-                    <span className="whitespace-nowrap">{sector.label}</span>
-                    <span
-                      className={`font-mono text-[11px] tabular-nums ${
-                        isActive ? 'text-asher-navy/80' : 'text-slate-400'
-                      }`}
-                    >
-                      ({count})
-                    </span>
-                  </button>
-                );
-              })}
+              {[
+                {
+                  groupLabel: null as string | null,
+                  sectors: PROJECT_SECTORS.filter((s) => s.id === 'all'),
+                },
+                {
+                  groupLabel: 'Construction Works',
+                  sectors: PROJECT_SECTORS.filter((s) =>
+                    constructionSectorIds.includes(s.id)
+                  ),
+                },
+                {
+                  groupLabel: 'Electromechanical Works',
+                  sectors: PROJECT_SECTORS.filter(
+                    (s) => s.id !== 'all' && !constructionSectorIds.includes(s.id)
+                  ),
+                },
+              ].map((group) => (
+                <div key={group.groupLabel ?? 'all'}>
+                  {group.groupLabel && (
+                    <p className="text-[11px] font-bold tracking-widest uppercase text-asher-gold/90 mb-2">
+                      {group.groupLabel}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-2.5">
+                    {group.sectors.map((sector) => {
+                      const isActive = activeSector === sector.id;
+                      const count = countForSector(sector.id);
+                      return (
+                        <button
+                          key={sector.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => setActiveSector(sector.id)}
+                          className={`inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-bold rounded-md border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-asher-gold ${
+                            isActive
+                              ? 'bg-asher-gold text-asher-navy border-asher-gold shadow-md'
+                              : 'bg-asher-card text-slate-100 border-white/15 hover:border-asher-gold/70 hover:text-asher-gold'
+                          }`}
+                        >
+                          <SectorIcon
+                            id={sector.id}
+                            className={`h-4 w-4 shrink-0 ${
+                              isActive ? 'text-asher-navy' : 'text-asher-gold'
+                            }`}
+                          />
+                          <span className="whitespace-nowrap">{sector.label}</span>
+                          <span
+                            className={`font-mono text-[11px] tabular-nums ${
+                              isActive ? 'text-asher-navy/80' : 'text-slate-400'
+                            }`}
+                          >
+                            ({count})
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 

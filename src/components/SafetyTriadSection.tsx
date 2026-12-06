@@ -13,43 +13,29 @@ export function SafetyTriadSection({
 }: SafetyTriadSectionProps) {
   return (
     <section id="safety" className="bg-asher-navy-deep text-white border-t border-white/10">
-      {/* Upper Golden Triad header & -52% Gold-Framed Index Card */}
-      <div className="mx-auto max-w-[1220px] px-5 sm:px-8 py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
-            <p className="font-display text-xs sm:text-sm font-bold tracking-widest text-white/75 uppercase mb-2">
-              {GOLDEN_TRIAD_CONTENT.kicker}
+      {/* Centered -52% Gold-Framed Safety Index Card */}
+      <div className="mx-auto max-w-[1220px] px-5 sm:px-8 py-14 lg:py-18">
+        <div className="max-w-lg mx-auto">
+          <div className="asher-gold-frame rounded-xl p-4 sm:p-5">
+            <p className="font-display text-center text-sm font-extrabold tracking-wider text-asher-navy uppercase">
+              {GOLDEN_TRIAD_CONTENT.indexCard.label}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-asher-gold text-balance leading-[1.1]">
-              {GOLDEN_TRIAD_CONTENT.headline}
-            </h2>
-            <p className="mt-5 text-base text-slate-200 leading-relaxed max-w-[62ch]">
-              {GOLDEN_TRIAD_CONTENT.intro}
-            </p>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="asher-gold-frame rounded-xl p-4 sm:p-5">
-              <p className="font-display text-center text-sm font-extrabold tracking-wider text-asher-navy uppercase">
-                {GOLDEN_TRIAD_CONTENT.indexCard.label}
+            <div className="my-3 h-px bg-asher-gold-rule/60" aria-hidden="true" />
+            <div className="bg-asher-card rounded-lg p-7 text-center">
+              <div className="flex items-center justify-center gap-3">
+                <span className="inline-flex items-center justify-center h-11 w-11 rounded-md bg-asher-gold/15 text-asher-gold">
+                  <ArrowDown className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <span className="font-mono text-5xl sm:text-6xl font-bold text-asher-gold tabular-nums tracking-tight">
+                  {GOLDEN_TRIAD_CONTENT.indexCard.metric}
+                </span>
+              </div>
+              <p className="mt-3 text-sm text-white">
+                {GOLDEN_TRIAD_CONTENT.indexCard.caption}
               </p>
-              <div className="my-3 h-px bg-asher-gold-rule/60" aria-hidden="true" />
-              <div className="bg-asher-card rounded-lg p-7 text-center">
-                <div className="flex items-center justify-center gap-3">
-                  <span className="inline-flex items-center justify-center h-11 w-11 rounded-md bg-asher-gold/15 text-asher-gold">
-                    <ArrowDown className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-5xl sm:text-6xl font-bold text-asher-gold tabular-nums tracking-tight">
-                    {GOLDEN_TRIAD_CONTENT.indexCard.metric}
-                  </span>
-                </div>
-                <p className="mt-3 text-sm text-white">
-                  {GOLDEN_TRIAD_CONTENT.indexCard.caption}
-                </p>
-                <div className="mt-5 pt-4 border-t border-white/10 inline-flex items-center justify-center gap-2 text-xs font-bold text-asher-gold">
-                  <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{GOLDEN_TRIAD_CONTENT.indexCard.badge}</span>
-                </div>
+              <div className="mt-5 pt-4 border-t border-white/10 inline-flex items-center justify-center gap-2 text-xs font-bold text-asher-gold">
+                <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{GOLDEN_TRIAD_CONTENT.indexCard.badge}</span>
               </div>
             </div>
           </div>

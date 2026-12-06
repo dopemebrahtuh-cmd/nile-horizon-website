@@ -14,39 +14,25 @@ export function ValuesSection({
   return (
     <section
       id="values"
-      className="asher-blueprint-bg border-t border-white/10 py-20 lg:py-28"
+      className="asher-blueprint-bg border-t border-white/10 py-14 lg:py-20"
     >
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-        {/* Header + Real Nile Horizon Hard Hat visual */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-7">
-            <p className="font-display text-xs sm:text-sm font-bold tracking-widest text-white/75 uppercase mb-2">
-              {VALUES_CONTENT.kicker}
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-asher-gold uppercase">
-              {VALUES_CONTENT.headlineLead} {VALUES_CONTENT.headlineAccent}
-            </h2>
-            <p className="mt-5 text-base text-slate-200 leading-relaxed max-w-[60ch]">
-              {VALUES_CONTENT.intro}
-            </p>
-          </div>
-
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="asher-gold-frame rounded-xl p-2.5 w-full max-w-[420px]">
-              <div className="rounded-lg bg-[#161f2b] p-2">
-                <ResilientImage
-                  src={SITE_ASSETS.valuesHardhat}
-                  alt="White Nile Horizon safety hard hat resting in front of an industrial steel plant"
-                  fallbackLabel="Nile Horizon Safety & Values"
-                  className="w-full h-auto rounded-md object-contain"
-                />
-              </div>
+        {/* Real Nile Horizon Hard Hat visual */}
+        <div className="flex justify-center">
+          <div className="asher-gold-frame rounded-xl p-2.5 w-full max-w-[460px]">
+            <div className="rounded-lg bg-[#161f2b] p-2">
+              <ResilientImage
+                src={SITE_ASSETS.valuesHardhat}
+                alt="White Nile Horizon safety hard hat resting in front of an industrial steel plant"
+                fallbackLabel="Nile Horizon Safety & Values"
+                className="w-full h-auto rounded-md object-contain"
+              />
             </div>
           </div>
         </div>
 
         {/* Two Value Pillars modeled directly on Asher Power's iconic Gold-Framed Value Cards */}
-        <div className="mt-16 space-y-16">
+        <div className="mt-14 space-y-16">
           {VALUES_CONTENT.pillars.map((pillar) => {
             const isMission = pillar.id === 'mission-first';
             return (

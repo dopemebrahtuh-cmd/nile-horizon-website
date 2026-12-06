@@ -48,7 +48,24 @@ export const PROJECTS_PAGE_CONTENT = {
 } as const;
 
 export const PROJECT_SECTORS: ProjectSector[] = [
-  { id: 'all', label: 'All Works', disciplineOption: 'High-Voltage Transmission & Grid Engineering' },
+  { id: 'all', label: 'All Works', disciplineOption: 'Industrial & Commercial Power Construction' },
+  // 1. Construction Works
+  {
+    id: 'construction-steelwork',
+    label: 'Construction & Steelwork',
+    disciplineOption: 'Industrial & Commercial Power Construction',
+  },
+  {
+    id: 'road-civil-works',
+    label: 'Road & Civil Works',
+    disciplineOption: 'Industrial & Commercial Power Construction',
+  },
+  {
+    id: 'tower-telecom-works',
+    label: 'Tower & Telecom Works',
+    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
+  },
+  // 2. Electromechanical Works
   {
     id: 'hv-transmission',
     label: 'HV & Transmission',
@@ -78,21 +95,6 @@ export const PROJECT_SECTORS: ProjectSector[] = [
     id: 'fleet-ev-charging',
     label: 'Fleet & EV Charging',
     disciplineOption: 'EV Charging & Fleet Electrification',
-  },
-  {
-    id: 'construction-steelwork',
-    label: 'Construction & Steelwork',
-    disciplineOption: 'Industrial & Commercial Power Construction',
-  },
-  {
-    id: 'road-civil-works',
-    label: 'Road & Civil Works',
-    disciplineOption: 'Industrial & Commercial Power Construction',
-  },
-  {
-    id: 'tower-telecom-works',
-    label: 'Tower & Telecom Works',
-    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
   },
 ];
 

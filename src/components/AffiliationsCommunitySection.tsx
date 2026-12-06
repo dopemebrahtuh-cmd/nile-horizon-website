@@ -8,40 +8,46 @@ import { ResilientImage } from './ResilientImage';
 
 interface AffiliationsCommunitySectionProps {
   onOpenInquiry: (topic?: string) => void;
+  hideAffiliationsHeader?: boolean;
 }
 
 export function AffiliationsCommunitySection({
   onOpenInquiry,
+  hideAffiliationsHeader = false,
 }: AffiliationsCommunitySectionProps) {
   return (
     <>
       {/* Affiliations & Professional Accreditations */}
       <section
         id="affiliations"
-        className="bg-asher-navy-deep border-y border-white/10 py-20 lg:py-24"
+        className={`bg-asher-navy-deep border-y border-white/10 ${
+          hideAffiliationsHeader ? 'py-14 lg:py-18' : 'py-20 lg:py-24'
+        }`}
       >
         <div className="mx-auto max-w-[1260px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-6">
-              <p className="text-xs sm:text-sm font-bold text-asher-gold tracking-widest uppercase mb-2">
-                {AFFILIATIONS_CONTENT.kicker}
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white text-balance leading-[1.12]">
-                {AFFILIATIONS_CONTENT.headlineLead}{' '}
-                <span className="text-asher-gold">
-                  {AFFILIATIONS_CONTENT.headlineAccent}
-                </span>
-              </h2>
-              <div className="mt-4 h-[3px] w-24 bg-asher-gold" aria-hidden="true" />
+          {!hideAffiliationsHeader && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+              <div className="lg:col-span-6">
+                <p className="text-xs sm:text-sm font-bold text-asher-gold tracking-widest uppercase mb-2">
+                  {AFFILIATIONS_CONTENT.kicker}
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white text-balance leading-[1.12]">
+                  {AFFILIATIONS_CONTENT.headlineLead}{' '}
+                  <span className="text-asher-gold">
+                    {AFFILIATIONS_CONTENT.headlineAccent}
+                  </span>
+                </h2>
+                <div className="mt-4 h-[3px] w-24 bg-asher-gold" aria-hidden="true" />
+              </div>
+              <div className="lg:col-span-6">
+                <p className="text-base text-slate-300 leading-relaxed">
+                  {AFFILIATIONS_CONTENT.intro}
+                </p>
+              </div>
             </div>
-            <div className="lg:col-span-6">
-              <p className="text-base text-slate-300 leading-relaxed">
-                {AFFILIATIONS_CONTENT.intro}
-              </p>
-            </div>
-          </div>
+          )}
 
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {AFFILIATIONS_CONTENT.items.map((item) => (
               <div
                 key={item.code}

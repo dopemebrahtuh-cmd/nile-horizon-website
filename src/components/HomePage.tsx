@@ -114,24 +114,57 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 2. EXACT ASHER POWER 3 GOLD-FRAMED CHECKLIST CARDS + CENTERED GOLD QUOTE */}
+      {/* 2. EXACT ASHER POWER GOLD-FRAMED CHECKLIST CARDS + CENTERED GOLD QUOTE */}
       <section className="asher-blueprint-bg pt-10 pb-16 lg:py-20">
-        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
-            {/* Card 1: Construction & Electromechanical Works */}
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+            {/* Card 1: Construction Works */}
             <article className="asher-gold-frame rounded-xl p-5 flex flex-col justify-between">
               <div className="flex flex-col flex-1">
                 <h2 className="font-display text-center text-base sm:text-lg font-extrabold tracking-wide text-asher-navy uppercase leading-snug">
-                  CONSTRUCTION &amp; ELECTROMECHANICAL WORKS
+                  CONSTRUCTION WORKS
                 </h2>
                 <div className="my-3.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
-                <ul className="flex-1 bg-asher-card rounded-lg p-5 sm:p-6 space-y-2.5 text-sm sm:text-[15px] font-semibold text-white">
+                <ul className="flex-1 bg-asher-card rounded-lg p-5 sm:p-6 space-y-3 text-sm sm:text-[15px] font-semibold text-white min-h-[218px]">
                   {[
                     'Building & Commercial Construction',
                     'Road & Highway Construction',
                     'Bridge & Culvert Structures',
                     'Structural Steelwork & Industrial',
                     'Water, Drainage & Civil Works',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check
+                        className="h-4 w-4 text-asher-gold mt-1 shrink-0"
+                        strokeWidth={2.8}
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-4 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('projects')}
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold text-asher-gold bg-asher-card hover:bg-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Read More</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+
+            {/* Card 2: Electromechanical Works */}
+            <article className="asher-gold-frame rounded-xl p-5 flex flex-col justify-between">
+              <div className="flex flex-col flex-1">
+                <h2 className="font-display text-center text-base sm:text-lg font-extrabold tracking-wide text-asher-navy uppercase leading-snug">
+                  ELECTROMECHANICAL WORKS
+                </h2>
+                <div className="my-3.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
+                <ul className="flex-1 bg-asher-card rounded-lg p-5 sm:p-6 space-y-3 text-sm sm:text-[15px] font-semibold text-white min-h-[218px]">
+                  {[
                     'High-Voltage Transmission',
                     'Substations & Power Systems',
                     'Renewable Energy & Grid Tie',

@@ -28,24 +28,11 @@ export function CapabilitiesSection({ onSelectDiscipline }: CapabilitiesSectionP
   return (
     <section
       id="capabilities"
-      className="bg-asher-navy-deep border-t border-white/10 py-20 lg:py-28"
+      className="bg-asher-navy-deep border-t border-white/10 py-14 lg:py-20"
     >
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-        {/* Heading & Intro */}
-        <div className="max-w-3xl">
-          <p className="font-display text-xs sm:text-sm font-bold tracking-widest text-white/75 uppercase mb-2">
-            {CAPABILITIES_CONTENT.kicker}
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-asher-gold text-balance leading-[1.12]">
-            {CAPABILITIES_CONTENT.headlineLead} {CAPABILITIES_CONTENT.headlineAccent}
-          </h2>
-          <p className="mt-5 text-base text-slate-200 leading-relaxed max-w-[66ch]">
-            {CAPABILITIES_CONTENT.intro}
-          </p>
-        </div>
-
         {/* Asher Power signature Build / Power / Service / Protect 4-column bar */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {CAPABILITIES_CONTENT.actions.map((action, idx) => (
             <div
               key={action.id}
