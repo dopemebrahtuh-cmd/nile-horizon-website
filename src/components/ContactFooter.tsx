@@ -97,43 +97,65 @@ export function ContactFooter({
     if (Object.keys(nextErrors).length > 0) return;
 
     setSubmitting(true);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+
     try {
+      const formData = new FormData();
+      formData.append('name', form.entityName.trim());
+      formData.append('email', form.executiveEmail.trim());
+      formData.append('phone', form.phone.trim() || 'Not provided');
+      formData.append('discipline', form.discipline);
+      formData.append('message', form.projectScope.trim());
+      formData.append(
+        '_subject',
+        `Callback Request (${form.discipline}) — ${form.entityName.trim()}`
+      );
+      formData.append('_replyto', form.executiveEmail.trim());
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+      formData.append('_honey', '');
+
       const response = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(COMPANY_INFO.email)}`,
+        `https://formsubmit.co/ajax/${COMPANY_INFO.email}`,
         {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify({
-            name: form.entityName.trim(),
-            email: form.executiveEmail.trim(),
-            phone: form.phone.trim() || 'Not provided',
-            discipline: form.discipline,
-            message: form.projectScope.trim(),
-            _subject: `Callback Request (${form.discipline}) — ${form.entityName.trim()}`,
-            _replyto: form.executiveEmail.trim(),
-            _template: 'table',
-            _captcha: 'false',
-            _honey: '',
-          }),
+          body: formData,
+          signal: controller.signal,
         }
       );
 
       const data = await response.json().catch(() => null);
+      const serverMessage =
+        typeof data?.message === 'string' ? data.message : '';
+
       if (response.ok && (data?.success === 'true' || data?.success === true)) {
         setSubmitted(true);
+      } else if (serverMessage.toLowerCase().includes('activat')) {
+        setSubmitError(
+          `One-time activation needed: please check ${COMPANY_INFO.email} (including Spam) and click "Activate Form", then submit again.`
+        );
       } else {
         setSubmitError(
-          'Unable to send your message right now. Please try again in a moment.'
+          serverMessage ||
+            'Unable to send your message right now. Please try again in a moment.'
         );
       }
-    } catch {
-      setSubmitError(
-        'Network error while sending your message. Please check your connection and try again.'
-      );
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        setSubmitError(
+          'Sending timed out. Please check your connection and tap Submit again.'
+        );
+      } else {
+        setSubmitError(
+          'Network error while sending your message. Please check your connection and try again.'
+        );
+      }
     } finally {
+      window.clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };
