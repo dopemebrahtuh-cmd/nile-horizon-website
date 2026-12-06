@@ -1,10 +1,10 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import {
   AlertCircle,
+  ArrowUpRight,
   CheckCircle2,
   ChevronDown,
   Globe,
-  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -45,25 +45,7 @@ export function ContactFooter({
     projectScope: '',
   });
   const [errors, setErrors] = useState<InquiryErrors>({});
-  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [returnUrl, setReturnUrl] = useState(
-    'https://www.nilehorizongeneraltrading.com/?sent=1#tenders'
-  );
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    setReturnUrl(`${window.location.origin}${window.location.pathname}?sent=1#tenders`);
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('sent') === '1') {
-      setSubmitted(true);
-      window.history.replaceState({}, '', `${window.location.pathname}#tenders`);
-      const footerEl = document.getElementById('tenders');
-      if (footerEl) {
-        footerEl.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  }, []);
 
   useEffect(() => {
     if (selectedDiscipline) {
@@ -105,18 +87,11 @@ export function ContactFooter({
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    if (submitting) {
-      e.preventDefault();
-      return;
-    }
+    e.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
-      e.preventDefault();
-      return;
-    }
-    // Allow native browser form POST to FormSubmit (no CORS / preflight errors on mobile)
-    setSubmitting(true);
+    if (Object.keys(nextErrors).length > 0) return;
+    setSubmitted(true);
   };
 
   const handleReset = () => {
@@ -128,7 +103,6 @@ export function ContactFooter({
       projectScope: '',
     });
     setErrors({});
-    setSubmitting(false);
     setSubmitted(false);
   };
 
@@ -160,46 +134,38 @@ export function ContactFooter({
                 aria-hidden="true"
               />
               <h3 className="mt-4 font-display text-2xl font-bold text-asher-gold">
-                Message Sent
+                Submitted to Technical Desk
               </h3>
               <p className="mt-2.5 text-sm text-slate-200 max-w-md mx-auto leading-relaxed">
-                Thank you
-                {form.entityName ? (
-                  <>
-                    , <span className="font-semibold text-white">{form.entityName}</span>
-                  </>
-                ) : null}
-                . Your inquiry has been sent to{' '}
-                <span className="text-white">{COMPANY_INFO.email}</span>. Our team will get
-                back to you shortly.
+                Thank you, <span className="font-semibold text-white">{form.entityName}</span>.
+                Your inquiry for{' '}
+                <span className="font-semibold text-asher-gold">{form.discipline}</span> is
+                ready to dispatch to{' '}
+                <span className="text-white">{COMPANY_INFO.email}</span>.
               </p>
-              <div className="mt-7 flex items-center justify-center">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+                    `Callback Request (${form.discipline}) — ${form.entityName}`
+                  )}&body=${encodeURIComponent(
+                    `Entity / Authority Name: ${form.entityName}\nEmail: ${form.executiveEmail}\nPhone: ${form.phone || 'Not provided'}\nInfrastructure Discipline: ${form.discipline}\n\nMessage / Project Scope:\n${form.projectScope}`
+                  )}`}
+                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors"
+                >
+                  <span>Send via Email App</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-6 py-3 text-sm font-semibold text-asher-gold border border-asher-gold/60 hover:bg-asher-gold/10 rounded-md transition-colors cursor-pointer"
+                  className="px-5 py-3 text-sm font-semibold text-asher-gold border border-asher-gold/60 hover:bg-asher-gold/10 rounded-md transition-colors cursor-pointer"
                 >
                   New Request
                 </button>
               </div>
             </div>
           ) : (
-            <form
-              action={`https://formsubmit.co/${COMPANY_INFO.email}`}
-              method="POST"
-              onSubmit={handleSubmit}
-              noValidate
-              className="mt-8 space-y-7"
-            >
-              <input
-                type="hidden"
-                name="_subject"
-                value={`Callback Request (${form.discipline}) — ${form.entityName.trim() || 'Website Inquiry'}`}
-              />
-              <input type="hidden" name="_template" value="table" />
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_next" value={returnUrl} />
-              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+            <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-7">
 
               <div>
                 <label
@@ -341,17 +307,9 @@ export function ContactFooter({
               <div className="pt-2 flex justify-center">
                 <button
                   type="submit"
-                  disabled={submitting}
-                  className="inline-flex items-center gap-2 px-10 py-3 text-lg font-normal text-asher-gold hover:text-white underline-offset-8 hover:underline decoration-asher-gold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-asher-gold rounded-md"
+                  className="px-10 py-3 text-lg font-normal text-asher-gold hover:text-white underline-offset-8 hover:underline decoration-asher-gold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-asher-gold rounded-md"
                 >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    'Submit'
-                  )}
+                  Submit
                 </button>
               </div>
             </form>
