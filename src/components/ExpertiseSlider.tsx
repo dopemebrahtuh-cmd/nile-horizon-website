@@ -19,19 +19,49 @@ const SLIDES: ExpertiseSlide[] = [
     group: 'CONSTRUCTION WORKS',
     title: 'Building & Commercial Construction',
     description:
-      'Turnkey reinforced concrete structures, multi-storey frames, commercial envelopes, and industrial steelwork engineered to lasting quality standards.',
+      'Turnkey reinforced concrete structures, multi-storey frames, commercial envelopes, and architectural finishes engineered to lasting quality standards.',
     image: '/assets/extracted/projects/multi_storey_slab_formwork.jpg',
     alt: 'Multi-storey commercial building slab formwork and structural construction',
     targetPage: 'projects',
   },
   {
-    id: 'road-bridge-civil',
+    id: 'road-civil-infrastructure',
     group: 'CONSTRUCTION WORKS',
-    title: 'Road, Bridge & Civil Infrastructure',
+    title: 'Road & Highway Construction',
     description:
-      'Urban roads, highways, asphalt surfacing, box culverts, bridges, drainage systems, and bulk earthworks built safely and on schedule.',
+      'Urban roads, highways, asphalt surfacing, subgrade preparation, and bulk earthworks delivered safely and on schedule.',
     image: '/assets/extracted/projects/urban_road_completion.jpg',
     alt: 'Completed urban asphalt road and civil drainage infrastructure',
+    targetPage: 'projects',
+  },
+  {
+    id: 'bridge-culvert-drainage',
+    group: 'CONSTRUCTION WORKS',
+    title: 'Bridge, Culvert & Drainage Structures',
+    description:
+      'Reinforced concrete box culverts, bridge decks, headwalls, stormwater drainage channels, and water civil works built for heavy loads.',
+    image: '/assets/extracted/projects/box_culvert_drainage.jpg',
+    alt: 'Reinforced concrete box culvert and stormwater drainage structure',
+    targetPage: 'projects',
+  },
+  {
+    id: 'structural-steelwork',
+    group: 'CONSTRUCTION WORKS',
+    title: 'Structural Steelwork & Rebar Engineering',
+    description:
+      'Precision steel fixing, heavy foundation reinforcement mats, industrial frames, and commercial structural QA/QC supervision.',
+    image: '/assets/extracted/projects/structural_steel_fixing.jpg',
+    alt: 'Structural steel fixing and reinforcement works on construction site',
+    targetPage: 'projects',
+  },
+  {
+    id: 'telecom-towers-masts',
+    group: 'CONSTRUCTION WORKS',
+    title: 'Telecom Towers & Lattice Masts',
+    description:
+      'Self-supporting lattice towers, guyed masts, microwave relay structures, and turnkey civil foundations for nationwide connectivity.',
+    image: '/assets/extracted/projects/lattice_telecom_tower.jpg',
+    alt: 'Lattice telecom tower erection and structural assembly',
     targetPage: 'projects',
   },
   {
@@ -65,13 +95,23 @@ const SLIDES: ExpertiseSlide[] = [
     targetPage: 'projects',
   },
   {
-    id: 'low-current-automation',
+    id: 'switchgear-automation',
     group: 'ELECTROMECHANICAL WORKS',
-    title: 'Low-Current, Automation & HVAC Systems',
+    title: 'Switchgear, SCADA & Automation Systems',
     description:
-      'Expert switchgear lineups, SCADA controls, low-current building systems, EV charging hubs, and commercial HVAC plant engineering.',
+      'Expert switchgear lineups, SCADA controls, protection relays, instrumentation, and low-current building management systems.',
     image: '/assets/extracted/cap_automation.jpg',
     alt: 'Electrical automation, instrumentation, and SCADA control systems',
+    targetPage: 'capabilities',
+  },
+  {
+    id: 'ev-charging-hvac',
+    group: 'ELECTROMECHANICAL WORKS',
+    title: 'EV Charging Hubs & Commercial HVAC',
+    description:
+      'Fleet electric vehicle charging stations, power distribution boards, rooftop mechanical plants, and commercial HVAC engineering.',
+    image: '/assets/extracted/projects/fleet_ev_charging_hub.jpg',
+    alt: 'Fleet EV charging station hub installation',
     targetPage: 'capabilities',
   },
 ];
@@ -95,9 +135,9 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
 
   useEffect(() => {
     if (paused) return;
-    const timer = window.setInterval(nextSlide, 5500);
-    return () => window.clearInterval(timer);
-  }, [paused, nextSlide]);
+    const timer = window.setTimeout(nextSlide, 2600);
+    return () => window.clearTimeout(timer);
+  }, [paused, activeIndex, nextSlide]);
 
   const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
     touchStartX.current = e.touches[0].clientX;
@@ -114,15 +154,25 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
     setPaused(false);
   };
 
+  const handleTouchCancel = () => {
+    touchStartX.current = null;
+    setPaused(false);
+  };
+
   const activeSlide = SLIDES[activeIndex];
 
   return (
     <section
       aria-label="Core engineering expertise showcase"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') setPaused(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') setPaused(false);
+      }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
       className="bg-asher-navy-deep border-y border-white/10 py-14 sm:py-18 lg:py-20"
     >
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
@@ -133,7 +183,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
               <div
                 key={slide.id}
                 aria-hidden={index !== activeIndex}
-                className={`absolute inset-0 flex items-center justify-center transition-opacity duration-500 ease-out ${
+                className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ease-out ${
                   index === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
               >
@@ -198,7 +248,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
                 <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
               </button>
 
-              <div className="flex items-center gap-2" role="tablist" aria-label="Choose a slide">
+              <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Choose a slide">
                 {SLIDES.map((slide, index) => {
                   const isActive = index === activeIndex;
                   return (
@@ -209,10 +259,10 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
                       aria-selected={isActive}
                       aria-label={`Slide ${index + 1}: ${slide.title}`}
                       onClick={() => setActiveIndex(index)}
-                      className={`h-2.5 w-2.5 rounded-full border transition-all cursor-pointer ${
+                      className={`h-2 rounded-full border transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-asher-gold border-asher-gold w-6'
-                          : 'bg-transparent border-white/60 hover:border-asher-gold'
+                          ? 'bg-asher-gold border-asher-gold w-5'
+                          : 'bg-transparent border-white/60 hover:border-asher-gold w-2'
                       }`}
                     />
                   );
