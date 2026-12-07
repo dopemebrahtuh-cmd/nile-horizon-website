@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowUpRight,
   Building2,
@@ -32,6 +33,8 @@ interface ProjectsSectionProps {
   onRequestProposal: (discipline?: string, note?: string) => void;
   onGoToContact: () => void;
   onOpenFullPage?: () => void;
+  onOpenCapabilities?: () => void;
+  onOpenSafety?: () => void;
   onBackHome?: () => void;
 }
 
@@ -65,6 +68,8 @@ export function ProjectsSection({
   onRequestProposal,
   onGoToContact,
   onOpenFullPage,
+  onOpenCapabilities,
+  onOpenSafety,
   onBackHome,
 }: ProjectsSectionProps) {
   const [activeSector, setActiveSector] = useState<ProjectSectorId>('all');
@@ -102,31 +107,34 @@ export function ProjectsSection({
       ? filteredProjects
       : filteredProjects.slice(0, 6);
 
-  const countForSector = (sectorId: ProjectSectorId) =>
-    sectorId === 'all'
-      ? DELIVERED_PROJECTS.length
-      : DELIVERED_PROJECTS.filter((p) => p.sectorId === sectorId).length;
 
   return (
     <div id="projects" className="bg-asher-navy text-white">
       {/* Subpage Hero matching Asher Power's blue-tinted full-bleed subpage header */}
       {mode === 'page' && (
         <section className="relative min-h-[480px] lg:min-h-[540px] flex items-center overflow-hidden pt-28 pb-16 lg:pt-32 lg:pb-20">
-          <div className="absolute inset-0">
+          <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2">
             <ResilientImage
-              src={SITE_ASSETS.heroBackdrop}
-              alt="High-voltage electrical substation and crane backdrop"
-              fallbackLabel="Our Projects"
+              src="/assets/extracted/projects/multi_storey_slab_formwork.jpg"
+              alt="Multi-storey civil building construction and formwork works"
+              fallbackLabel="Construction Works"
               priority
               className="h-full w-full object-cover object-center"
             />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#0e5a8d]/88 via-[#1f6da3]/62 to-asher-navy"
+            <ResilientImage
+              src={SITE_ASSETS.heroBackdrop}
+              alt="High-voltage electrical substation infrastructure"
+              fallbackLabel="Electromechanical Works"
+              priority
+              className="hidden md:block h-full w-full object-cover object-center"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#0e4e7c]/85 via-[#155b8d]/45 to-transparent"
+              className="absolute inset-0 bg-gradient-to-b from-[#0e5a8d]/84 via-[#1f6da3]/58 to-asher-navy"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-[#0e4e7c]/82 via-[#155b8d]/42 to-[#0e4e7c]/55"
             />
           </div>
 
@@ -207,49 +215,86 @@ export function ProjectsSection({
                   onClick={onOpenFullPage}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-asher-navy bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start lg:self-end"
                 >
-                  <span>OPEN ALL 39 PROJECTS</span>
+                  <span>EXPLORE ALL PROJECTS</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
           )}
 
-          {/* 3 Signature Gold-Framed KPI Cards (39 / 9 / 52%) */}
+          {/* 3 Interactive Gold-Framed KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
-            {PROJECTS_PAGE_CONTENT.stats.map((stat, idx) => (
-              <div
-                key={stat.label}
-                className="asher-gold-frame rounded-xl p-3.5 sm:p-4"
-              >
-                <div className="bg-asher-card rounded-lg px-5 py-5 flex items-center gap-4 border border-white/10">
-                  <div className="h-11 w-11 rounded-md bg-asher-navy-deep border border-asher-gold/40 flex items-center justify-center shrink-0">
-                    {idx === 0 ? (
-                      <HardHat className="h-5 w-5 text-asher-gold" aria-hidden="true" />
-                    ) : idx === 1 ? (
-                      <Layers className="h-5 w-5 text-asher-gold" aria-hidden="true" />
-                    ) : (
-                      <TrendingDown className="h-5 w-5 text-asher-gold" aria-hidden="true" />
-                    )}
-                  </div>
-                  <div>
-                    <div className="font-mono text-3xl sm:text-4xl font-extrabold text-asher-gold tabular-nums leading-none">
-                      {stat.value}
+            {PROJECTS_PAGE_CONTENT.stats.map((stat, idx) => {
+              const handleStatClick = () => {
+                if (idx === 0) {
+                  setActiveSector('all');
+                  if (mode === 'preview') setShowAllInPreview(true);
+                  requestAnimationFrame(() => {
+                    document
+                      .getElementById('projects-gallery')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  });
+                } else if (idx === 1) {
+                  if (onOpenCapabilities) {
+                    onOpenCapabilities();
+                  } else {
+                    document
+                      .getElementById('project-categories')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                } else if (onOpenSafety) {
+                  onOpenSafety();
+                }
+              };
+
+              return (
+                <button
+                  key={stat.label}
+                  type="button"
+                  onClick={handleStatClick}
+                  className="group asher-gold-frame rounded-xl p-3.5 sm:p-4 text-left w-full cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-asher-gold"
+                >
+                  <div className="bg-asher-card group-hover:bg-asher-navy-deep transition-colors rounded-lg px-5 py-5 flex items-center justify-between gap-3 border border-white/10 group-hover:border-asher-gold/50 h-full">
+                    <div className="flex items-center gap-4 min-w-0">
+                      <div className="h-11 w-11 rounded-md bg-asher-navy-deep border border-asher-gold/40 group-hover:border-asher-gold flex items-center justify-center shrink-0 transition-colors">
+                        {idx === 0 ? (
+                          <HardHat className="h-5 w-5 text-asher-gold" aria-hidden="true" />
+                        ) : idx === 1 ? (
+                          <Layers className="h-5 w-5 text-asher-gold" aria-hidden="true" />
+                        ) : (
+                          <TrendingDown className="h-5 w-5 text-asher-gold" aria-hidden="true" />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="font-mono text-3xl sm:text-4xl font-extrabold text-asher-gold tabular-nums leading-none">
+                          {stat.value}
+                        </div>
+                        <div className="mt-1.5 text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
+                          {stat.label}
+                        </div>
+                        <div className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold tracking-wider uppercase text-asher-gold/90 group-hover:text-asher-gold">
+                          <span>{stat.actionLabel}</span>
+                          {idx === 0 ? (
+                            <ArrowDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+                          ) : (
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                          )}
+                        </div>
+                      </div>
                     </div>
-                    <div className="mt-1.5 text-xs sm:text-sm font-semibold text-slate-200 leading-snug">
-                      {stat.label}
-                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </button>
+              );
+            })}
           </div>
 
-          {/* 9 Technical Sector Filter Bar (Asher Power rectangular gold/navy buttons) */}
-          <div className="mt-12">
+          {/* Work Category Filter Bar (Asher Power rectangular gold/navy buttons) */}
+          <div id="project-categories" className="mt-12 scroll-mt-28">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <p className="font-mono text-xs sm:text-sm font-bold tracking-widest text-asher-gold uppercase tabular-nums">
-                {filteredProjects.length} {filteredProjects.length === 1 ? 'PROJECT' : 'PROJECTS'}
-                {activeSector !== 'all' && ` OF ${DELIVERED_PROJECTS.length}`}
+              <p className="font-mono text-xs sm:text-sm font-bold tracking-widest text-asher-gold uppercase">
+                {activeSector === 'all'
+                  ? 'ALL WORK CATEGORIES'
+                  : (PROJECT_SECTORS.find((s) => s.id === activeSector)?.label ?? 'SELECTED CATEGORY')}
               </p>
               {activeSector !== 'all' && (
                 <button
@@ -294,7 +339,6 @@ export function ProjectsSection({
                   <div className="flex flex-wrap gap-2.5">
                     {group.sectors.map((sector) => {
                       const isActive = activeSector === sector.id;
-                      const count = countForSector(sector.id);
                       return (
                         <button
                           key={sector.id}
@@ -315,13 +359,6 @@ export function ProjectsSection({
                             }`}
                           />
                           <span className="whitespace-nowrap">{sector.label}</span>
-                          <span
-                            className={`font-mono text-[11px] tabular-nums ${
-                              isActive ? 'text-asher-navy/80' : 'text-slate-400'
-                            }`}
-                          >
-                            ({count})
-                          </span>
                         </button>
                       );
                     })}
@@ -332,7 +369,7 @@ export function ProjectsSection({
           </div>
 
           {/* Project Cards Grid — Asher Power signature gold-framed outer cards + deep navy inset descriptions */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+          <div id="projects-gallery" className="mt-10 scroll-mt-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
             {visibleProjects.map((project) => (
               <article
                 key={project.id}
@@ -403,7 +440,7 @@ export function ProjectsSection({
                 onClick={() => setShowAllInPreview(true)}
                 className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold text-asher-navy bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer shadow-lg"
               >
-                <span>SHOW ALL {DELIVERED_PROJECTS.length} DELIVERED WORKS</span>
+                <span>SHOW ALL DELIVERED WORKS</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
               {onOpenFullPage && (
@@ -426,7 +463,7 @@ export function ProjectsSection({
                 onClick={() => setShowAllInPreview(false)}
                 className="px-6 py-2.5 text-xs font-bold tracking-wider uppercase text-asher-gold border border-asher-gold/60 hover:bg-asher-gold/10 rounded-md transition-colors cursor-pointer"
               >
-                Show Compact Preview (6 of 39)
+                Show Compact Preview
               </button>
             </div>
           )}

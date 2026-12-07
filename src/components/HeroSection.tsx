@@ -86,7 +86,7 @@ export function HeroSection({ onOpenSafetyChart, onOpenProjects }: HeroSectionPr
                 onClick={onOpenProjects}
                 className="inline-flex items-center justify-center gap-1.5 px-6 py-3.5 text-sm font-bold text-white border-2 border-white/40 bg-asher-navy/35 hover:border-asher-gold hover:text-asher-gold rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
               >
-                <span>OUR PROJECTS (39)</span>
+                <span>OUR PROJECTS</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>

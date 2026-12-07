@@ -5,6 +5,8 @@ import {
   COMPANY_INFO,
   SITE_ASSETS,
 } from '../data/nileHorizonData';
+import { ExpertiseSlider } from './ExpertiseSlider';
+import { SafetyProgramShowcase } from './SafetyProgramShowcase';
 import { FaqSection } from './FaqSection';
 import { Grade5EpcModal } from './Grade5EpcModal';
 import { ResilientImage } from './ResilientImage';
@@ -203,8 +205,8 @@ export function HomePage({
                 <div className="my-3.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
                 <ul className="flex-1 bg-asher-card rounded-lg p-5 sm:p-6 space-y-3 text-sm sm:text-[15px] font-semibold text-white min-h-[218px]">
                   {[
-                    '39 Delivered Works',
-                    '9 Technical Sectors',
+                    'Extensive Delivered Works',
+                    'All Work Categories',
                     'Sebeta 2 & 400kV Corridors',
                     'Construction & Steelwork',
                     'Road, Civil & Telecom Towers',
@@ -280,7 +282,16 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 3. EXACT ASHER POWER STACKED NAVY FAQ SECTION */}
+      {/* 3. INTERACTIVE "WE ARE EXPERTS IN" PHOTO SLIDER WITH LEARN MORE */}
+      <ExpertiseSlider onNavigate={onNavigate} />
+
+      {/* 4. GRAPHIC SAFETY PROGRAM SHOWCASE ("BE VIGILANT!") ABOVE FAQ */}
+      <SafetyProgramShowcase
+        onNavigate={onNavigate}
+        onOpenSafetyChart={onOpenSafetyChart}
+      />
+
+      {/* 5. EXACT ASHER POWER STACKED NAVY FAQ SECTION */}
       <FaqSection
         limit={5}
         onNavigate={onNavigate}

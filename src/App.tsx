@@ -17,6 +17,7 @@ import { SafetyTriadSection } from './components/SafetyTriadSection';
 import { AffiliationsCommunitySection } from './components/AffiliationsCommunitySection';
 import { FaqSection } from './components/FaqSection';
 import { ContactFooter } from './components/ContactFooter';
+import { CustomerSupportWidget } from './components/CustomerSupportWidget';
 import { SafetyChartModal } from './components/SafetyChartModal';
 import {
   ABOUT_CONTENT,
@@ -100,7 +101,7 @@ export default function App() {
                 icon={Building2}
                 onPrimaryCta={() => scrollToTenders(undefined, 'Executive Inquiry')}
                 onSecondaryCta={() => handleNavigate('projects')}
-                secondaryCtaLabel="VIEW PROJECTS (39)"
+                secondaryCtaLabel="VIEW PROJECTS"
                 onBackHome={() => handleNavigate('home')}
               />
               <AboutSection onStartConversation={() => scrollToTenders()} />
@@ -117,7 +118,7 @@ export default function App() {
                 icon={Zap}
                 onPrimaryCta={() => scrollToTenders()}
                 onSecondaryCta={() => handleNavigate('projects')}
-                secondaryCtaLabel="OUR PROJECTS (39)"
+                secondaryCtaLabel="OUR PROJECTS"
                 onBackHome={() => handleNavigate('home')}
               />
               <CapabilitiesSection
@@ -133,6 +134,8 @@ export default function App() {
               mode="page"
               onRequestProposal={(discipline, note) => scrollToTenders(discipline, note)}
               onGoToContact={() => scrollToId('contact')}
+              onOpenCapabilities={() => handleNavigate('capabilities')}
+              onOpenSafety={() => handleNavigate('safety')}
               onBackHome={() => handleNavigate('home')}
             />
           )}
@@ -215,7 +218,7 @@ export default function App() {
                 icon={HelpCircle}
                 onPrimaryCta={() => scrollToTenders()}
                 onSecondaryCta={() => handleNavigate('projects')}
-                secondaryCtaLabel="VIEW PROJECTS (39)"
+                secondaryCtaLabel="VIEW PROJECTS"
                 onBackHome={() => handleNavigate('home')}
               />
               <FaqSection
@@ -236,6 +239,11 @@ export default function App() {
         <SafetyChartModal
           open={safetyChartOpen}
           onClose={() => setSafetyChartOpen(false)}
+        />
+
+        <CustomerSupportWidget
+          onNavigate={handleNavigate}
+          onRequestQuote={() => scrollToTenders()}
         />
       </div>
     </MotionConfig>

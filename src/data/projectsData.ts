@@ -32,13 +32,13 @@ export const PROJECTS_PAGE_CONTENT = {
   headlineLead: 'OUR',
   headlineAccent: 'PROJECTS',
   description:
-    'A selection of the electrical, mechanical, renewable energy and fleet works delivered across Ethiopia and the region — substations, transmission corridors, control systems and commercial mechanical plant.',
+    'A selection of our extensive civil construction and electromechanical works delivered across Ethiopia — commercial buildings, roads, bridges, structural steelwork, and telecom towers alongside substations, high-voltage transmission corridors, renewable energy, control systems, and commercial HVAC plant.',
   primaryCta: 'REQUEST PROPOSAL',
   secondaryCta: 'CONTACT US',
   stats: [
-    { value: '39', label: 'Delivered Works' },
-    { value: '9', label: 'Technical Sectors' },
-    { value: '52%', label: 'Below Industry Incident Rate' },
+    { value: 'Proven', label: 'Extensive Delivered Works', actionLabel: 'Browse Portfolio' },
+    { value: 'Full', label: 'All Work Categories', actionLabel: 'View Specifications' },
+    { value: '52%', label: 'Below Industry Incident Rate', actionLabel: 'Safety & Standards' },
   ],
   bottomCta: {
     title: 'Have a similar project in mind?',

@@ -24,7 +24,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'What construction and electromechanical works do you deliver?',
     answer:
       'We deliver high-voltage transmission lines and substations (including 400kV corridors), renewable energy and grid-tie systems, industrial automation and SCADA controls, EV charging infrastructure, commercial HVAC plant, modern building construction, heavy structural steelwork, road and civil works, and telecom towers.',
-    actionLabel: 'View 39 Delivered Projects',
+    actionLabel: 'View Our Projects',
     actionPage: 'projects',
   },
   {
@@ -45,15 +45,15 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'industries',
     question: 'What industries and sectors does Nile Horizon support?',
     answer:
-      'We serve both sovereign public-sector utilities and commercial enterprises across 9 technical sectors—including power generation and transmission, manufacturing and industrial plants, commercial real estate, water and civil infrastructure, telecommunications, transport and fleet works, and renewable energy.',
-    actionLabel: 'Browse Sector Portfolio',
+      'We serve both sovereign public-sector utilities and commercial enterprises across all major construction and electromechanical categories—including power generation and transmission, manufacturing and industrial plants, commercial real estate, water and civil infrastructure, telecommunications, transport and fleet works, and renewable energy.',
+    actionLabel: 'Browse Project Portfolio',
     actionPage: 'projects',
   },
   {
     id: 'geography-track-record',
-    question: 'Where do you operate and how many projects have you completed?',
+    question: 'Where do you operate and what is your project experience?',
     answer:
-      'Headquartered in Sheger City, Ethiopia (Melka Nono Sub City, Bero Wereda), Nile Horizon General Trading PLC has delivered 39 documented projects across Ethiopia and East Africa, supporting critical utility corridors, industrial developments, and commercial facilities.',
+      'Headquartered in Sheger City, Ethiopia (Melka Nono Sub City, Bero Wereda), Nile Horizon General Trading PLC has delivered numerous projects across Ethiopia and East Africa, supporting critical utility corridors, industrial developments, and commercial facilities.',
     actionLabel: 'About Nile Horizon',
     actionPage: 'about',
   },
