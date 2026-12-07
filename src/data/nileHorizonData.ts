@@ -28,7 +28,7 @@ export const COMPANY_INFO = {
   headquartersLabel: 'CORPORATE HEADQUARTERS',
   headquarters: 'Sheger City, Melka Nono Sub City, Bero Wereda, Ethiopia',
   tradeRegistration: 'Trade Registration No: ET-MTC-2026-948271',
-  email: 'nilehorizongt@gmail.com',
+  email: 'contact@nilehorizongeneraltrading.com',
   emailSubtext: '24/7 Operations & Emergency Dispatch',
   phones: [
     { number: '+251913421883', href: 'tel:+251913421883', desk: 'PROCUREMENT DESK' },
@@ -47,10 +47,10 @@ export const COMPANY_INFO = {
 
 export const HERO_CONTENT = {
   headlineLead: 'A Leader in',
-  headlineAccent: 'Mechanical & Electrical',
-  headlineTail: 'Construction, Industrial Infrastructure, and Energy Services',
+  headlineAccent: 'Construction & Electromechanical',
+  headlineTail: 'Works, Industrial Infrastructure, and Energy Services',
   description:
-    'NILE HORIZON GENERAL TRADING PLC is a leader in mechanical and electrical construction, industrial and energy infrastructure, and building services. Our companies build, power, service, and protect the sophisticated and dynamic systems that create facility environments — from electrical grid infrastructure to high-performance mechanical systems.',
+    'NILE HORIZON GENERAL TRADING PLC is a Grade 5 EPC contractor delivering civil construction and electromechanical works across Ethiopia. We build commercial and industrial structures, roads, bridges, structural steelwork, and water and drainage works alongside high-voltage transmission lines, substations, renewable energy, SCADA automation, and mechanical and HVAC systems.',
   primaryCta: 'EXPLORE OUR CAPABILITIES',
   secondaryCta: 'VIEW SAFETY CHART',
   stats: [
@@ -486,7 +486,7 @@ export const FOOTER_NAV = {
       id: 'ethics',
       label: 'Ethics Hotline',
       title: 'Confidential Ethics & Stop-Work Hotline',
-      body: 'Every employee, subcontractor, supplier, and client representative holds non-negotiable stop-work authority and confidential access to our governance desk. Report safety hazards, compliance concerns, or ethical matters 24/7 via nilehorizongt@gmail.com or directly through our Operations Desk at +251913800644.',
+      body: 'Every employee, subcontractor, supplier, and client representative holds non-negotiable stop-work authority and confidential access to our governance desk. Report safety hazards, compliance concerns, or ethical matters 24/7 via contact@nilehorizongeneraltrading.com or directly through our Operations Desk at +251913800644.',
     },
   ],
 } as const;

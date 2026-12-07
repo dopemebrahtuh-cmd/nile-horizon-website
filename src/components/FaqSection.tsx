@@ -61,7 +61,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'quote-process',
     question: 'How can I request a quote or submit a tender inquiry?',
     answer:
-      'Use the Request a Callback form at the bottom of any page, email our team directly at nilehorizongt@gmail.com, or call our Procurement Desk at +251 913 421 883. Share your scope, location, and target timeline and our engineering team will respond promptly.',
+      'Use the Request a Callback form at the bottom of any page, email our team directly at contact@nilehorizongeneraltrading.com, or call our Procurement Desk at +251 913 421 883. Share your scope, location, and target timeline and our engineering team will respond promptly.',
   },
 ];
 
