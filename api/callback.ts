@@ -149,6 +149,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     projectScope,
   ].join('\n');
 
+  const sanitizedTel = phone.replace(/(?!^\+)[^\d]/g, '');
+  const phoneHtml =
+    phone && sanitizedTel.replace(/\+/g, '').length >= 5
+      ? `<a href="tel:${escapeHtml(sanitizedTel)}" style="color: #0e5a8d; text-decoration: underline; font-weight: 600;">${escapeHtml(phone)}</a>`
+      : escapeHtml(phone || 'Not provided');
+
+  const emailHtml = `<a href="mailto:${escapeHtml(executiveEmail)}" style="color: #0e5a8d; text-decoration: none;">${escapeHtml(executiveEmail)}</a>`;
+
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; color: #112136; max-width: 600px; margin: 0 auto; border: 1px solid #d9e2ec; border-radius: 10px; overflow: hidden;">
       <div style="background: #112136; color: #e3a734; padding: 20px 24px; border-bottom: 3px solid #e3a734;">
@@ -160,19 +168,19 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       <div style="padding: 24px; background: #ffffff;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
           <tr>
-            <td style="padding: 8px 0; color: #475569; font-weight: bold; width: 180px;">Entity / Authority:</td>
+            <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; width: 140px; vertical-align: top;">Entity / Authority:</td>
             <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(entityName)}</td>
           </tr>
           <tr>
-            <td style="padding: 8px 0; color: #475569; font-weight: bold;">Email:</td>
-            <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(executiveEmail)}</td>
+            <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Email:</td>
+            <td style="padding: 8px 0; color: #0f172a;">${emailHtml}</td>
           </tr>
           <tr>
-            <td style="padding: 8px 0; color: #475569; font-weight: bold;">Phone:</td>
-            <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(phone || 'Not provided')}</td>
+            <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Phone:</td>
+            <td style="padding: 8px 0; color: #0f172a;">${phoneHtml}</td>
           </tr>
           <tr>
-            <td style="padding: 8px 0; color: #475569; font-weight: bold;">Discipline:</td>
+            <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Discipline:</td>
             <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(discipline)}</td>
           </tr>
         </table>
