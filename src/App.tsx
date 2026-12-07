@@ -5,13 +5,23 @@
 
 import { useState, useCallback, useEffect } from 'react';
 import { MotionConfig } from 'motion/react';
-import { Award, Building2, Compass, HelpCircle, ShieldCheck, Zap } from 'lucide-react';
-import { Header, type PageId } from './components/Header';
+import {
+  Award,
+  Briefcase,
+  Building2,
+  Compass,
+  HelpCircle,
+  Phone,
+  ShieldCheck,
+  Zap,
+} from 'lucide-react';
+import { Header, PAGE_PATHS, type PageId } from './components/Header';
 import { HomePage } from './components/HomePage';
 import { SubpageHero } from './components/SubpageHero';
 import { AboutSection } from './components/AboutSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { CareersSection } from './components/CareersSection';
 import { ValuesSection } from './components/ValuesSection';
 import { SafetyTriadSection } from './components/SafetyTriadSection';
 import { AffiliationsCommunitySection } from './components/AffiliationsCommunitySection';
@@ -29,8 +39,102 @@ import {
   VALUES_CONTENT,
 } from './data/nileHorizonData';
 
+const PAGE_SEO: Record<PageId, { title: string; description: string }> = {
+  home: {
+    title: 'Nile Horizon General Trading PLC — Your Vision, Our Horizon',
+    description:
+      'Nile Horizon General Trading PLC is a Grade 5 EPC contractor in Ethiopia delivering building, road, bridge construction and electromechanical power works.',
+  },
+  capabilities: {
+    title: 'Products & Services | Nile Horizon General Trading PLC',
+    description:
+      'Explore Nile Horizon civil construction and electromechanical EPC services: buildings, roads, bridges, HV transmission, substations, renewable energy, SCADA, and HVAC.',
+  },
+  projects: {
+    title: 'Projects | Nile Horizon General Trading PLC',
+    description:
+      'Browse delivered civil construction and electromechanical infrastructure projects across Ethiopia by Nile Horizon General Trading PLC.',
+  },
+  about: {
+    title: 'About Us | Nile Horizon General Trading PLC',
+    description:
+      'Learn about Nile Horizon General Trading PLC — Grade 5 EPC contractor in Sheger City, Ethiopia specializing in construction and electromechanical works.',
+  },
+  vacancy: {
+    title: 'Vacancy | Nile Horizon General Trading PLC',
+    description:
+      'Explore current vacancies and career opportunities for civil engineers, electrical engineers, technicians, and HSE officers at Nile Horizon in Ethiopia.',
+  },
+  jobs: {
+    title: 'Jobs | Nile Horizon General Trading PLC',
+    description:
+      'Apply for open engineering, field technician, construction supervision, and safety jobs with Nile Horizon General Trading PLC in Ethiopia.',
+  },
+  contact: {
+    title: 'Contact Us | Nile Horizon General Trading PLC',
+    description:
+      'Request a callback or contact Nile Horizon General Trading PLC in Sheger City, Ethiopia via phone (+251 913 421 883) or contact@nilehorizongeneraltrading.com.',
+  },
+  safety: {
+    title: 'Safety & Quality | Nile Horizon General Trading PLC',
+    description:
+      'Discover our BE VIGILANT! HSE safety program, ISO 9001 & 45001 aligned standards, and 52% lower incident rate across all jobsites.',
+  },
+  values: {
+    title: 'Values & Impact | Nile Horizon General Trading PLC',
+    description:
+      'Our guiding principles, governance standards, industry affiliations, and community impact across Ethiopia.',
+  },
+  impact: {
+    title: 'Values & Impact | Nile Horizon General Trading PLC',
+    description:
+      'Our guiding principles, governance standards, industry affiliations, and community impact across Ethiopia.',
+  },
+  faq: {
+    title: 'FAQ | Nile Horizon General Trading PLC',
+    description:
+      'Frequently asked questions about Grade 5 EPC standing, construction and electromechanical services, safety standards, and requesting a quote.',
+  },
+};
+
+function pageFromPathname(pathname: string): PageId {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  switch (clean) {
+    case '/about':
+    case '/about-us':
+      return 'about';
+    case '/capabilities':
+    case '/services':
+    case '/products-and-services':
+      return 'capabilities';
+    case '/projects':
+      return 'projects';
+    case '/vacancy':
+    case '/vacancies':
+    case '/careers':
+      return 'vacancy';
+    case '/jobs':
+      return 'jobs';
+    case '/contact':
+    case '/contact-us':
+      return 'contact';
+    case '/safety':
+      return 'safety';
+    case '/values':
+      return 'values';
+    case '/impact':
+      return 'impact';
+    case '/faq':
+      return 'faq';
+    default:
+      return 'home';
+  }
+}
+
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>('home');
+  const [activePage, setActivePage] = useState<PageId>(() =>
+    pageFromPathname(window.location.pathname)
+  );
   const [safetyChartOpen, setSafetyChartOpen] = useState(false);
   const [selectedDiscipline, setSelectedDiscipline] = useState<string>(
     TENDER_PORTAL_CONTENT.disciplines[0]
@@ -46,10 +150,51 @@ export default function App() {
     });
   }, []);
 
-  const handleNavigate = useCallback((page: PageId) => {
-    setActivePage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleNavigate = useCallback(
+    (page: PageId) => {
+      setActivePage(page);
+      const targetPath = PAGE_PATHS[page] || '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ page }, '', targetPath);
+      }
+      if (page === 'contact') {
+        scrollToId('tenders');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [scrollToId]
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActivePage(pageFromPathname(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  // Sync per-page SEO title, description, OG tags, and canonical URL for search engines
+  useEffect(() => {
+    const seo = PAGE_SEO[activePage] ?? PAGE_SEO.home;
+    const canonicalUrl = `https://www.nilehorizongeneraltrading.com${PAGE_PATHS[activePage] || '/'}`;
+    document.title = seo.title;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.content = content;
+    };
+
+    setMeta('meta[name="description"]', seo.description);
+    setMeta('meta[property="og:title"]', seo.title);
+    setMeta('meta[property="og:description"]', seo.description);
+    setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', seo.title);
+    setMeta('meta[name="twitter:description"]', seo.description);
+
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.href = canonicalUrl;
+  }, [activePage]);
 
   const scrollToTenders = useCallback(
     (discipline?: string, note?: string) => {
@@ -111,7 +256,7 @@ export default function App() {
           {activePage === 'capabilities' && (
             <>
               <SubpageHero
-                kicker={CAPABILITIES_CONTENT.kicker}
+                kicker="PRODUCTS & SERVICES"
                 titleLead={CAPABILITIES_CONTENT.headlineLead}
                 titleAccent={CAPABILITIES_CONTENT.headlineAccent}
                 description={CAPABILITIES_CONTENT.intro}
@@ -136,6 +281,41 @@ export default function App() {
               onGoToContact={() => scrollToId('contact')}
               onOpenCapabilities={() => handleNavigate('capabilities')}
               onOpenSafety={() => handleNavigate('safety')}
+              onBackHome={() => handleNavigate('home')}
+            />
+          )}
+
+          {(activePage === 'vacancy' || activePage === 'jobs') && (
+            <>
+              <SubpageHero
+                kicker={activePage === 'jobs' ? 'CAREERS & JOBS' : 'VACANCY & CAREERS'}
+                titleLead={activePage === 'jobs' ? 'Open' : 'Current'}
+                titleAccent={activePage === 'jobs' ? 'Jobs & Roles' : 'Vacancies'}
+                description="Join our Grade 5 EPC engineering, civil construction, electromechanical, and HSE teams delivering vital infrastructure projects across Ethiopia."
+                icon={Briefcase}
+                primaryCtaLabel="APPLY ONLINE"
+                onPrimaryCta={() => scrollToTenders(undefined, 'Job Application')}
+                secondaryCtaLabel="ABOUT US"
+                onSecondaryCta={() => handleNavigate('about')}
+                onBackHome={() => handleNavigate('home')}
+              />
+              <CareersSection
+                onApplyRole={(roleNote) => scrollToTenders(undefined, roleNote)}
+              />
+            </>
+          )}
+
+          {activePage === 'contact' && (
+            <SubpageHero
+              kicker="CONTACT US"
+              titleLead="Speak With Our"
+              titleAccent="Technical Desk"
+              description="Reach Nile Horizon General Trading PLC in Sheger City, Ethiopia for project proposals, tenders, civil construction, and electromechanical inquiries."
+              icon={Phone}
+              primaryCtaLabel="REQUEST A CALLBACK"
+              onPrimaryCta={() => scrollToId('tenders')}
+              secondaryCtaLabel="VIEW PROJECTS"
+              onSecondaryCta={() => handleNavigate('projects')}
               onBackHome={() => handleNavigate('home')}
             />
           )}
@@ -234,6 +414,7 @@ export default function App() {
         <ContactFooter
           selectedDiscipline={selectedDiscipline}
           selectedNote={selectedNote}
+          onNavigate={handleNavigate}
         />
 
         <SafetyChartModal

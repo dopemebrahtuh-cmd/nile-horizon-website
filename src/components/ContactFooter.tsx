@@ -14,10 +14,12 @@ import {
   COMPANY_INFO,
   TENDER_PORTAL_CONTENT,
 } from '../data/nileHorizonData';
+import type { PageId } from './Header';
 
 interface ContactFooterProps {
   selectedDiscipline: string;
   selectedNote?: string;
+  onNavigate?: (page: PageId) => void;
 }
 
 interface InquiryFormState {
@@ -38,6 +40,7 @@ interface InquiryErrors {
 export function ContactFooter({
   selectedDiscipline,
   selectedNote,
+  onNavigate,
 }: ContactFooterProps) {
   const [form, setForm] = useState<InquiryFormState>({
     entityName: '',
@@ -445,6 +448,41 @@ export function ContactFooter({
             </p>
           </div>
         </div>
+
+        {/* Clean crawlable site links for visitors & Google Search sitelinks */}
+        <nav
+          aria-label="Footer navigation"
+          className="mt-12 pt-8 border-t border-white/12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs sm:text-sm font-semibold text-slate-300"
+        >
+          {(
+            [
+              { label: 'Products & Services', href: '/products-and-services', page: 'capabilities' },
+              { label: 'Vacancy', href: '/vacancy', page: 'vacancy' },
+              { label: 'About Us', href: '/about-us', page: 'about' },
+              { label: 'Jobs', href: '/jobs', page: 'jobs' },
+              { label: 'Contact Us', href: '/contact-us', page: 'contact' },
+              { label: 'Projects', href: '/projects', page: 'projects' },
+            ] as const
+          ).map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate(link.page);
+                }
+              }}
+              className="hover:text-asher-gold underline-offset-4 hover:underline transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <p className="mt-6 text-center text-xs text-slate-400">
+          © {new Date().getFullYear()} {COMPANY_INFO.brandTitleCase}. All rights reserved.
+        </p>
       </div>
     </footer>
   );

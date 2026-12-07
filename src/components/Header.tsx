@@ -7,10 +7,27 @@ export type PageId =
   | 'about'
   | 'capabilities'
   | 'projects'
+  | 'vacancy'
+  | 'jobs'
+  | 'contact'
   | 'safety'
   | 'values'
   | 'impact'
   | 'faq';
+
+export const PAGE_PATHS: Record<PageId, string> = {
+  home: '/',
+  about: '/about-us',
+  capabilities: '/products-and-services',
+  projects: '/projects',
+  vacancy: '/vacancy',
+  jobs: '/jobs',
+  contact: '/contact-us',
+  safety: '/safety',
+  values: '/values',
+  impact: '/values',
+  faq: '/faq',
+};
 
 interface HeaderProps {
   activePage: PageId;
@@ -18,13 +35,13 @@ interface HeaderProps {
   onRequestProposal: (discipline?: string) => void;
 }
 
-const MENU_ITEMS: { label: string; page: PageId }[] = [
-  { label: 'About', page: 'about' },
-  { label: 'Capabilities', page: 'capabilities' },
-  { label: 'Projects', page: 'projects' },
-  { label: 'Safety & Quality', page: 'safety' },
-  { label: 'Values & Impact', page: 'values' },
-  { label: 'FAQ', page: 'faq' },
+const MENU_ITEMS: { label: string; page: PageId; href: string }[] = [
+  { label: 'About Us', page: 'about', href: '/about-us' },
+  { label: 'Services', page: 'capabilities', href: '/products-and-services' },
+  { label: 'Projects', page: 'projects', href: '/projects' },
+  { label: 'Vacancy', page: 'vacancy', href: '/vacancy' },
+  { label: 'Safety', page: 'safety', href: '/safety' },
+  { label: 'FAQ', page: 'faq', href: '/faq' },
 ];
 
 export function Header({
@@ -95,12 +112,16 @@ export function Header({
             {MENU_ITEMS.map((item) => {
               const isCurrent =
                 activePage === item.page ||
+                (item.page === 'vacancy' && activePage === 'jobs') ||
                 (item.page === 'values' && activePage === 'impact');
               return (
-                <button
+                <a
                   key={item.page}
-                  type="button"
-                  onClick={() => handleSelect(item.page)}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelect(item.page);
+                  }}
                   className={`py-1 underline-offset-8 decoration-2 decoration-asher-gold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-asher-gold ${
                     isCurrent
                       ? 'text-asher-gold underline'
@@ -108,7 +129,7 @@ export function Header({
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -172,9 +193,12 @@ export function Header({
                   className="h-16 w-auto object-contain"
                 />
               </button>
-              <button
-                type="button"
-                onClick={() => handleSelect(MENU_ITEMS[0].page)}
+              <a
+                href={MENU_ITEMS[0].href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelect(MENU_ITEMS[0].page);
+                }}
                 className={`font-display text-[1.75rem] font-bold tracking-tight leading-tight transition-colors cursor-pointer ${
                   activePage === MENU_ITEMS[0].page
                     ? 'text-white'
@@ -182,29 +206,37 @@ export function Header({
                 }`}
               >
                 {MENU_ITEMS[0].label}
-              </button>
+              </a>
             </div>
 
-            {/* Rows 2-5 */}
-            {MENU_ITEMS.slice(1).map((item, idx) => {
-              const isLast = idx === MENU_ITEMS.length - 2;
+            {/* Rows 2+ */}
+            {[
+              ...MENU_ITEMS.slice(1),
+              { label: 'Values & Impact', page: 'values' as PageId, href: '/values' },
+              { label: 'Contact Us', page: 'contact' as PageId, href: '/contact-us' },
+            ].map((item, idx, arr) => {
+              const isLast = idx === arr.length - 1;
               const isCurrent =
                 activePage === item.page ||
+                (item.page === 'vacancy' && activePage === 'jobs') ||
                 (item.page === 'values' && activePage === 'impact');
               return (
                 <div
                   key={item.page}
                   className={isLast ? '' : 'border-b border-white/14'}
                 >
-                  <button
-                    type="button"
-                    onClick={() => handleSelect(item.page)}
-                    className={`w-full py-3.5 text-right font-display text-[1.75rem] font-bold tracking-tight leading-tight transition-colors cursor-pointer ${
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSelect(item.page);
+                    }}
+                    className={`block w-full py-3 text-right font-display text-[1.6rem] font-bold tracking-tight leading-tight transition-colors cursor-pointer ${
                       isCurrent ? 'text-white' : 'text-asher-gold hover:text-white'
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </div>
               );
             })}
