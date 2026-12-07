@@ -30,15 +30,6 @@ interface CustomerSupportWidgetProps {
   onRequestQuote: () => void;
 }
 
-const QUICK_TOPICS = [
-  'Construction Works',
-  'Electromechanical Works',
-  'Request a Quote',
-  'Phone & Email',
-  'Office Location',
-  'Grade 5 EPC',
-];
-
 function getTimeLabel(): string {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
@@ -47,7 +38,7 @@ function buildInitialMessage(): ChatMessage {
   return {
     id: 'welcome',
     sender: 'support',
-    text: 'Welcome to Nile Horizon General Trading PLC! If you need help, simply type your question below or tap a topic — we are ready to assist you.',
+    text: 'Welcome to Nile Horizon General Trading PLC! How can we help you today?',
     time: getTimeLabel(),
   };
 }
@@ -241,52 +232,52 @@ export function CustomerSupportWidget({
   };
 
   return (
-    <div className="fixed bottom-5 right-4 sm:right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-4 right-3.5 sm:right-5 z-50 flex flex-col items-end">
       {open && (
         <section
           aria-label="Customer Support Chat"
-          className="mb-3 w-[calc(100vw-2rem)] max-w-[370px] max-h-[76svh] flex flex-col rounded-2xl overflow-hidden bg-asher-navy-deep border border-asher-gold/40 shadow-[0_24px_60px_rgba(3,10,20,0.75)]"
+          className="mb-2.5 w-[calc(100vw-3rem)] max-w-[285px] sm:max-w-[305px] max-h-[46svh] flex flex-col rounded-xl overflow-hidden bg-asher-navy-deep border border-asher-gold/40 shadow-[0_18px_42px_rgba(3,10,20,0.72)]"
         >
           {/* Header */}
-          <header className="flex items-center justify-between gap-3 px-4 py-3.5 bg-gradient-to-r from-[#d99a2e] to-[#c47f20] text-asher-navy-deep">
-            <div className="flex items-center gap-2.5 min-w-0">
+          <header className="flex items-center justify-between gap-2 px-3 py-2 bg-gradient-to-r from-[#d99a2e] to-[#c47f20] text-asher-navy-deep">
+            <div className="flex items-center gap-2 min-w-0">
               <img
                 src={SITE_ASSETS.logo}
                 alt="Nile Horizon"
-                className="h-9 w-9 rounded-full bg-asher-navy-deep p-1 object-contain shrink-0"
+                className="h-7 w-7 rounded-full bg-asher-navy-deep p-0.5 object-contain shrink-0"
               />
               <div className="min-w-0">
-                <h3 className="font-display text-sm font-extrabold leading-tight truncate">
+                <h3 className="font-display text-xs font-extrabold leading-tight truncate">
                   Customer Support
                 </h3>
-                <p className="text-[11px] font-medium text-asher-navy-deep/85 truncate">
+                <p className="text-[10px] font-medium text-asher-navy-deep/85 truncate">
                   Nile Horizon General Trading PLC
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-0.5 shrink-0">
               <button
                 type="button"
                 onClick={handleReset}
                 aria-label="Restart conversation"
                 title="Restart chat"
-                className="p-1.5 rounded-md hover:bg-asher-navy-deep/15 transition-colors cursor-pointer"
+                className="p-1 rounded-md hover:bg-asher-navy-deep/15 transition-colors cursor-pointer"
               >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close customer support chat"
-                className="p-1.5 rounded-md hover:bg-asher-navy-deep/15 transition-colors cursor-pointer"
+                className="p-1 rounded-md hover:bg-asher-navy-deep/15 transition-colors cursor-pointer"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </header>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5 bg-asher-navy">
+          <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2.5 bg-asher-navy min-h-[120px]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -294,11 +285,11 @@ export function CustomerSupportWidget({
                   msg.sender === 'user' ? 'items-end' : 'items-start'
                 }`}
               >
-                <span className="text-[10px] font-mono text-slate-400 mb-1 px-1">
+                <span className="text-[9px] font-mono text-slate-400 mb-0.5 px-0.5">
                   {msg.sender === 'user' ? 'You' : 'Customer Support'} · {msg.time}
                 </span>
                 <div
-                  className={`max-w-[88%] rounded-xl px-3.5 py-2.5 text-[13.5px] leading-relaxed whitespace-pre-line ${
+                  className={`max-w-[90%] rounded-lg px-2.5 py-2 text-xs leading-relaxed whitespace-pre-line ${
                     msg.sender === 'user'
                       ? 'bg-asher-gold text-asher-navy-deep font-medium rounded-br-xs'
                       : 'bg-asher-card text-slate-100 border border-white/10 rounded-bl-xs'
@@ -359,34 +350,13 @@ export function CustomerSupportWidget({
               </div>
             )}
 
-            {/* Quick topic buttons */}
-            {messages.length <= 2 && !typing && (
-              <div className="pt-1">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2 px-0.5">
-                  Quick topics
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {QUICK_TOPICS.map((topic) => (
-                    <button
-                      key={topic}
-                      type="button"
-                      onClick={() => sendMessage(topic)}
-                      className="px-2.5 py-1.5 rounded-md text-xs font-medium text-white bg-asher-card hover:bg-asher-card-hover border border-asher-gold/35 hover:border-asher-gold transition-colors cursor-pointer"
-                    >
-                      {topic}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             <div ref={endRef} />
           </div>
 
           {/* Input */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 p-2.5 bg-asher-navy-deep border-t border-white/10"
+            className="flex items-center gap-1.5 p-2 bg-asher-navy-deep border-t border-white/10"
           >
             <input
               type="text"
@@ -394,15 +364,15 @@ export function CustomerSupportWidget({
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type your question..."
               aria-label="Type your support question"
-              className="flex-1 bg-asher-card text-sm text-white placeholder:text-slate-400 rounded-lg px-3.5 py-2.5 border border-white/10 focus:outline-none focus:border-asher-gold transition-colors"
+              className="flex-1 min-w-0 bg-asher-card text-xs text-white placeholder:text-slate-400 rounded-md px-2.5 py-2 border border-white/10 focus:outline-none focus:border-asher-gold transition-colors"
             />
             <button
               type="submit"
               disabled={!input.trim()}
               aria-label="Send message"
-              className="h-10 w-10 rounded-lg bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shrink-0"
+              className="h-8 w-8 rounded-md bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shrink-0"
             >
-              <Send className="h-4 w-4" aria-hidden="true" />
+              <Send className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </form>
         </section>
@@ -413,17 +383,17 @@ export function CustomerSupportWidget({
         type="button"
         onClick={handleToggle}
         aria-label={open ? 'Close Customer Support chat' : 'Open Customer Support chat'}
-        className="relative h-14 w-14 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_12px_28px_rgba(3,10,20,0.6)] inline-flex items-center justify-center transition-transform hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
+        className="relative h-12 w-12 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_10px_24px_rgba(3,10,20,0.58)] inline-flex items-center justify-center transition-transform hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
       >
         {open ? (
-          <X className="h-6 w-6" strokeWidth={2.4} aria-hidden="true" />
+          <X className="h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
         ) : (
-          <MessageCircle className="h-6 w-6" strokeWidth={2.3} aria-hidden="true" />
+          <MessageCircle className="h-5 w-5" strokeWidth={2.3} aria-hidden="true" />
         )}
         {!open && hasUnread && (
           <span
             aria-hidden="true"
-            className="absolute -top-0.5 -right-0.5 h-5 w-5 rounded-full bg-rose-500 text-white text-[11px] font-bold inline-flex items-center justify-center ring-2 ring-asher-navy"
+            className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-rose-500 text-white text-[10px] font-bold inline-flex items-center justify-center ring-2 ring-asher-navy"
           >
             1
           </span>
