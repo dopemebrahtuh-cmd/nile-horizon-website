@@ -55,7 +55,7 @@ const JOB_DEPARTMENTS = [
     location: 'Nationwide Field Projects',
     type: 'Full-Time',
     summary:
-      'Champion our BE VIGILANT! zero-injury programme, conduct daily pre-task hazard analyses (PTHA), harness inspections, and ISO-aligned quality audits.',
+      'Champion our zero-injury HSE program, conduct daily pre-task hazard analyses (PTHA), harness inspections, and ISO-aligned quality audits.',
     requirements: [
       'Degree or certified qualification in Occupational Health & Safety / Engineering',
       'Familiarity with ISO 9001 & ISO 45001 construction safety frameworks',

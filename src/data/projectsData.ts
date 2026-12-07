@@ -107,7 +107,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     subLabel: 'SUBSTATION · CIVIL & INSTALLATION',
     title: 'Sebeta 2 Substation Site Delivery',
     description:
-      'Site establishment, civil foundations and installation of substation equipment for the Sebeta 2 grid injection point — delivered under a full HSE programme with zero lost-time injuries.',
+      'Site establishment, civil foundations and installation of substation equipment for the Sebeta 2 grid injection point — delivered under a full HSE program with zero lost-time injuries.',
     image: '/assets/extracted/projects/sebeta_2_substation.jpg',
     disciplineOption: 'Industrial & Commercial Power Construction',
   },
@@ -293,7 +293,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     subLabel: 'TRAFFIC & WAYFINDING',
     title: 'EV Charging Bay Marking & Traffic Layout',
     description:
-      'Site wayfinding and traffic layout for public charging bays — surface marking, bay numbering, accessible clearances and signage aligned with the national EV roll-out programme.',
+      'Site wayfinding and traffic layout for public charging bays — surface marking, bay numbering, accessible clearances and signage aligned with the national EV roll-out program.',
     image: '/assets/extracted/projects/ev_charging_bay_marking.jpg',
     disciplineOption: 'EV Charging & Fleet Electrification',
   },
@@ -306,7 +306,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     subLabel: 'CONCRETE FRAME & CRANE OPERATIONS',
     title: 'High-Rise Structural Frame & Crane Erection',
     description:
-      'Cast-in-place frame for a multi-storey commercial complex — slab cycles, column and beam reinforcement, crane erection and a documented pour schedule delivered to programme.',
+      'Cast-in-place frame for a multi-story commercial complex — slab cycles, column and beam reinforcement, crane erection and a documented pour schedule delivered to program.',
     image: '/assets/extracted/projects/high_rise_structural_frame.jpg',
     disciplineOption: 'Industrial & Commercial Power Construction',
   },
@@ -326,9 +326,9 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     sectorId: 'construction-steelwork',
     sectorBadge: 'CONSTRUCTION & STEELWORK',
     subLabel: 'SCAFFOLD & TEMPORARY WORKS',
-    title: 'Multi-Storey Slab Formwork & Propping',
+    title: 'Multi-Story Slab Formwork & Propping',
     description:
-      'Proprietary formwork and propping for suspended slabs — design, installation, striking cycles and load transfer engineered for the floor-to-floor programme.',
+      'Proprietary formwork and propping for suspended slabs — design, installation, striking cycles and load transfer engineered for the floor-to-floor program.',
     image: '/assets/extracted/projects/multi_storey_slab_formwork.jpg',
     disciplineOption: 'Industrial & Commercial Power Construction',
   },

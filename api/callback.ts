@@ -93,6 +93,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   const entityName =
     typeof rawBody.entityName === 'string' ? stripHeaderBreaks(rawBody.entityName) : '';
+  const contactName =
+    typeof rawBody.contactName === 'string' ? stripHeaderBreaks(rawBody.contactName) : '';
   const executiveEmail =
     typeof rawBody.executiveEmail === 'string'
       ? stripHeaderBreaks(rawBody.executiveEmail)
@@ -107,7 +109,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!entityName || entityName.length > 150) {
-    return res.status(400).json({ ok: false, error: 'Please provide a valid Entity / Authority name.' });
+    return res.status(400).json({ ok: false, error: 'Please provide a valid Company / Organization name.' });
+  }
+  if (contactName.length > 150) {
+    return res.status(400).json({ ok: false, error: 'Contact name & title is too long.' });
   }
   if (!executiveEmail || executiveEmail.length > 200 || !emailRegex.test(executiveEmail)) {
     return res.status(400).json({ ok: false, error: 'Please provide a valid email address.' });
@@ -136,16 +141,17 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     });
   }
 
-  const subject = `Callback Request (${discipline}) — ${entityName}`;
+  const subject = `Engineering Consultation (${discipline}) — ${entityName}`;
   const textBody = [
-    'New Callback Request — Nile Horizon General Trading PLC',
-    '======================================================',
-    `Entity / Authority Name: ${entityName}`,
+    'New Engineering Consultation — Nile Horizon General Trading PLC',
+    '===============================================================',
+    `Company / Organization: ${entityName}`,
+    ...(contactName ? [`Contact Name & Title: ${contactName}`] : []),
     `Email: ${executiveEmail}`,
     `Phone: ${phone || 'Not provided'}`,
     `Infrastructure Discipline: ${discipline}`,
     '',
-    'Message / Project Scope:',
+    'Project Scope / Technical Requirements:',
     projectScope,
   ].join('\n');
 
@@ -157,10 +163,17 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   const emailHtml = `<a href="mailto:${escapeHtml(executiveEmail)}" style="color: #0e5a8d; text-decoration: none;">${escapeHtml(executiveEmail)}</a>`;
 
+  const contactNameRow = contactName
+    ? `<tr>
+            <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Name &amp; Title:</td>
+            <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(contactName)}</td>
+          </tr>`
+    : '';
+
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; color: #112136; max-width: 600px; margin: 0 auto; border: 1px solid #d9e2ec; border-radius: 10px; overflow: hidden;">
       <div style="background: #112136; color: #e3a734; padding: 20px 24px; border-bottom: 3px solid #e3a734;">
-        <h2 style="margin: 0; font-size: 20px;">New Callback Request</h2>
+        <h2 style="margin: 0; font-size: 20px;">New Consultation Request</h2>
         <p style="margin: 4px 0 0; font-size: 12px; color: #cbd5e1; letter-spacing: 0.08em; text-transform: uppercase;">
           Nile Horizon General Trading PLC · Technical Desk
         </p>
@@ -168,9 +181,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       <div style="padding: 24px; background: #ffffff;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
           <tr>
-            <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; width: 140px; vertical-align: top;">Entity / Authority:</td>
+            <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; width: 145px; vertical-align: top;">Organization:</td>
             <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(entityName)}</td>
           </tr>
+          ${contactNameRow}
           <tr>
             <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Email:</td>
             <td style="padding: 8px 0; color: #0f172a;">${emailHtml}</td>

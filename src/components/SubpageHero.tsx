@@ -64,7 +64,7 @@ export function SubpageHero({
             {Icon && <Icon className="h-4 w-4" aria-hidden="true" />}
             <span>{kicker}</span>
           </p>
-          <h1 className="font-display font-extrabold tracking-tight text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.06] text-balance">
+          <h1 className="font-display font-extrabold tracking-tight text-[clamp(1.78rem,6.4vw,3.45rem)] leading-[1.08] text-balance break-words">
             <span className="text-asher-gold">{titleLead}</span>
             {titleAccent && (
               <>

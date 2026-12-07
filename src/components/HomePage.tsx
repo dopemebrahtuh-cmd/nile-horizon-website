@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ArrowUpRight, Check, Phone } from 'lucide-react';
+import { ArrowUpRight, Award, Check, Phone, ShieldCheck } from 'lucide-react';
 import {
   CAPABILITIES_CONTENT,
   COMPANY_INFO,
@@ -8,7 +7,6 @@ import {
 import { ExpertiseSlider } from './ExpertiseSlider';
 import { SafetyProgramShowcase } from './SafetyProgramShowcase';
 import { FaqSection } from './FaqSection';
-import { Grade5EpcModal } from './Grade5EpcModal';
 import { ResilientImage } from './ResilientImage';
 import type { PageId } from './Header';
 
@@ -23,8 +21,6 @@ export function HomePage({
   onOpenSafetyChart,
   onRequestProposal,
 }: HomePageProps) {
-  const [epcModalOpen, setEpcModalOpen] = useState(false);
-
   return (
     <div id="top" className="bg-asher-navy text-white">
       {/* 1. EXACT ASHER POWER ABOVE-THE-FOLD HERO: Bright steel-blue sky gradient, glowing substation lights, 3-line headline & compact CTA stack */}
@@ -50,84 +46,85 @@ export function HomePage({
 
         <div className="relative z-10 mx-auto w-full max-w-[1220px] px-6 sm:px-8">
           <div className="max-w-[700px]">
-            {/* Stacked Asher Power headline: Your vision, / Our horizon */}
+            {/* Stacked headline with consistent Title Case capitalization */}
             <h1 className="font-display font-extrabold tracking-tight leading-[1.06] drop-shadow-[0_2px_10px_rgba(6,24,44,0.28)]">
               <span className="block text-asher-gold text-[clamp(2.25rem,4.8vw,3.85rem)]">
-                Your vision,
+                Your Vision,
               </span>
               <span className="block text-white text-[clamp(2.6rem,5.6vw,4.5rem)] leading-[1.03] mt-0.5">
-                Our horizon
+                Our Horizon
               </span>
             </h1>
 
+            {/* Core positioning sub-headline */}
+            <p className="mt-4 font-display text-sm sm:text-base font-semibold tracking-wide text-asher-gold/95 uppercase drop-shadow-[0_1px_4px_rgba(6,24,44,0.45)]">
+              Engineering, Construction &amp; Electromechanical Contracting.
+            </p>
+
             {/* Crisp subtitle */}
-            <p className="mt-6 text-[1.05rem] sm:text-xl text-white/95 leading-[1.48] max-w-[40ch] font-light drop-shadow-[0_1px_6px_rgba(6,24,44,0.35)]">
+            <p className="mt-3 text-[1rem] sm:text-lg text-white/92 leading-[1.52] max-w-[44ch] font-light drop-shadow-[0_1px_6px_rgba(6,24,44,0.35)]">
               Building durable structures and reliable electro-mechanical systems—delivered safely and on schedule.
             </p>
 
-            {/* Exact Asher Power button stack visible above the fold */}
-            <div className="mt-9 flex flex-col items-start gap-3.5">
+            {/* Clear CTA hierarchy: prominent Request a Tender / Proposal + compact Email/Call row */}
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 max-w-[290px] sm:max-w-none">
               <button
                 type="button"
                 onClick={onRequestProposal}
-                className="w-[204px] inline-flex items-center justify-center px-6 py-3 text-[15px] font-medium text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[14.5px] font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer shadow-[0_10px_24px_rgba(3,12,24,0.35)] whitespace-nowrap"
               >
-                Request a Quote
+                <span>Request a Tender / Proposal</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               </button>
 
-              <a
-                href={`mailto:${COMPANY_INFO.email}`}
-                className="w-[204px] inline-flex items-center justify-center px-6 py-3 text-[15px] font-medium text-asher-gold border-[1.75px] border-asher-gold bg-asher-navy/20 hover:bg-asher-gold hover:text-asher-navy-deep rounded-md transition-colors backdrop-blur-[2px]"
-              >
-                Email Us
-              </a>
-
-              {/* Bottom icon + compact outlined Grade 5 EPC & Safety buttons */}
-              <div className="mt-0.5 flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2.5 w-full sm:w-auto">
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="flex-1 sm:flex-none h-[48px] inline-flex items-center justify-center px-6 text-[14.5px] font-medium text-white border border-white/45 bg-asher-navy/30 hover:border-asher-gold hover:text-asher-gold rounded-md transition-colors backdrop-blur-[2px]"
+                >
+                  Email Us
+                </a>
                 <a
                   href="tel:+251913421883"
                   aria-label="Call Nile Horizon Procurement Desk"
-                  className="h-11 w-11 rounded-md bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep inline-flex items-center justify-center transition-colors shadow-md"
+                  className="h-[48px] w-[48px] shrink-0 rounded-md border border-white/45 bg-asher-navy/30 hover:border-asher-gold hover:text-asher-gold text-asher-gold inline-flex items-center justify-center transition-colors backdrop-blur-[2px]"
                 >
-                  <Phone className="h-5 w-5" strokeWidth={2.3} aria-hidden="true" />
+                  <Phone className="h-4.5 w-4.5" strokeWidth={2.2} aria-hidden="true" />
                 </a>
-
-                <button
-                  type="button"
-                  onClick={() => setEpcModalOpen(true)}
-                  aria-label="GRADE 5 | EPC — View qualification and delivery details"
-                  className="h-11 px-5 rounded-md border-[1.75px] border-asher-gold bg-asher-navy/20 hover:bg-asher-gold hover:text-asher-navy-deep text-asher-gold text-sm font-semibold tracking-wide uppercase inline-flex items-center gap-2.5 transition-colors cursor-pointer backdrop-blur-[2px]"
-                >
-                  <span>GRADE 5</span>
-                  <span aria-hidden="true" className="h-3.5 w-[1.5px] bg-current opacity-70" />
-                  <span>EPC</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onOpenSafetyChart}
-                  className="h-11 px-5 rounded-md border-[1.75px] border-asher-gold bg-asher-navy/20 hover:bg-asher-gold hover:text-asher-navy-deep text-asher-gold text-sm font-semibold tracking-wide transition-colors cursor-pointer backdrop-blur-[2px]"
-                >
-                  Safety
-                </button>
               </div>
+            </div>
+
+            {/* Subtle, non-clickable trust indicators */}
+            <div
+              aria-label="Company credentials"
+              className="mt-7 pt-4 border-t border-white/18 inline-flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono uppercase tracking-[0.12em] text-white/85 select-none"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Award className="h-3.5 w-3.5 text-asher-gold shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                <span>GRADE 5 · EPC</span>
+              </span>
+              <span aria-hidden="true" className="h-3 w-px bg-white/30" />
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck className="h-3.5 w-3.5 text-asher-gold shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                <span>Safety First</span>
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. EXACT ASHER POWER GOLD-FRAMED CHECKLIST CARDS + CENTERED GOLD QUOTE */}
-      <section className="asher-blueprint-bg pt-10 pb-16 lg:py-20">
+      {/* 2. GOLD-FRAMED CAPABILITY & TRACK-RECORD CARDS */}
+      <section className="asher-blueprint-bg pt-10 pb-14 lg:py-18">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
             {/* Card 1: Construction Works */}
-            <article className="asher-gold-frame rounded-xl p-5 flex flex-col justify-between">
+            <article className="asher-gold-frame rounded-xl p-4 flex flex-col justify-between">
               <div className="flex flex-col flex-1">
-                <h2 className="font-display text-center text-base sm:text-lg font-extrabold tracking-wide text-asher-navy uppercase leading-snug">
+                <h2 className="font-display text-center text-[15px] sm:text-base font-extrabold tracking-wide text-asher-navy uppercase leading-snug">
                   CONSTRUCTION WORKS
                 </h2>
-                <div className="my-3.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
-                <ul className="flex-1 bg-asher-card rounded-lg p-5 sm:p-6 space-y-3 text-sm sm:text-[15px] font-semibold text-white min-h-[218px]">
+                <div className="my-2.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
+                <ul className="flex-1 bg-asher-card rounded-lg p-4 sm:p-5 space-y-2.5 text-[13.5px] sm:text-sm font-semibold text-white">
                   {[
                     'Building & Commercial Construction',
                     'Road & Highway Construction',
@@ -137,7 +134,7 @@ export function HomePage({
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check
-                        className="h-4 w-4 text-asher-gold mt-1 shrink-0"
+                        className="h-4 w-4 text-asher-gold mt-0.5 shrink-0"
                         strokeWidth={2.8}
                         aria-hidden="true"
                       />
@@ -146,26 +143,26 @@ export function HomePage({
                   ))}
                 </ul>
               </div>
-              <div className="mt-4 flex justify-end">
+              <div className="mt-3 flex justify-end">
                 <button
                   type="button"
                   onClick={() => onNavigate('projects')}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold text-asher-gold bg-asher-card hover:bg-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-[13px] font-bold text-asher-gold bg-asher-card hover:bg-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>Read More</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <span>View Civil Capabilities</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </button>
               </div>
             </article>
 
             {/* Card 2: Electromechanical Works */}
-            <article className="asher-gold-frame rounded-xl p-5 flex flex-col justify-between">
+            <article className="asher-gold-frame rounded-xl p-4 flex flex-col justify-between">
               <div className="flex flex-col flex-1">
-                <h2 className="font-display text-center text-base sm:text-lg font-extrabold tracking-wide text-asher-navy uppercase leading-snug">
+                <h2 className="font-display text-center text-[15px] sm:text-base font-extrabold tracking-wide text-asher-navy uppercase leading-snug">
                   ELECTROMECHANICAL WORKS
                 </h2>
-                <div className="my-3.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
-                <ul className="flex-1 bg-asher-card rounded-lg p-5 sm:p-6 space-y-3 text-sm sm:text-[15px] font-semibold text-white min-h-[218px]">
+                <div className="my-2.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
+                <ul className="flex-1 bg-asher-card rounded-lg p-4 sm:p-5 space-y-2.5 text-[13.5px] sm:text-sm font-semibold text-white">
                   {[
                     'High-Voltage Transmission',
                     'Substations & Power Systems',
@@ -175,7 +172,7 @@ export function HomePage({
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check
-                        className="h-4 w-4 text-asher-gold mt-1 shrink-0"
+                        className="h-4 w-4 text-asher-gold mt-0.5 shrink-0"
                         strokeWidth={2.8}
                         aria-hidden="true"
                       />
@@ -184,36 +181,36 @@ export function HomePage({
                   ))}
                 </ul>
               </div>
-              <div className="mt-4 flex justify-end">
+              <div className="mt-3 flex justify-end">
                 <button
                   type="button"
                   onClick={() => onNavigate('capabilities')}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold text-asher-gold bg-asher-card hover:bg-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-[13px] font-bold text-asher-gold bg-asher-card hover:bg-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>Read More</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <span>View Power Capabilities</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </button>
               </div>
             </article>
 
-            {/* Card 2: Projects Portfolio (39 Works) */}
-            <article className="asher-gold-frame rounded-xl p-5 flex flex-col justify-between">
+            {/* Card 3: Flagship Projects */}
+            <article className="asher-gold-frame rounded-xl p-4 flex flex-col justify-between">
               <div className="flex flex-col flex-1">
-                <h2 className="font-display text-center text-lg sm:text-xl font-extrabold tracking-wide text-asher-navy uppercase">
-                  OUR PROJECTS
+                <h2 className="font-display text-center text-[15px] sm:text-base font-extrabold tracking-wide text-asher-navy uppercase leading-snug">
+                  FLAGSHIP PROJECTS
                 </h2>
-                <div className="my-3.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
-                <ul className="flex-1 bg-asher-card rounded-lg p-5 sm:p-6 space-y-3 text-sm sm:text-[15px] font-semibold text-white min-h-[218px]">
+                <div className="my-2.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
+                <ul className="flex-1 bg-asher-card rounded-lg p-4 sm:p-5 space-y-2.5 text-[13.5px] sm:text-sm font-semibold text-white">
                   {[
-                    'Extensive Delivered Works',
-                    'All Work Categories',
-                    'Sebeta 2 & 400kV Corridors',
-                    'Construction & Steelwork',
-                    'Road, Civil & Telecom Towers',
+                    'Sebeta 2 Grid Substation',
+                    '400kV HV Transmission Corridors',
+                    'Multi-Story RC & Steel Frames',
+                    'Urban Asphalt Roads & Culverts',
+                    'Lattice Telecom Towers & Masts',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check
-                        className="h-4 w-4 text-asher-gold mt-1 shrink-0"
+                        className="h-4 w-4 text-asher-gold mt-0.5 shrink-0"
                         strokeWidth={2.8}
                         aria-hidden="true"
                       />
@@ -222,36 +219,36 @@ export function HomePage({
                   ))}
                 </ul>
               </div>
-              <div className="mt-4 flex justify-end">
+              <div className="mt-3 flex justify-end">
                 <button
                   type="button"
                   onClick={() => onNavigate('projects')}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold text-asher-gold bg-asher-card hover:bg-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-[13px] font-bold text-asher-gold bg-asher-card hover:bg-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>Read More</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <span>View Project Portfolio</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </button>
               </div>
             </article>
 
-            {/* Card 3: Safety & Quality */}
-            <article className="asher-gold-frame rounded-xl p-5 flex flex-col justify-between">
+            {/* Card 4: Safety & Quality */}
+            <article className="asher-gold-frame rounded-xl p-4 flex flex-col justify-between">
               <div className="flex flex-col flex-1">
-                <h2 className="font-display text-center text-lg sm:text-xl font-extrabold tracking-wide text-asher-navy uppercase">
+                <h2 className="font-display text-center text-[15px] sm:text-base font-extrabold tracking-wide text-asher-navy uppercase leading-snug">
                   SAFETY &amp; QUALITY
                 </h2>
-                <div className="my-3.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
-                <ul className="flex-1 bg-asher-card rounded-lg p-5 sm:p-6 space-y-3 text-sm sm:text-[15px] font-semibold text-white min-h-[218px]">
+                <div className="my-2.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
+                <ul className="flex-1 bg-asher-card rounded-lg p-4 sm:p-5 space-y-2.5 text-[13.5px] sm:text-sm font-semibold text-white">
                   {[
-                    '100+ Operating Companies',
+                    'ISO 9001 & 45001 Aligned',
                     '52% Lower Incident Rate',
-                    'Zero Injuries Commitment',
-                    'BE VIGILANT! HSE Programme',
-                    'ISO 9001 & 45001 Standards',
+                    'Zero Lost-Time Injury Target',
+                    'Daily Pre-Task Hazard Analysis',
+                    'Accredited QA/QC Supervision',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check
-                        className="h-4 w-4 text-asher-gold mt-1 shrink-0"
+                        className="h-4 w-4 text-asher-gold mt-0.5 shrink-0"
                         strokeWidth={2.8}
                         aria-hidden="true"
                       />
@@ -260,14 +257,14 @@ export function HomePage({
                   ))}
                 </ul>
               </div>
-              <div className="mt-4 flex justify-end">
+              <div className="mt-3 flex justify-end">
                 <button
                   type="button"
                   onClick={() => onNavigate('safety')}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold text-asher-gold bg-asher-card hover:bg-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-[13px] font-bold text-asher-gold bg-asher-card hover:bg-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>Read More</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <span>View HSE Standards</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </button>
               </div>
             </article>
@@ -295,12 +292,6 @@ export function HomePage({
       <FaqSection
         limit={5}
         onNavigate={onNavigate}
-        onRequestQuote={onRequestProposal}
-      />
-      <Grade5EpcModal
-        open={epcModalOpen}
-        onClose={() => setEpcModalOpen(false)}
-        onViewProjects={() => onNavigate('projects')}
         onRequestQuote={onRequestProposal}
       />
     </div>

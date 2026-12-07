@@ -1,71 +1,102 @@
-import { ArrowUpRight } from 'lucide-react';
-import { ABOUT_CONTENT, COMPANY_INFO, SITE_ASSETS } from '../data/nileHorizonData';
+import { ArrowUpRight, Award, Building2, FileCheck2, ShieldCheck } from 'lucide-react';
+import { ABOUT_CONTENT, COMPANY_INFO } from '../data/nileHorizonData';
 import { ResilientImage } from './ResilientImage';
 
 interface AboutSectionProps {
   onStartConversation: () => void;
 }
 
+const VERIFIED_CREDENTIALS = [
+  {
+    icon: Award,
+    label: 'CLASSIFICATION',
+    value: 'Grade 5 EPC',
+    detail: 'Licensed Engineering, Procurement & Construction contractor in Ethiopia.',
+  },
+  {
+    icon: ShieldCheck,
+    label: 'MANAGEMENT SYSTEMS',
+    value: 'ISO 9001 & 45001',
+    detail: 'Operations aligned with international quality and occupational safety standards.',
+  },
+  {
+    icon: FileCheck2,
+    label: 'SAFETY RECORD',
+    value: '52% Lower Rate',
+    detail: 'Incident rate below industry benchmark with a zero lost-time injury target.',
+  },
+  {
+    icon: Building2,
+    label: 'KEY DELIVERABLES',
+    value: 'Civil & 400kV Power',
+    detail: 'Sebeta 2 substation, HV corridors, commercial buildings, roads, bridges & telecom towers.',
+  },
+] as const;
+
 export function AboutSection({ onStartConversation }: AboutSectionProps) {
   return (
     <>
-      {/* Exact Asher Power Full-Bleed Burnished Gold Editorial Band (screenshot 20-36-20) */}
-      <section id="about" className="asher-gold-band text-asher-navy py-20 lg:py-24 overflow-hidden">
+      {/* High-contrast crisp light editorial band for effortless executive readability */}
+      <section
+        id="about"
+        className="bg-[#f8fafc] text-asher-navy py-16 lg:py-24 border-b border-slate-200 overflow-hidden"
+      >
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Real Nile Horizon field engineer photographs with clean Asher Power drop shadow */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Authentic field project photography */}
             <div className="lg:col-span-5 space-y-5">
-              <div className="rounded-md overflow-hidden shadow-[0_22px_45px_-18px_rgba(12,24,40,0.6)] bg-asher-navy">
+              <figure className="rounded-xl overflow-hidden border border-slate-200 shadow-[0_18px_38px_-18px_rgba(12,24,40,0.28)] bg-asher-navy">
                 <ResilientImage
-                  src={SITE_ASSETS.aboutWomanEngineer}
-                  alt="Nile Horizon General Trading PLC field engineer wearing branded white hard hat and safety vest at an active road construction site"
-                  fallbackLabel="Nile Horizon Engineering Team"
-                  className="w-full aspect-[4/3.4] object-cover object-top"
+                  src="/assets/extracted/projects/site_supervision_qaqc.jpg"
+                  alt="On-site civil engineering supervision and quality control inspection in Ethiopia"
+                  fallbackLabel="Site Supervision & QA/QC"
+                  className="w-full aspect-[16/10] object-cover"
                 />
-              </div>
-              <div className="rounded-md overflow-hidden shadow-[0_18px_36px_-16px_rgba(12,24,40,0.5)] bg-[#161f2b] p-2">
+                <figcaption className="px-4 py-2.5 bg-asher-navy text-[11px] font-mono uppercase tracking-wider text-slate-200 flex items-center justify-between gap-2">
+                  <span>Field QA/QC &amp; Site Supervision</span>
+                  <span className="text-asher-gold">Ethiopia</span>
+                </figcaption>
+              </figure>
+
+              <figure className="rounded-xl overflow-hidden border border-slate-200 shadow-[0_18px_38px_-18px_rgba(12,24,40,0.24)] bg-asher-navy">
                 <ResilientImage
-                  src={SITE_ASSETS.heroEngineer}
-                  alt="Nile Horizon General Trading PLC engineer in safety vest looking at industrial plant and crane"
-                  fallbackLabel="Nile Horizon Engineering & Construction"
-                  className="w-full h-auto rounded-xs object-contain"
+                  src="/assets/extracted/projects/sebeta_2_substation.jpg"
+                  alt="Sebeta 2 electrical grid substation infrastructure and power transformers"
+                  fallbackLabel="Sebeta 2 Substation Works"
+                  className="w-full aspect-[16/10] object-cover"
                 />
-              </div>
+                <figcaption className="px-4 py-2.5 bg-asher-navy text-[11px] font-mono uppercase tracking-wider text-slate-200 flex items-center justify-between gap-2">
+                  <span>Sebeta 2 Grid Substation</span>
+                  <span className="text-asher-gold">HV Power</span>
+                </figcaption>
+              </figure>
             </div>
 
-            {/* Verbatim About Copy in high-contrast dark midnight navy on burnished gold */}
+            {/* Clean executive narrative (no duplicate ABOUT NILE HORIZON kicker) */}
             <div className="lg:col-span-7">
-              <p className="font-display text-xs sm:text-sm font-extrabold tracking-widest text-asher-navy/80 uppercase mb-3">
-                {ABOUT_CONTENT.kicker}
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-asher-navy text-balance leading-[1.12]">
+              <div className="h-[3px] w-16 bg-asher-gold mb-4" aria-hidden="true" />
+              <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-asher-navy text-balance leading-[1.14]">
                 {ABOUT_CONTENT.headlineLead} {ABOUT_CONTENT.headlineAccent}
               </h2>
 
-              <div className="mt-6 space-y-4 text-base sm:text-[1.06rem] text-asher-navy/92 leading-relaxed font-medium">
+              <div className="mt-6 space-y-4 text-[15.5px] sm:text-[1.05rem] text-slate-700 leading-[1.72]">
                 {ABOUT_CONTENT.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
 
-              {/* Signature Asher Power oversized translucent closing quote mark callout */}
-              <div className="relative mt-9 py-3">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute -top-6 right-0 sm:right-8 font-display text-[9rem] font-black leading-none text-asher-navy/12"
-                >
-                  ”
-                </span>
-                <p className="relative font-display text-2xl sm:text-3xl font-extrabold text-asher-navy leading-tight max-w-[26ch]">
+              {/* Refined left-bordered motto callout */}
+              <blockquote className="mt-8 pl-5 border-l-4 border-asher-gold py-1">
+                <p className="font-display text-xl sm:text-2xl font-extrabold text-asher-navy leading-tight">
                   {COMPANY_INFO.mottoQuoted}
                 </p>
-              </div>
+              </blockquote>
 
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={onStartConversation}
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold text-asher-gold bg-asher-navy hover:bg-asher-navy-deep rounded-md shadow-lg transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-asher-navy"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-asher-gold bg-asher-navy hover:bg-asher-navy-deep rounded-md shadow-md transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-asher-navy"
                 >
                   <span>{ABOUT_CONTENT.cta}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -76,8 +107,65 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
         </div>
       </section>
 
-      {/* Core Pillars — Asher Power dark-navy stacked row & grid layout (inspired by 20-36-25) */}
-      <section id="pillars" className="bg-asher-navy-deep py-20 lg:py-28 border-t border-white/10">
+      {/* Dedicated Credentials & Qualifications Band */}
+      <section
+        aria-labelledby="credentials-heading"
+        className="bg-asher-navy py-14 lg:py-18 border-b border-white/10"
+      >
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+            <div>
+              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-asher-gold uppercase mb-2">
+                VERIFIED STANDING &amp; GOVERNANCE
+              </p>
+              <h2
+                id="credentials-heading"
+                className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white"
+              >
+                Credentials &amp; Track Record
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onStartConversation}
+              className="self-start md:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-asher-gold border border-asher-gold/55 hover:bg-asher-gold hover:text-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span>Request Official Licenses &amp; Profile</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {VERIFIED_CREDENTIALS.map((cred) => {
+              const Icon = cred.icon;
+              return (
+                <div
+                  key={cred.label}
+                  className="bg-asher-card border border-white/10 rounded-xl p-5 sm:p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="h-10 w-10 rounded-lg bg-asher-gold/12 border border-asher-gold/30 inline-flex items-center justify-center mb-4">
+                      <Icon className="h-5 w-5 text-asher-gold" strokeWidth={2} aria-hidden="true" />
+                    </span>
+                    <p className="font-mono text-[10.5px] font-semibold tracking-widest uppercase text-slate-400">
+                      {cred.label}
+                    </p>
+                    <h3 className="mt-1 font-display text-lg font-extrabold text-asher-gold">
+                      {cred.value}
+                    </h3>
+                    <p className="mt-2 text-xs sm:text-[13.5px] text-slate-200/90 leading-relaxed">
+                      {cred.detail}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Core Pillars */}
+      <section id="pillars" className="bg-asher-navy-deep py-16 lg:py-24">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-xs sm:text-sm font-bold tracking-widest text-white/75 uppercase mb-2">
@@ -91,7 +179,7 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
             {ABOUT_CONTENT.pillars.map((pillar) => (
               <article
                 key={pillar.id}
@@ -108,7 +196,7 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
                       </h3>
                     </div>
                     <ArrowUpRight
-                      className="h-6 w-6 text-asher-gold shrink-0 mt-1"
+                      className="h-5 w-5 text-asher-gold shrink-0 mt-1"
                       strokeWidth={1.9}
                       aria-hidden="true"
                     />

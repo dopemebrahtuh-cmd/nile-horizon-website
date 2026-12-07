@@ -8,6 +8,7 @@ interface ExpertiseSlide {
   group: 'CONSTRUCTION WORKS' | 'ELECTROMECHANICAL WORKS';
   title: string;
   description: string;
+  ctaLabel: string;
   image: string;
   alt: string;
   targetPage: PageId;
@@ -15,103 +16,36 @@ interface ExpertiseSlide {
 
 const SLIDES: ExpertiseSlide[] = [
   {
-    id: 'building-construction',
+    id: 'civil-commercial-construction',
     group: 'CONSTRUCTION WORKS',
-    title: 'Building & Commercial Construction',
+    title: 'Buildings, Roads, Bridges & Telecom Towers',
     description:
-      'Turnkey reinforced concrete structures, multi-storey frames, commercial envelopes, and architectural finishes engineered to lasting quality standards.',
+      'Turnkey reinforced concrete structures, urban asphalt highways, box culverts, structural steelwork, and lattice telecom masts engineered to lasting Grade 5 EPC standards.',
+    ctaLabel: 'View Civil Projects',
     image: '/assets/extracted/projects/multi_storey_slab_formwork.jpg',
-    alt: 'Multi-storey commercial building slab formwork and structural construction',
+    alt: 'Multi-story commercial building slab formwork and structural construction',
     targetPage: 'projects',
   },
   {
-    id: 'road-civil-infrastructure',
-    group: 'CONSTRUCTION WORKS',
-    title: 'Road & Highway Construction',
-    description:
-      'Urban roads, highways, asphalt surfacing, subgrade preparation, and bulk earthworks delivered safely and on schedule.',
-    image: '/assets/extracted/projects/urban_road_completion.jpg',
-    alt: 'Completed urban asphalt road and civil drainage infrastructure',
-    targetPage: 'projects',
-  },
-  {
-    id: 'bridge-culvert-drainage',
-    group: 'CONSTRUCTION WORKS',
-    title: 'Bridge, Culvert & Drainage Structures',
-    description:
-      'Reinforced concrete box culverts, bridge decks, headwalls, stormwater drainage channels, and water civil works built for heavy loads.',
-    image: '/assets/extracted/projects/box_culvert_drainage.jpg',
-    alt: 'Reinforced concrete box culvert and stormwater drainage structure',
-    targetPage: 'projects',
-  },
-  {
-    id: 'structural-steelwork',
-    group: 'CONSTRUCTION WORKS',
-    title: 'Structural Steelwork & Rebar Engineering',
-    description:
-      'Precision steel fixing, heavy foundation reinforcement mats, industrial frames, and commercial structural QA/QC supervision.',
-    image: '/assets/extracted/projects/structural_steel_fixing.jpg',
-    alt: 'Structural steel fixing and reinforcement works on construction site',
-    targetPage: 'projects',
-  },
-  {
-    id: 'telecom-towers-masts',
-    group: 'CONSTRUCTION WORKS',
-    title: 'Telecom Towers & Lattice Masts',
-    description:
-      'Self-supporting lattice towers, guyed masts, microwave relay structures, and turnkey civil foundations for nationwide connectivity.',
-    image: '/assets/extracted/projects/lattice_telecom_tower.jpg',
-    alt: 'Lattice telecom tower erection and structural assembly',
-    targetPage: 'projects',
-  },
-  {
-    id: 'transmission-distribution',
+    id: 'hv-power-substations',
     group: 'ELECTROMECHANICAL WORKS',
-    title: 'Transmission & Distribution Construction',
+    title: '400kV Transmission & Grid Substations',
     description:
-      'High-voltage and medium-voltage transmission corridors, pylon erection, line stringing, and street lighting networks powering communities.',
-    image: '/assets/extracted/cap_hv_tower.jpg',
-    alt: 'High-voltage electrical transmission tower and overhead lines',
-    targetPage: 'projects',
-  },
-  {
-    id: 'substations-transformers',
-    group: 'ELECTROMECHANICAL WORKS',
-    title: 'Substations & Transformer Systems',
-    description:
-      'Grid substation builds, power transformer installation, testing, commissioning, and surge protection across utility networks.',
+      'Utility-scale substations including Sebeta 2, high-voltage overhead transmission corridors, power transformer installation, testing, and commissioning across Ethiopia.',
+    ctaLabel: 'View Power Projects',
     image: '/assets/extracted/projects/sebeta_2_substation.jpg',
     alt: 'Sebeta 2 electrical substation equipment and transformers',
     targetPage: 'projects',
   },
   {
-    id: 'solar-renewable',
+    id: 'renewables-automation-hvac',
     group: 'ELECTROMECHANICAL WORKS',
-    title: 'Solar & Renewable Energy Systems',
+    title: 'Renewable Energy, SCADA & HVAC Systems',
     description:
-      'Dedicated solar design, installation, hybrid smart-grid integration, and clean energy infrastructure built for long-term reliability.',
-    image: '/assets/extracted/cap_renewable.jpg',
-    alt: 'Solar and renewable energy power installation',
-    targetPage: 'projects',
-  },
-  {
-    id: 'switchgear-automation',
-    group: 'ELECTROMECHANICAL WORKS',
-    title: 'Switchgear, SCADA & Automation Systems',
-    description:
-      'Expert switchgear lineups, SCADA controls, protection relays, instrumentation, and low-current building management systems.',
+      'Hybrid solar grid integration, switchgear lineups, SCADA automation controls, fleet EV charging hubs, and commercial HVAC mechanical plants under single-point accountability.',
+    ctaLabel: 'Explore Capabilities',
     image: '/assets/extracted/cap_automation.jpg',
     alt: 'Electrical automation, instrumentation, and SCADA control systems',
-    targetPage: 'capabilities',
-  },
-  {
-    id: 'ev-charging-hvac',
-    group: 'ELECTROMECHANICAL WORKS',
-    title: 'EV Charging Hubs & Commercial HVAC',
-    description:
-      'Fleet electric vehicle charging stations, power distribution boards, rooftop mechanical plants, and commercial HVAC engineering.',
-    image: '/assets/extracted/projects/fleet_ev_charging_hub.jpg',
-    alt: 'Fleet EV charging station hub installation',
     targetPage: 'capabilities',
   },
 ];
@@ -135,7 +69,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
 
   useEffect(() => {
     if (paused) return;
-    const timer = window.setTimeout(nextSlide, 2600);
+    const timer = window.setTimeout(nextSlide, 4200);
     return () => window.clearTimeout(timer);
   }, [paused, activeIndex, nextSlide]);
 
@@ -244,11 +178,11 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
                 onClick={() => onNavigate(activeSlide.targetPage)}
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider uppercase text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer shadow-md"
               >
-                <span>Learn More</span>
+                <span>{activeSlide.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
               </button>
 
-              <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Choose a slide">
+              <div className="flex items-center gap-2" role="tablist" aria-label="Choose a slide">
                 {SLIDES.map((slide, index) => {
                   const isActive = index === activeIndex;
                   return (
@@ -259,10 +193,10 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
                       aria-selected={isActive}
                       aria-label={`Slide ${index + 1}: ${slide.title}`}
                       onClick={() => setActiveIndex(index)}
-                      className={`h-2 rounded-full border transition-all cursor-pointer ${
+                      className={`h-2.5 rounded-full border transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-asher-gold border-asher-gold w-5'
-                          : 'bg-transparent border-white/60 hover:border-asher-gold w-2'
+                          ? 'bg-asher-gold border-asher-gold w-7'
+                          : 'bg-transparent border-white/60 hover:border-asher-gold w-2.5'
                       }`}
                     />
                   );

@@ -37,7 +37,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'safety-quality',
     question: 'How does Nile Horizon maintain its safety and quality record?',
     answer:
-      'Every site operates under our BE VIGILANT! HSE programme and Golden Triad framework aligned with ISO 9001 and ISO 45001 standards. Through rigorous pre-task planning, accredited engineering oversight, and zero-incident accountability, we maintain an incident rate 52% below the national industry benchmark.',
+      'Every site operates under our zero-harm HSE program and Golden Triad framework aligned with ISO 9001 and ISO 45001 standards. Through rigorous pre-task planning, accredited engineering oversight, and zero-incident accountability, we maintain an incident rate 52% below the national industry benchmark.',
     actionLabel: 'Safety & Quality Standards',
     actionPage: 'safety',
   },
@@ -53,7 +53,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'geography-track-record',
     question: 'Where do you operate and what is your project experience?',
     answer:
-      'Headquartered in Sheger City, Ethiopia (Melka Nono Sub City, Bero Wereda), Nile Horizon General Trading PLC has delivered numerous projects across Ethiopia and East Africa, supporting critical utility corridors, industrial developments, and commercial facilities.',
+      'Headquartered in Sheger City, Ethiopia (Melka Nono Sub City, Bero Woreda), Nile Horizon General Trading PLC has delivered numerous projects across Ethiopia and East Africa, supporting critical utility corridors, industrial developments, and commercial facilities.',
     actionLabel: 'About Nile Horizon',
     actionPage: 'about',
   },
@@ -123,16 +123,16 @@ export function FaqSection({
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
                   onClick={() => toggle(item.id)}
-                  className="w-full px-6 sm:px-8 py-6 sm:py-7 text-left flex items-center justify-between gap-6 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-asher-gold"
+                  className="w-full px-5 sm:px-8 py-6 sm:py-7 text-left flex items-center justify-between gap-5 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-asher-gold"
                 >
-                  <span className="font-display text-lg sm:text-[1.22rem] font-bold text-asher-gold leading-snug pr-2">
+                  <span className="font-display text-[15.5px] sm:text-[1.08rem] font-bold text-asher-gold leading-[1.42] pr-2">
                     {item.question}
                   </span>
                   <ArrowUpRight
-                    className={`h-6 w-6 text-asher-gold shrink-0 transition-transform duration-200 ${
+                    className={`h-5 w-5 text-asher-gold shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-90' : ''
                     }`}
-                    strokeWidth={1.75}
+                    strokeWidth={1.8}
                     aria-hidden="true"
                   />
                 </button>

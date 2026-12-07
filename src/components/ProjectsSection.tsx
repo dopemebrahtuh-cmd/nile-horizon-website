@@ -116,7 +116,7 @@ export function ProjectsSection({
           <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2">
             <ResilientImage
               src="/assets/extracted/projects/multi_storey_slab_formwork.jpg"
-              alt="Multi-storey civil building construction and formwork works"
+              alt="Multi-story civil building construction and formwork works"
               fallbackLabel="Construction Works"
               priority
               className="h-full w-full object-cover object-center"

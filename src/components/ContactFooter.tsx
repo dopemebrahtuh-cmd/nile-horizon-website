@@ -1,10 +1,9 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import {
   AlertCircle,
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  ChevronDown,
-  Globe,
   Loader2,
   Mail,
   MapPin,
@@ -24,7 +23,9 @@ interface ContactFooterProps {
 
 interface InquiryFormState {
   entityName: string;
+  contactName: string;
   executiveEmail: string;
+  countryCode: string;
   phone: string;
   discipline: string;
   projectScope: string;
@@ -37,6 +38,27 @@ interface InquiryErrors {
   projectScope?: string;
 }
 
+const COUNTRY_CODES = [
+  { code: '+251', label: '🇪🇹 +251' },
+  { code: '+254', label: '🇰🇪 +254' },
+  { code: '+253', label: '🇩🇯 +253' },
+  { code: '+256', label: '🇺🇬 +256' },
+  { code: '+971', label: '🇦🇪 +971' },
+  { code: '+966', label: '🇸🇦 +966' },
+  { code: '+90', label: '🇹🇷 +90' },
+  { code: '+86', label: '🇨🇳 +86' },
+  { code: '+44', label: '🇬🇧 +44' },
+  { code: '+1', label: '🇺🇸 +1' },
+  { code: '', label: 'Other' },
+] as const;
+
+function buildFullPhone(countryCode: string, localNumber: string): string {
+  const trimmed = localNumber.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('+') || !countryCode) return trimmed;
+  return `${countryCode} ${trimmed}`;
+}
+
 export function ContactFooter({
   selectedDiscipline,
   selectedNote,
@@ -44,7 +66,9 @@ export function ContactFooter({
 }: ContactFooterProps) {
   const [form, setForm] = useState<InquiryFormState>({
     entityName: '',
+    contactName: '',
     executiveEmail: '',
+    countryCode: '+251',
     phone: '',
     discipline: selectedDiscipline || TENDER_PORTAL_CONTENT.disciplines[0],
     projectScope: '',
@@ -80,7 +104,7 @@ export function ContactFooter({
   const validate = (): InquiryErrors => {
     const next: InquiryErrors = {};
     if (!form.entityName.trim()) {
-      next.entityName = 'Please enter your Entity / Authority Name.';
+      next.entityName = 'Please enter your Company / Organization Name.';
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!form.executiveEmail.trim()) {
@@ -89,10 +113,12 @@ export function ContactFooter({
       next.executiveEmail = 'Please enter a valid email address.';
     }
     if (!form.projectScope.trim() || form.projectScope.trim().length < 6) {
-      next.projectScope = 'Please write a short message about your project scope.';
+      next.projectScope = 'Please describe your project scope or technical requirements.';
     }
     return next;
   };
+
+  const fullPhone = buildFullPhone(form.countryCode, form.phone);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -108,8 +134,9 @@ export function ContactFooter({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           entityName: form.entityName.trim(),
+          contactName: form.contactName.trim(),
           executiveEmail: form.executiveEmail.trim(),
-          phone: form.phone.trim(),
+          phone: fullPhone,
           discipline: form.discipline,
           projectScope: form.projectScope.trim(),
           _website: form.website,
@@ -142,7 +169,9 @@ export function ContactFooter({
   const handleReset = () => {
     setForm({
       entityName: '',
+      contactName: '',
       executiveEmail: '',
+      countryCode: '+251',
       phone: '',
       discipline: TENDER_PORTAL_CONTENT.disciplines[0],
       projectScope: '',
@@ -156,27 +185,28 @@ export function ContactFooter({
   const mailtoHref = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
     `Callback Request (${form.discipline}) — ${form.entityName}`
   )}&body=${encodeURIComponent(
-    `Entity / Authority Name: ${form.entityName}\nEmail: ${form.executiveEmail}\nPhone: ${form.phone || 'Not provided'}\nInfrastructure Discipline: ${form.discipline}\n\nMessage / Project Scope:\n${form.projectScope}`
+    `Company / Organization: ${form.entityName}\nContact Name & Title: ${form.contactName || 'Not provided'}\nEmail: ${form.executiveEmail}\nPhone: ${fullPhone || 'Not provided'}\nInfrastructure Discipline: ${form.discipline}\n\nProject Scope / Technical Requirements:\n${form.projectScope}`
   )}`;
+
+  const fieldBoxBase =
+    'w-full rounded-lg bg-[#0d1d33] border px-3.5 py-3 text-sm sm:text-[15px] text-white placeholder:text-slate-400/60 focus:outline-none focus:border-asher-gold focus:ring-1 focus:ring-asher-gold/40 transition-colors';
 
   return (
     <footer
       id="tenders"
-      className="asher-blueprint-bg border-t border-white/10 text-white py-18 lg:py-24"
+      className="asher-blueprint-bg border-t border-white/10 text-white pt-16 pb-24 lg:py-24"
     >
       <div className="mx-auto max-w-[600px] px-5 sm:px-8">
-        {/* Centered single Request a Callback card */}
+        {/* Centered Engineering Consultation Form card */}
         <div
           id="expedited-form"
-          className="bg-asher-card/95 rounded-2xl px-7 py-10 sm:px-11 sm:py-12 shadow-[0_24px_54px_rgba(3,10,20,0.55)] border border-white/8"
+          className="bg-asher-card/95 rounded-2xl px-5 py-8 sm:px-10 sm:py-11 shadow-[0_24px_54px_rgba(3,10,20,0.55)] border border-white/10"
         >
-          <h2 className="font-display text-3xl sm:text-[2.35rem] font-extrabold text-asher-gold tracking-tight leading-[1.12]">
-            Request a
-            <br />
-            Callback
+          <h2 className="font-display text-2xl sm:text-[2rem] font-extrabold text-asher-gold tracking-tight leading-[1.15]">
+            Request an Engineering Consultation
           </h2>
-          <p className="mt-2 font-mono text-[11px] font-semibold tracking-widest text-slate-300/80 uppercase">
-            {TENDER_PORTAL_CONTENT.formTitle} · {TENDER_PORTAL_CONTENT.responseLabel}
+          <p className="mt-2 font-mono text-[11px] font-semibold tracking-widest text-slate-300/85 uppercase">
+            PRIORITY DISPATCH · 24-HOUR RESPONSE
           </p>
 
           {submitted ? (
@@ -190,12 +220,12 @@ export function ContactFooter({
                 Submitted to Technical Desk
               </h3>
               <p className="mt-2.5 text-sm text-slate-200 max-w-md mx-auto leading-relaxed">
-                Thank you, <span className="font-semibold text-white">{form.entityName}</span>.
+                Thank you, <span className="font-semibold text-white">{form.contactName || form.entityName}</span>.
                 Your inquiry for{' '}
                 <span className="font-semibold text-asher-gold">{form.discipline}</span> has been
                 sent directly to{' '}
                 <span className="text-white">{COMPANY_INFO.email}</span>. Our team will contact
-                you shortly.
+                you within 24 hours.
               </p>
               <div className="mt-7 flex items-center justify-center">
                 <button
@@ -208,7 +238,7 @@ export function ContactFooter({
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-7">
+            <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
               {/* Hidden spam-protection honeypot field */}
               <input
                 type="text"
@@ -224,22 +254,23 @@ export function ContactFooter({
               <div>
                 <label
                   htmlFor="entityName"
-                  className="block text-[15px] font-normal text-asher-gold mb-1.5"
+                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
                 >
-                  Entity / Authority name *
+                  Company / Organization Name *
                 </label>
                 <input
                   id="entityName"
-                  name="name"
+                  name="organization"
                   type="text"
                   required
+                  placeholder="e.g., Horizon Industrial PLC / Ministry Office"
                   value={form.entityName}
                   onChange={(e) => {
                     setForm({ ...form, entityName: e.target.value });
                     if (errors.entityName) setErrors({ ...errors, entityName: undefined });
                   }}
-                  className={`w-full bg-transparent border-0 border-b px-0 py-2.5 text-base text-white placeholder:text-slate-400/50 focus:outline-none focus:border-asher-gold transition-colors ${
-                    errors.entityName ? 'border-rose-400' : 'border-slate-300/75'
+                  className={`${fieldBoxBase} ${
+                    errors.entityName ? 'border-rose-400' : 'border-white/18'
                   }`}
                 />
                 {errors.entityName && (
@@ -252,24 +283,43 @@ export function ContactFooter({
 
               <div>
                 <label
-                  htmlFor="executiveEmail"
-                  className="block text-[15px] font-normal text-asher-gold mb-1.5"
+                  htmlFor="contactName"
+                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
                 >
-                  Email *
+                  Your Name &amp; Job Title
+                </label>
+                <input
+                  id="contactName"
+                  name="contactName"
+                  type="text"
+                  placeholder="e.g., Abebe Kebede — Project Engineer"
+                  value={form.contactName}
+                  onChange={(e) => setForm({ ...form, contactName: e.target.value })}
+                  className={`${fieldBoxBase} border-white/18`}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="executiveEmail"
+                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
+                >
+                  Work Email *
                 </label>
                 <input
                   id="executiveEmail"
                   name="email"
                   type="email"
                   required
+                  placeholder="name@company.com"
                   value={form.executiveEmail}
                   onChange={(e) => {
                     setForm({ ...form, executiveEmail: e.target.value });
                     if (errors.executiveEmail)
                       setErrors({ ...errors, executiveEmail: undefined });
                   }}
-                  className={`w-full bg-transparent border-0 border-b px-0 py-2.5 text-base text-white placeholder:text-slate-400/50 focus:outline-none focus:border-asher-gold transition-colors ${
-                    errors.executiveEmail ? 'border-rose-400' : 'border-slate-300/75'
+                  className={`${fieldBoxBase} ${
+                    errors.executiveEmail ? 'border-rose-400' : 'border-white/18'
                   }`}
                 />
                 {errors.executiveEmail && (
@@ -280,27 +330,36 @@ export function ContactFooter({
                 )}
               </div>
 
-              {/* Exact Asher Power Phone row with gold globe + chevron */}
+              {/* Clean Ethiopian flag +251 country code dropdown + distinct phone input box */}
               <div>
                 <label
                   htmlFor="callbackPhone"
-                  className="block text-[15px] font-normal text-asher-gold mb-1.5"
+                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
                 >
-                  Phone
+                  Phone / WhatsApp
                 </label>
-                <div className="flex items-center gap-2.5 border-b border-slate-300/75 focus-within:border-asher-gold transition-colors">
-                  <span className="inline-flex items-center gap-1 text-asher-gold pl-1 pb-1 shrink-0">
-                    <Globe className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
+                <div className="flex items-stretch rounded-lg bg-[#0d1d33] border border-white/18 focus-within:border-asher-gold focus-within:ring-1 focus-within:ring-asher-gold/40 transition-colors overflow-hidden">
+                  <select
+                    aria-label="Country calling code"
+                    value={form.countryCode}
+                    onChange={(e) => setForm({ ...form, countryCode: e.target.value })}
+                    className="bg-[#122640] text-white text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-3 border-r border-white/15 focus:outline-none cursor-pointer shrink-0"
+                  >
+                    {COUNTRY_CODES.map((c) => (
+                      <option key={c.label} value={c.code} className="bg-asher-navy-deep text-white">
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
                   <input
                     id="callbackPhone"
                     name="phone"
                     type="tel"
+                    inputMode="tel"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+251"
-                    className="w-full bg-transparent border-0 px-1 py-2.5 text-base text-white placeholder:text-slate-400/45 focus:outline-none"
+                    placeholder={form.countryCode === '+251' ? '911 234 567' : 'Enter phone number'}
+                    className="flex-1 min-w-0 bg-transparent px-3.5 py-3 text-sm sm:text-[15px] text-white placeholder:text-slate-400/60 focus:outline-none font-mono"
                   />
                 </div>
               </div>
@@ -308,16 +367,16 @@ export function ContactFooter({
               <div>
                 <label
                   htmlFor="discipline"
-                  className="block text-[15px] font-normal text-asher-gold mb-1.5"
+                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
                 >
-                  Infrastructure discipline *
+                  Infrastructure Discipline *
                 </label>
                 <select
                   id="discipline"
                   name="discipline"
                   value={form.discipline}
                   onChange={(e) => setForm({ ...form, discipline: e.target.value })}
-                  className="w-full bg-transparent border-0 border-b border-slate-300/75 px-0 py-2.5 text-sm sm:text-base text-white focus:outline-none focus:border-asher-gold transition-colors cursor-pointer"
+                  className={`${fieldBoxBase} border-white/18 cursor-pointer`}
                 >
                   {TENDER_PORTAL_CONTENT.disciplines.map((opt) => (
                     <option key={opt} value={opt} className="bg-asher-navy-deep text-white">
@@ -330,23 +389,24 @@ export function ContactFooter({
               <div>
                 <label
                   htmlFor="projectScope"
-                  className="block text-[15px] font-normal text-asher-gold mb-1.5"
+                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
                 >
-                  Write a message
+                  Project Scope / Technical Requirements *
                 </label>
                 <textarea
                   id="projectScope"
                   name="message"
-                  rows={3}
+                  rows={4}
                   required
+                  placeholder="Share project scope, site location, estimated capacity/timeline, or tender documents needed..."
                   value={form.projectScope}
                   onChange={(e) => {
                     setForm({ ...form, projectScope: e.target.value });
                     if (errors.projectScope)
                       setErrors({ ...errors, projectScope: undefined });
                   }}
-                  className={`w-full bg-transparent border-0 border-b px-0 py-2.5 text-base text-white placeholder:text-slate-400/50 focus:outline-none focus:border-asher-gold transition-colors resize-y ${
-                    errors.projectScope ? 'border-rose-400' : 'border-slate-300/75'
+                  className={`${fieldBoxBase} resize-y ${
+                    errors.projectScope ? 'border-rose-400' : 'border-white/18'
                   }`}
                 />
                 {errors.projectScope && (
@@ -376,20 +436,23 @@ export function ContactFooter({
                 </div>
               )}
 
-              {/* Exact Asher Power centered clean gold text Submit button */}
-              <div className="pt-2 flex justify-center">
+              {/* High-converting full-width solid gold Submit button */}
+              <div className="pt-2">
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 px-10 py-3 text-lg font-normal text-asher-gold hover:text-white underline-offset-8 hover:underline decoration-asher-gold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-asher-gold rounded-md"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-display font-bold tracking-wide text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md shadow-[0_10px_24px_rgba(3,10,20,0.45)] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      <span>Sending...</span>
+                      <span>Sending Inquiry...</span>
                     </>
                   ) : (
-                    <span>Submit</span>
+                    <>
+                      <span>Submit Project Inquiry</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                    </>
                   )}
                 </button>
               </div>
@@ -397,71 +460,83 @@ export function ContactFooter({
           )}
         </div>
 
-        {/* Exact Asher Power unboxed centered gold Phone, Email & Location icons */}
-        <div id="contact" className="mt-14 space-y-10 text-center">
-          <div className="flex flex-col items-center">
-            <Phone
-              className="h-9 w-9 text-asher-gold fill-asher-gold"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <div className="mt-3.5 space-y-1.5">
+        {/* Anchored contact cards with clean spacing so mobile chat icon never covers details */}
+        <div id="contact" className="mt-10 space-y-4 text-center">
+          <div className="bg-asher-card/65 border border-white/10 rounded-xl px-6 py-5 flex flex-col items-center">
+            <span className="h-10 w-10 rounded-lg bg-asher-gold/12 border border-asher-gold/30 inline-flex items-center justify-center">
+              <Phone
+                className="h-5 w-5 text-asher-gold"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </span>
+            <div className="mt-3.5 space-y-2.5 w-full">
               {COMPANY_INFO.phones.map((item) => (
-                <div key={item.number} className="text-base text-white font-light">
+                <div
+                  key={item.href}
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-center sm:gap-2"
+                >
                   <a
                     href={item.href}
-                    className="font-mono tabular-nums hover:text-asher-gold transition-colors"
+                    className="font-mono text-[15px] font-medium tabular-nums text-white hover:text-asher-gold underline-offset-4 hover:underline transition-colors"
                   >
                     {item.number}
-                  </a>{' '}
-                  <span className="text-[11px] font-sans tracking-wider text-slate-400 uppercase">
-                    · {item.desk}
+                  </a>
+                  <span className="text-[10px] font-sans tracking-[0.14em] text-slate-400 uppercase">
+                    <span className="hidden sm:inline" aria-hidden="true">
+                      ·{' '}
+                    </span>
+                    {item.desk}
                   </span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-col items-center">
-            <Mail
-              className="h-9 w-9 text-asher-gold"
-              strokeWidth={2}
-              aria-hidden="true"
-            />
+          <div className="bg-asher-card/65 border border-white/10 rounded-xl px-4 py-5 flex flex-col items-center">
+            <span className="h-10 w-10 rounded-lg bg-asher-gold/12 border border-asher-gold/30 inline-flex items-center justify-center">
+              <Mail
+                className="h-5 w-5 text-asher-gold"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </span>
             <a
               href={`mailto:${COMPANY_INFO.email}`}
-              className="mt-3.5 text-lg text-white underline underline-offset-4 decoration-white/80 hover:text-asher-gold hover:decoration-asher-gold transition-colors break-all"
+              className="mt-3.5 text-[12.5px] min-[375px]:text-[13.5px] sm:text-base text-white underline underline-offset-4 decoration-white/65 hover:text-asher-gold hover:decoration-asher-gold transition-colors whitespace-nowrap"
             >
               {COMPANY_INFO.email}
             </a>
-            <p className="mt-1 text-xs text-slate-400">{COMPANY_INFO.emailSubtext}</p>
+            <p className="mt-1.5 text-xs text-slate-400">{COMPANY_INFO.emailSubtext}</p>
           </div>
 
-          <div className="flex flex-col items-center">
-            <MapPin
-              className="h-10 w-10 text-asher-gold fill-asher-gold/20"
-              strokeWidth={2}
-              aria-hidden="true"
-            />
-            <p className="mt-3.5 text-base sm:text-lg text-white font-light leading-relaxed max-w-[30ch]">
+          <div className="bg-asher-card/65 border border-white/10 rounded-xl px-8 py-5 flex flex-col items-center">
+            <span className="h-10 w-10 rounded-lg bg-asher-gold/12 border border-asher-gold/30 inline-flex items-center justify-center">
+              <MapPin
+                className="h-5 w-5 text-asher-gold"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </span>
+            <p className="mt-3.5 text-sm sm:text-base text-white font-light leading-relaxed max-w-[26ch] sm:max-w-[34ch]">
               {COMPANY_INFO.headquarters}
             </p>
           </div>
         </div>
 
-        {/* Clean crawlable site links for visitors & Google Search sitelinks */}
+        {/* Clean 2-column mobile grid / inline desktop footer links (consolidated Careers) */}
         <nav
           aria-label="Footer navigation"
-          className="mt-12 pt-8 border-t border-white/12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs sm:text-sm font-semibold text-slate-300"
+          className="mt-10 pt-8 border-t border-white/12 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-x-6 gap-y-3 text-xs sm:text-sm font-semibold text-slate-300 text-center"
         >
           {(
             [
               { label: 'Products & Services', href: '/products-and-services', page: 'capabilities' },
-              { label: 'Vacancy', href: '/vacancy', page: 'vacancy' },
-              { label: 'About Us', href: '/about-us', page: 'about' },
-              { label: 'Jobs', href: '/jobs', page: 'jobs' },
-              { label: 'Contact Us', href: '/contact-us', page: 'contact' },
               { label: 'Projects', href: '/projects', page: 'projects' },
+              { label: 'About Us', href: '/about-us', page: 'about' },
+              { label: 'Safety & Quality', href: '/safety', page: 'safety' },
+              { label: 'Careers', href: '/vacancy', page: 'vacancy' },
+              { label: 'Contact Us', href: '/contact-us', page: 'contact' },
             ] as const
           ).map((link) => (
             <a
@@ -473,7 +548,7 @@ export function ContactFooter({
                   onNavigate(link.page);
                 }
               }}
-              className="hover:text-asher-gold underline-offset-4 hover:underline transition-colors"
+              className="py-0.5 hover:text-asher-gold underline-offset-4 hover:underline transition-colors"
             >
               {link.label}
             </a>

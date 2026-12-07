@@ -1,10 +1,9 @@
 import {
-  AlertTriangle,
   ArrowUpRight,
   BarChart3,
+  ClipboardCheck,
   ShieldCheck,
 } from 'lucide-react';
-import { GOLDEN_TRIAD_CONTENT } from '../data/nileHorizonData';
 import type { PageId } from './Header';
 
 interface SafetyProgramShowcaseProps {
@@ -16,119 +15,111 @@ export function SafetyProgramShowcase({
   onNavigate,
   onOpenSafetyChart,
 }: SafetyProgramShowcaseProps) {
-  const { campaign } = GOLDEN_TRIAD_CONTENT;
-
   return (
     <section
       aria-labelledby="safety-program-heading"
-      className="relative bg-[#0a1626] text-white border-t border-white/10 overflow-hidden"
+      className="relative bg-[#0a1626] text-white border-t border-asher-gold/25 overflow-hidden"
     >
-      {/* Top architectural safety-chevron ribbon */}
-      <div
-        aria-hidden="true"
-        className="h-2 w-full bg-[repeating-linear-gradient(-45deg,#e3a734_0_12px,#0d1f35_12px_24px)] opacity-90"
-      />
-
-      {/* Subtle architectural grid & radial spotlight */}
+      {/* Subtle architectural grid & soft spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 asher-blueprint-bg opacity-65"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-asher-gold/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-asher-gold/8 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[#1a67a3]/15 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[#1a67a3]/12 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-[1120px] px-5 sm:px-8 py-14 lg:py-20">
-        {/* Quiet unboxed kicker line */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold tracking-[0.18em] text-asher-gold uppercase mb-4">
+        {/* Executive HSE kicker */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono font-semibold tracking-[0.16em] text-asher-gold uppercase mb-4">
           <span className="inline-flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{campaign.label}</span>
+            <span>HSE Governance &amp; Compliance</span>
           </span>
           <span aria-hidden="true" className="text-white/30">
             ·
           </span>
-          <span className="text-slate-300 tracking-[0.14em]">ISO 9001 &amp; ISO 45001</span>
+          <span className="text-slate-300 tracking-[0.12em]">
+            ISO 9001 &amp; ISO 45001 Aligned
+          </span>
         </div>
 
         <h2
           id="safety-program-heading"
-          className="font-display font-extrabold tracking-tight leading-[1.04] text-[clamp(2.1rem,4.4vw,3.45rem)] text-balance max-w-3xl"
+          className="font-display font-extrabold tracking-tight leading-[1.08] text-[clamp(1.95rem,4vw,3.15rem)] text-balance max-w-3xl"
         >
-          <span className="block text-asher-gold">BE VIGILANT!</span>
+          <span className="block text-asher-gold">Engineered for Zero Harm.</span>
           <span className="block text-white mt-1">
-            WHILE YOU WORK, INJURIES LURK.
+            Disciplined Safety Across Every Site.
           </span>
         </h2>
 
-        <div className="mt-5 h-[3px] w-24 bg-asher-gold" aria-hidden="true" />
+        <div className="mt-5 h-[2px] w-20 bg-asher-gold/85" aria-hidden="true" />
 
-        {/* High-contrast poster directive pair */}
+        {/* Executive two-column HSE governance cards */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
-          {/* Directive 1: Bold Burnished Gold Warning Block */}
-          <article className="asher-gold-band text-asher-navy rounded-xl p-6 sm:p-7 shadow-xl flex flex-col justify-between">
+          <article className="bg-asher-card/90 text-white rounded-xl p-6 sm:p-7 border border-asher-gold/40 shadow-xl flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-extrabold tracking-widest uppercase text-asher-navy/80 mb-2.5">
-                <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Core Safety Warning</span>
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest uppercase text-asher-gold mb-2.5">
+                <ClipboardCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Proactive Risk Management</span>
               </div>
-              <h3 className="font-display text-lg font-extrabold tracking-tight uppercase leading-snug text-asher-navy">
-                {campaign.warningTitle}
+              <h3 className="font-display text-lg font-bold tracking-tight leading-snug text-white">
+                Preventive Field Controls &amp; Audit Rigor
               </h3>
-              <p className="mt-3 text-sm sm:text-[15px] font-medium text-asher-navy/90 leading-relaxed">
-                {campaign.warningBody}
+              <p className="mt-3 text-sm sm:text-[15px] text-slate-200/90 leading-relaxed">
+                Structured hazard identification, formal permit-to-work authorization, and dedicated HSE engineering oversight ensure every project team operates within strict international safety margins—maintaining an incident rate 52% below the industry benchmark.
               </p>
             </div>
           </article>
 
-          {/* Directive 2: Deep Navy Zero-Injury Standard Block */}
-          <article className="bg-[#122640] text-white rounded-xl p-6 sm:p-7 border border-asher-gold/40 shadow-xl flex flex-col justify-between">
+          <article className="bg-[#122640] text-white rounded-xl p-6 sm:p-7 border border-white/12 shadow-xl flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest uppercase text-asher-gold mb-2.5">
                 <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Zero-Harm Mandate</span>
               </div>
-              <h3 className="font-display text-lg font-extrabold tracking-tight uppercase leading-snug text-asher-gold">
-                {campaign.goalTitle}
+              <h3 className="font-display text-lg font-bold tracking-tight leading-snug text-white">
+                Zero Lost-Time Injuries Standard
               </h3>
-              <p className="mt-3 text-sm sm:text-[15px] text-slate-200 leading-relaxed">
-                {campaign.goalBody}
+              <p className="mt-3 text-sm sm:text-[15px] text-slate-200/90 leading-relaxed">
+                Every jobsite undergoes daily pre-task hazard analysis (PTHA), mandatory arc-flash inspections, high-angle harness checks, and lockout/tagout protocol verification before energized power or mechanical tooling activates.
               </p>
             </div>
           </article>
         </div>
 
-        {/* Primary & Secondary Action Buttons */}
+        {/* Action Buttons */}
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
           <button
             type="button"
             onClick={() => onNavigate('safety')}
             className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-asher-navy bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer shadow-lg whitespace-nowrap"
           >
-            <span>EXPLORE SAFETY PROGRAM</span>
+            <span>Explore HSE Framework</span>
             <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={onOpenSafetyChart}
-            className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-asher-gold border-2 border-asher-gold bg-transparent hover:bg-asher-gold hover:text-asher-navy rounded-md transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-asher-gold border border-asher-gold/75 bg-transparent hover:bg-asher-gold hover:text-asher-navy rounded-md transition-colors cursor-pointer whitespace-nowrap"
           >
             <BarChart3 className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>SAFETY CHART</span>
+            <span>View Safety Metrics</span>
           </button>
         </div>
 
-        {/* Clean 3-column Golden Triad footer anchor strip */}
+        {/* Clean 3-column Golden Triad anchor strip */}
         <div className="mt-10 pt-7 border-t border-white/12 grid grid-cols-1 sm:grid-cols-3 gap-6">
           {[
-            { num: '01', label: 'SAFETY FIRST', sub: 'Be Vigilant! daily behavioral safety' },
-            { num: '02', label: 'QUALITY CONTROL', sub: 'ISO-aligned engineering & inspection' },
-            { num: '03', label: 'TRUE PRODUCTIVITY', sub: 'No shortcuts — on-time delivery' },
+            { num: '01', label: 'SAFETY GOVERNANCE', sub: 'Daily PTHA & permit-to-work controls' },
+            { num: '02', label: 'QUALITY ASSURANCE', sub: 'ISO-aligned engineering & QA/QC audits' },
+            { num: '03', label: 'SCHEDULE INTEGRITY', sub: 'Disciplined execution & on-time handover' },
           ].map((pillar) => (
             <button
               key={pillar.num}
@@ -150,12 +141,6 @@ export function SafetyProgramShowcase({
           ))}
         </div>
       </div>
-
-      {/* Bottom architectural safety-chevron ribbon */}
-      <div
-        aria-hidden="true"
-        className="h-2 w-full bg-[repeating-linear-gradient(-45deg,#e3a734_0_12px,#0d1f35_12px_24px)] opacity-90"
-      />
     </section>
   );
 }

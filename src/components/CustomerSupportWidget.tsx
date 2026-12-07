@@ -38,7 +38,7 @@ function buildInitialMessage(): ChatMessage {
   return {
     id: 'welcome',
     sender: 'support',
-    text: 'Welcome to Nile Horizon General Trading PLC! How can we help you today?',
+    text: 'Welcome to Nile Horizon General Trading PLC. Are you inquiring about EPC contracting, electromechanical works, or equipment procurement?',
     time: getTimeLabel(),
   };
 }
@@ -163,10 +163,25 @@ export function CustomerSupportWidget({
 }: CustomerSupportWidgetProps) {
   const [open, setOpen] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
+  const [scrolling, setScrolling] = useState(false);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [buildInitialMessage()]);
   const endRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let scrollTimer: number | undefined;
+    const onScroll = () => {
+      setScrolling(true);
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => setScrolling(false), 650);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+    };
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -232,7 +247,7 @@ export function CustomerSupportWidget({
   };
 
   return (
-    <div className="fixed bottom-4 right-3.5 sm:right-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end">
       {open && (
         <section
           aria-label="Customer Support Chat"
@@ -378,22 +393,24 @@ export function CustomerSupportWidget({
         </section>
       )}
 
-      {/* Floating launcher button */}
+      {/* Floating launcher button — auto-dims softly while scrolling on mobile */}
       <button
         type="button"
         onClick={handleToggle}
         aria-label={open ? 'Close Customer Support chat' : 'Open Customer Support chat'}
-        className="relative h-12 w-12 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_10px_24px_rgba(3,10,20,0.58)] inline-flex items-center justify-center transition-transform hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
+        className={`relative h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_8px_20px_rgba(3,10,20,0.5)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
+          !open && scrolling ? 'opacity-35 scale-90 sm:opacity-100 sm:scale-100' : 'opacity-95 sm:opacity-100 scale-100'
+        }`}
       >
         {open ? (
-          <X className="h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
+          <X className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.4} aria-hidden="true" />
         ) : (
-          <MessageCircle className="h-5 w-5" strokeWidth={2.3} aria-hidden="true" />
+          <MessageCircle className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.3} aria-hidden="true" />
         )}
         {!open && hasUnread && (
           <span
             aria-hidden="true"
-            className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-rose-500 text-white text-[10px] font-bold inline-flex items-center justify-center ring-2 ring-asher-navy"
+            className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-full bg-rose-500 text-white text-[9px] sm:text-[10px] font-bold inline-flex items-center justify-center ring-2 ring-asher-navy"
           >
             1
           </span>

@@ -39,7 +39,7 @@ const MENU_ITEMS: { label: string; page: PageId; href: string }[] = [
   { label: 'About Us', page: 'about', href: '/about-us' },
   { label: 'Services', page: 'capabilities', href: '/products-and-services' },
   { label: 'Projects', page: 'projects', href: '/projects' },
-  { label: 'Vacancy', page: 'vacancy', href: '/vacancy' },
+  { label: 'Careers', page: 'vacancy', href: '/vacancy' },
   { label: 'Safety', page: 'safety', href: '/safety' },
   { label: 'FAQ', page: 'faq', href: '/faq' },
 ];
@@ -74,31 +74,31 @@ export function Header({
 
   return (
     <>
-      {/* Exact Asher Power floating translucent rounded blue header */}
-      <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-3.5 pointer-events-none">
-        <div
-          className={`pointer-events-auto mx-auto max-w-[1220px] h-[68px] px-5 sm:px-7 rounded-2xl flex items-center justify-between gap-6 transition-all duration-200 ${
-            scrolled
-              ? 'bg-[#0f2b46]/92 backdrop-blur-md shadow-[0_14px_32px_rgba(4,16,32,0.45)] border border-white/10'
-              : 'bg-[#176194]/48 backdrop-blur-md shadow-[0_12px_30px_rgba(6,28,50,0.32)] border border-white/10'
-          }`}
-        >
-          {/* Logo + Stacked Wordmark matching Asher Power's ASHER / POWER lockup */}
+      {/* Slim, crisp sticky header with solid backdrop-blur so scrolled content never clashes underneath */}
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-200 border-b ${
+          scrolled
+            ? 'bg-[#0b1b2e]/97 backdrop-blur-xl border-white/12 shadow-[0_8px_24px_rgba(3,10,20,0.55)]'
+            : 'bg-[#0d3b62]/78 backdrop-blur-md border-white/10'
+        }`}
+      >
+        <div className="mx-auto max-w-[1220px] h-[62px] sm:h-[66px] px-4 sm:px-7 flex items-center justify-between gap-4 sm:gap-6">
+          {/* Logo + Stacked Wordmark */}
           <button
             type="button"
             onClick={() => handleSelect('home')}
-            className="inline-flex items-center gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-asher-gold"
+            className="inline-flex items-center gap-2.5 sm:gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-asher-gold"
           >
             <img
               src={SITE_ASSETS.logo}
               alt="Nile Horizon logo"
-              className="h-10 w-auto object-contain shrink-0"
+              className="h-10 sm:h-11 w-auto object-contain shrink-0 saturate-[0.65] brightness-105 contrast-105 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
             />
             <span className="flex flex-col leading-none">
-              <span className="font-display text-lg sm:text-xl font-extrabold tracking-wide text-white">
+              <span className="font-display text-base sm:text-lg font-extrabold tracking-wide text-white">
                 {COMPANY_INFO.brandShort}
               </span>
-              <span className="mt-1 font-display text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] text-white/85 uppercase">
+              <span className="mt-1 font-display text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.2em] text-white/80 uppercase">
                 GENERAL TRADING PLC
               </span>
             </span>

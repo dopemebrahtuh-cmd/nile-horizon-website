@@ -21,19 +21,19 @@ export const COMPANY_INFO = {
   brandTitleCase: 'Nile Horizon General Trading PLC',
   taglineBanner: 'YOUR VISION, OUR HORIZON. . SAFETY FIRST.',
   safetyPrefix: 'SAFETY FIRST:',
-  mottoQuoted: '"Your vision, our horizon"',
-  copyrightLine: '"Your vision, our horizon" – Nile Horizon General Trading PLC © 2026.',
+  mottoQuoted: '"Your Vision, Our Horizon"',
+  copyrightLine: '"Your Vision, Our Horizon" – Nile Horizon General Trading PLC © 2026.',
   footerSummary:
     'Pioneering heavyweight logistics, structural civil engineering supply, and sovereign utility infrastructure across East Africa.',
   headquartersLabel: 'CORPORATE HEADQUARTERS',
-  headquarters: 'Sheger City, Melka Nono Sub City, Bero Wereda, Ethiopia',
+  headquarters: 'Sheger City, Melka Nono Sub City, Bero Woreda, Ethiopia',
   tradeRegistration: 'Trade Registration No: ET-MTC-2026-948271',
   email: 'contact@nilehorizongeneraltrading.com',
   emailSubtext: '24/7 Operations & Emergency Dispatch',
   phones: [
-    { number: '+251913421883', href: 'tel:+251913421883', desk: 'PROCUREMENT DESK' },
-    { number: '+251913800644', href: 'tel:+251913800644', desk: 'OPERATIONS DESK' },
-    { number: '+251713421883', href: 'tel:+251713421883', desk: 'PROJECTS DESK' },
+    { number: '+251 91 342 1883', href: 'tel:+251913421883', desk: 'PROCUREMENT DESK' },
+    { number: '+251 91 380 0644', href: 'tel:+251913800644', desk: 'OPERATIONS DESK' },
+    { number: '+251 71 342 1883', href: 'tel:+251713421883', desk: 'PROJECTS DESK' },
   ],
   complianceTitle: 'ZERO LOST-TIME INJURY TARGET',
   complianceSub: 'ISO 45001 & ISO 14001 Compliant Operations Grid',
@@ -106,7 +106,7 @@ export const ABOUT_CONTENT = {
       id: 'structural-steelwork',
       title: 'Structural Steelwork',
       description:
-        'Heavy structural steel fabrication, erection and bolted/welded connection for industrial plants, warehouses and multi-storey frames.',
+        'Heavy structural steel fabrication, erection and bolted/welded connection for industrial plants, warehouses and multi-story frames.',
       accent: 'gold' as const,
     },
     {
@@ -138,7 +138,7 @@ export const ABOUT_CONTENT = {
       id: 'safety-quality-schedule',
       title: 'Safety, Quality & Schedule',
       description:
-        'Zero-injury programmes, open-book quality control and schedules completed on time and within budget — the standard every project is measured against.',
+        'Zero-injury programs, open-book quality control and schedules completed on time and within budget — the standard every project is measured against.',
       accent: 'green' as const,
     },
   ],
@@ -450,7 +450,7 @@ export const CONTACT_SECTION_CONTENT = {
   headlineLead: 'Reach the desk that',
   headlineAccent: 'delivers',
   intro:
-    'Call, email or write to the Nile Horizon head office — our estimating and project engineering divisions respond to every enquiry, from a single service call to a multi-site capital programme.',
+    'Call, email or write to the Nile Horizon head office — our estimating and project engineering divisions respond to every inquiry, from a single service call to a multi-site capital program.',
 } as const;
 
 export const FOOTER_NAV = {
