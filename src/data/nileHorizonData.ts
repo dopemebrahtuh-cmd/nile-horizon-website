@@ -2,12 +2,12 @@ export const SITE_ASSETS = {
   logo: '/assets/extracted/logo.png',
   heroEngineer: '/assets/extracted/hero_engineer.jpg',
   aboutWomanEngineer: '/assets/extracted/about_woman_engineer.jpg',
-  capHvTower: '/assets/extracted/cap_hv_tower.jpg',
-  capSubstation: '/assets/extracted/cap_substation.jpg',
-  capRenewable: '/assets/extracted/cap_renewable.jpg',
-  capAutomation: '/assets/extracted/cap_automation.jpg',
-  capEvCharging: '/assets/extracted/cap_ev_charging.jpg',
-  capHvac: '/assets/extracted/cap_hvac.jpg',
+  capHvTower: '/assets/extracted/projects/400kv_transmission_corridor.jpg',
+  capSubstation: '/assets/extracted/projects/grid_substation_build.jpg',
+  capRenewable: '/assets/extracted/projects/wind_farm_interconnection.jpg',
+  capAutomation: '/assets/extracted/projects/pcc_switchgear_lineup.jpg',
+  capEvCharging: '/assets/extracted/projects/fleet_ev_charging_hub.jpg',
+  capHvac: '/assets/extracted/projects/commercial_hvac_plant.jpg',
   valuesHardhat: '/assets/extracted/values_hardhat.jpg',
   safetyEngineer: '/assets/extracted/safety_engineer.jpg',
   communitySkyline: '/assets/extracted/community_skyline.jpg',
@@ -163,9 +163,11 @@ export const CAPABILITIES_CONTENT = {
   headlineLead: 'Sovereign & Enterprise',
   headlineAccent: 'Infrastructure Services',
   intro:
-    "You'll find NILE HORIZON GENERAL TRADING PLC companies at work in virtually every sector of the economy for both commercial and public sector clients. They build, power, service, and protect the sophisticated and dynamic systems that create facility environments, from electrical and lighting infrastructure to mechanical and HVAC equipment to security, fire protection, and much more.",
+    'Nile Horizon partners with commercial enterprises and public utilities across Ethiopia as a Grade 5 EPC contractor. We build, power, service, and protect critical infrastructure—from civil structures and high-voltage substations to industrial automation and HVAC.',
   quote:
     'Every structure we build and every system we wire is driven by uncompromising safety, technical excellence, and integrity.',
+  quoteAuthor: 'Leul Mebrahtu',
+  quoteRole: 'Chief Executive Officer · Quality & Safety Commitment',
   actions: [
     { id: 'build', title: 'Build', subtitle: 'Deliver reliable infrastructure' },
     { id: 'power', title: 'Power', subtitle: 'Keep critical systems running' },
@@ -180,10 +182,10 @@ export const CAPABILITIES_CONTENT = {
       title: 'Electrical & High Voltage Infrastructure',
       description:
         'Turnkey overhead transmission corridors, pylon grid erection, live-line maintenance, and heavy industrial distribution spanning regional interconnections.',
-      ctaLabel: 'GRID SPECIFICATION GRADE 1',
+      ctaLabel: 'Request HV Grid Proposal',
       disciplineOption: 'Electrical Grid & High Voltage',
       image: SITE_ASSETS.capHvTower,
-      imageAlt: 'High-voltage steel transmission tower and overhead grid insulators',
+      imageAlt: 'High-voltage 400kV steel transmission tower corridor at sunset',
     },
     {
       id: 'substations',
@@ -192,7 +194,7 @@ export const CAPABILITIES_CONTENT = {
       title: 'Mechanical, Transformers & Substation Power',
       description:
         'Civil substation bases, heavy oil-immersed step-up step-down transformer integration, busbar installations, and thermal testing under load.',
-      ctaLabel: 'STATION POWER & BUSBAR SYSTEMS',
+      ctaLabel: 'Request Substation Proposal',
       disciplineOption: 'Mechanical, Transformers & Substation Power',
       image: SITE_ASSETS.capSubstation,
       imageAlt: 'Heavy oil-immersed power transformer inside a utility substation',
@@ -204,10 +206,10 @@ export const CAPABILITIES_CONTENT = {
       title: 'Renewable Energy & Green Grid Systems',
       description:
         'Multi-megawatt solar photovoltaic farms, wind turbine interconnection corridors, and hybrid battery energy storage solutions (BESS).',
-      ctaLabel: 'UTILITY RENEWABLE INTEGRATION',
+      ctaLabel: 'Request Renewables Proposal',
       disciplineOption: 'Renewable Energy & Green Grid Systems',
       image: SITE_ASSETS.capRenewable,
-      imageAlt: 'Utility solar photovoltaic panels and wind turbines on green hills',
+      imageAlt: 'Utility wind turbines interconnected with overhead transmission lines',
     },
     {
       id: 'automation',
@@ -216,10 +218,10 @@ export const CAPABILITIES_CONTENT = {
       title: 'Switchgear, Building Automation & Control Panels',
       description:
         'Low-to-medium voltage switchgear rooms, programmable logic controllers (PLCs), relay racks, and automated facility supervisory telemetry.',
-      ctaLabel: 'SCADA & REDUNDANT LOGIC',
+      ctaLabel: 'Request Automation Proposal',
       disciplineOption: 'Switchgear, Building Automation & Control Panels',
       image: SITE_ASSETS.capAutomation,
-      imageAlt: 'DIN-rail industrial circuit breakers and control panel wiring',
+      imageAlt: 'Industrial medium- and low-voltage PCC switchgear lineup room',
     },
     {
       id: 'fleet-mobility',
@@ -228,10 +230,10 @@ export const CAPABILITIES_CONTENT = {
       title: 'Modern Fleet EV Charging & Energy Hubs',
       description:
         'High-capacity DC fast-charging distribution networks, public sector bus transit electrification hubs, and automated load balancing depots.',
-      ctaLabel: 'ULTRA-FAST MEGAWATT CHARGING',
+      ctaLabel: 'Request EV Hub Proposal',
       disciplineOption: 'Modern Fleet EV Charging & Energy Hubs',
       image: SITE_ASSETS.capEvCharging,
-      imageAlt: 'Electric vehicle plugged into a modern DC fast-charging station',
+      imageAlt: 'Electric vehicle connected to a commercial DC fast-charging station',
     },
     {
       id: 'mechanical-plants',
@@ -240,10 +242,10 @@ export const CAPABILITIES_CONTENT = {
       title: 'Commercial HVAC & Air Handling Solutions',
       description:
         'Chilled-water central plants, precision hospital clean-room air conditioning, high-volume rooftop units, and building management integration.',
-      ctaLabel: 'CRITICAL CLIMATE CONTROL',
+      ctaLabel: 'Request HVAC Proposal',
       disciplineOption: 'Commercial HVAC & Air Handling Solutions',
       image: SITE_ASSETS.capHvac,
-      imageAlt: 'Technicians installing commercial rooftop HVAC ducting and condenser units',
+      imageAlt: 'Commercial Carrier HVAC condenser unit and stainless chilled-water plant installation',
     },
   ] as CapabilityCard[],
 } as const;

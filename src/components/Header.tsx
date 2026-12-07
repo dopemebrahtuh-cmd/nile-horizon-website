@@ -163,7 +163,7 @@ export function Header({
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-0 z-50 bg-asher-navy px-6 sm:px-10 pt-5 pb-10 overflow-y-auto"
+          className="fixed inset-0 z-[60] bg-asher-navy px-6 sm:px-10 pt-5 pb-10 overflow-y-auto"
         >
           {/* Top-right thin gold close X */}
           <div className="flex justify-end">

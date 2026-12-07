@@ -247,7 +247,7 @@ export function CustomerSupportWidget({
   };
 
   return (
-    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end">
       {open && (
         <section
           aria-label="Customer Support Chat"

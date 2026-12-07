@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight, type LucideIcon } from 'lucide-react';
 import { SITE_ASSETS } from '../data/nileHorizonData';
 import { ResilientImage } from './ResilientImage';
 
@@ -30,7 +30,7 @@ export function SubpageHero({
   backdropSrc = SITE_ASSETS.heroBackdrop,
 }: SubpageHeroProps) {
   return (
-    <section className="relative min-h-[420px] lg:min-h-[470px] flex items-center overflow-hidden pt-28 pb-14 lg:pt-32 lg:pb-16 bg-asher-navy text-white">
+    <section className="relative min-h-[370px] lg:min-h-[440px] flex items-center overflow-hidden pt-24 pb-11 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16 bg-asher-navy text-white">
       <div className="absolute inset-0">
         <ResilientImage
           src={backdropSrc}
@@ -87,7 +87,7 @@ export function SubpageHero({
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-asher-navy bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer shadow-md whitespace-nowrap"
                 >
                   <span>{primaryCtaLabel}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
               {onSecondaryCta && (

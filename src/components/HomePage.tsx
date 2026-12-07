@@ -270,12 +270,20 @@ export function HomePage({
             </article>
           </div>
 
-          {/* Exact Asher Power Centered Gold Quote */}
-          <div className="mt-16 lg:mt-20 max-w-3xl mx-auto text-center">
+          {/* Centered Gold Executive Quote */}
+          <figure className="mt-16 lg:mt-20 max-w-3xl mx-auto text-center">
             <blockquote className="font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-extrabold text-asher-gold text-balance leading-snug">
               “{CAPABILITIES_CONTENT.quote}”
             </blockquote>
-          </div>
+            <figcaption className="mt-4 flex flex-col items-center gap-0.5">
+              <span className="font-display text-sm font-bold tracking-wide text-white">
+                — {CAPABILITIES_CONTENT.quoteAuthor}
+              </span>
+              <span className="font-mono text-[11px] tracking-wider uppercase text-slate-400">
+                {CAPABILITIES_CONTENT.quoteRole}
+              </span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
