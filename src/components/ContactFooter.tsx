@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Globe,
+  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -25,6 +26,7 @@ interface InquiryFormState {
   phone: string;
   discipline: string;
   projectScope: string;
+  website: string;
 }
 
 interface InquiryErrors {
@@ -43,8 +45,11 @@ export function ContactFooter({
     phone: '',
     discipline: selectedDiscipline || TENDER_PORTAL_CONTENT.disciplines[0],
     projectScope: '',
+    website: '',
   });
   const [errors, setErrors] = useState<InquiryErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -86,12 +91,49 @@ export function ContactFooter({
     return next;
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
+    setSendError(null);
     if (Object.keys(nextErrors).length > 0) return;
-    setSubmitted(true);
+
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/callback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          entityName: form.entityName.trim(),
+          executiveEmail: form.executiveEmail.trim(),
+          phone: form.phone.trim(),
+          discipline: form.discipline,
+          projectScope: form.projectScope.trim(),
+          _website: form.website,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        notConfigured?: boolean;
+      };
+
+      if (response.ok && data.ok) {
+        setSubmitted(true);
+      } else {
+        setSendError(
+          data.error ||
+            'Direct email dispatch is temporarily unavailable. You can try again or use your email app below.'
+        );
+      }
+    } catch {
+      setSendError(
+        'Could not reach the server right now. Please try again or send directly via your email app below.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -101,10 +143,18 @@ export function ContactFooter({
       phone: '',
       discipline: TENDER_PORTAL_CONTENT.disciplines[0],
       projectScope: '',
+      website: '',
     });
     setErrors({});
+    setSendError(null);
     setSubmitted(false);
   };
+
+  const mailtoHref = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+    `Callback Request (${form.discipline}) — ${form.entityName}`
+  )}&body=${encodeURIComponent(
+    `Entity / Authority Name: ${form.entityName}\nEmail: ${form.executiveEmail}\nPhone: ${form.phone || 'Not provided'}\nInfrastructure Discipline: ${form.discipline}\n\nMessage / Project Scope:\n${form.projectScope}`
+  )}`;
 
   return (
     <footer
@@ -139,26 +189,16 @@ export function ContactFooter({
               <p className="mt-2.5 text-sm text-slate-200 max-w-md mx-auto leading-relaxed">
                 Thank you, <span className="font-semibold text-white">{form.entityName}</span>.
                 Your inquiry for{' '}
-                <span className="font-semibold text-asher-gold">{form.discipline}</span> is
-                ready to dispatch to{' '}
-                <span className="text-white">{COMPANY_INFO.email}</span>.
+                <span className="font-semibold text-asher-gold">{form.discipline}</span> has been
+                sent directly to{' '}
+                <span className="text-white">{COMPANY_INFO.email}</span>. Our team will contact
+                you shortly.
               </p>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
-                    `Callback Request (${form.discipline}) — ${form.entityName}`
-                  )}&body=${encodeURIComponent(
-                    `Entity / Authority Name: ${form.entityName}\nEmail: ${form.executiveEmail}\nPhone: ${form.phone || 'Not provided'}\nInfrastructure Discipline: ${form.discipline}\n\nMessage / Project Scope:\n${form.projectScope}`
-                  )}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors"
-                >
-                  <span>Send via Email App</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+              <div className="mt-7 flex items-center justify-center">
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-5 py-3 text-sm font-semibold text-asher-gold border border-asher-gold/60 hover:bg-asher-gold/10 rounded-md transition-colors cursor-pointer"
+                  className="px-6 py-3 text-sm font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer"
                 >
                   New Request
                 </button>
@@ -166,6 +206,17 @@ export function ContactFooter({
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-7">
+              {/* Hidden spam-protection honeypot field */}
+              <input
+                type="text"
+                name="_website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.website}
+                onChange={(e) => setForm({ ...form, website: e.target.value })}
+                className="hidden"
+              />
 
               <div>
                 <label
@@ -303,13 +354,40 @@ export function ContactFooter({
                 )}
               </div>
 
+              {sendError && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-rose-400/50 bg-rose-950/40 px-4 py-3.5 text-xs sm:text-sm text-rose-100 space-y-2.5"
+                >
+                  <p className="flex items-start gap-2">
+                    <AlertCircle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{sendError}</span>
+                  </p>
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex items-center gap-1.5 font-bold text-asher-gold hover:underline underline-offset-4"
+                  >
+                    <span>Send via Email App instead</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              )}
+
               {/* Exact Asher Power centered clean gold text Submit button */}
               <div className="pt-2 flex justify-center">
                 <button
                   type="submit"
-                  className="px-10 py-3 text-lg font-normal text-asher-gold hover:text-white underline-offset-8 hover:underline decoration-asher-gold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-asher-gold rounded-md"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 px-10 py-3 text-lg font-normal text-asher-gold hover:text-white underline-offset-8 hover:underline decoration-asher-gold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-asher-gold rounded-md"
                 >
-                  Submit
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <span>Submit</span>
+                  )}
                 </button>
               </div>
             </form>

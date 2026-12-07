@@ -1,0 +1,223 @@
+import nodemailer from 'nodemailer';
+
+interface ApiRequest {
+  method?: string;
+  body?: unknown;
+  headers?: Record<string, string | string[] | undefined>;
+  socket?: { remoteAddress?: string };
+}
+
+interface ApiResponse {
+  status: (code: number) => ApiResponse;
+  json: (payload: Record<string, unknown>) => void;
+  setHeader: (name: string, value: string) => void;
+}
+
+const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const MAX_REQUESTS_PER_IP = 5;
+const ipHits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (ipHits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= MAX_REQUESTS_PER_IP) {
+    ipHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  ipHits.set(ip, recent);
+  return false;
+}
+
+function getClientIp(req: ApiRequest): string {
+  const fwd = req.headers?.['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.length > 0) {
+    return fwd.split(',')[0].trim();
+  }
+  if (Array.isArray(fwd) && fwd[0]) {
+    return fwd[0].split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function stripHeaderBreaks(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({ ok: false, error: 'Method not allowed.' });
+  }
+
+  const clientIp = getClientIp(req);
+  if (isRateLimited(clientIp)) {
+    return res.status(429).json({
+      ok: false,
+      error: 'Too many requests. Please wait a few minutes and try again.',
+    });
+  }
+
+  const rawBody =
+    typeof req.body === 'string'
+      ? (() => {
+          try {
+            return JSON.parse(req.body) as Record<string, unknown>;
+          } catch {
+            return null;
+          }
+        })()
+      : req.body && typeof req.body === 'object'
+        ? (req.body as Record<string, unknown>)
+        : null;
+
+  if (!rawBody) {
+    return res.status(400).json({ ok: false, error: 'Invalid request payload.' });
+  }
+
+  // Silent honeypot check for automated bots
+  if (typeof rawBody._website === 'string' && rawBody._website.trim().length > 0) {
+    return res.status(200).json({ ok: true });
+  }
+
+  const entityName =
+    typeof rawBody.entityName === 'string' ? stripHeaderBreaks(rawBody.entityName) : '';
+  const executiveEmail =
+    typeof rawBody.executiveEmail === 'string'
+      ? stripHeaderBreaks(rawBody.executiveEmail)
+      : '';
+  const phone =
+    typeof rawBody.phone === 'string' ? stripHeaderBreaks(rawBody.phone) : '';
+  const discipline =
+    typeof rawBody.discipline === 'string' ? stripHeaderBreaks(rawBody.discipline) : '';
+  const projectScope =
+    typeof rawBody.projectScope === 'string' ? rawBody.projectScope.trim() : '';
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!entityName || entityName.length > 150) {
+    return res.status(400).json({ ok: false, error: 'Please provide a valid Entity / Authority name.' });
+  }
+  if (!executiveEmail || executiveEmail.length > 200 || !emailRegex.test(executiveEmail)) {
+    return res.status(400).json({ ok: false, error: 'Please provide a valid email address.' });
+  }
+  if (phone.length > 40) {
+    return res.status(400).json({ ok: false, error: 'Phone number is too long.' });
+  }
+  if (!discipline || discipline.length > 150) {
+    return res.status(400).json({ ok: false, error: 'Please select an infrastructure discipline.' });
+  }
+  if (!projectScope || projectScope.length < 6 || projectScope.length > 4000) {
+    return res.status(400).json({ ok: false, error: 'Please include a brief project scope message.' });
+  }
+
+  const smtpHost = process.env.SMTP_HOST || 'mail.nilehorizongeneraltrading.com';
+  const smtpPort = Number(process.env.SMTP_PORT || '465');
+  const smtpUser = process.env.SMTP_USER || 'contact@nilehorizongeneraltrading.com';
+  const smtpPass = process.env.SMTP_PASS;
+  const toEmail = process.env.CONTACT_TO_EMAIL || 'contact@nilehorizongeneraltrading.com';
+
+  if (!smtpPass) {
+    return res.status(503).json({
+      ok: false,
+      notConfigured: true,
+      error: 'Direct email dispatch is not configured yet.',
+    });
+  }
+
+  const subject = `Callback Request (${discipline}) — ${entityName}`;
+  const textBody = [
+    'New Callback Request — Nile Horizon General Trading PLC',
+    '======================================================',
+    `Entity / Authority Name: ${entityName}`,
+    `Email: ${executiveEmail}`,
+    `Phone: ${phone || 'Not provided'}`,
+    `Infrastructure Discipline: ${discipline}`,
+    '',
+    'Message / Project Scope:',
+    projectScope,
+  ].join('\n');
+
+  const htmlBody = `
+    <div style="font-family: Arial, sans-serif; color: #112136; max-width: 600px; margin: 0 auto; border: 1px solid #d9e2ec; border-radius: 10px; overflow: hidden;">
+      <div style="background: #112136; color: #e3a734; padding: 20px 24px; border-bottom: 3px solid #e3a734;">
+        <h2 style="margin: 0; font-size: 20px;">New Callback Request</h2>
+        <p style="margin: 4px 0 0; font-size: 12px; color: #cbd5e1; letter-spacing: 0.08em; text-transform: uppercase;">
+          Nile Horizon General Trading PLC · Technical Desk
+        </p>
+      </div>
+      <div style="padding: 24px; background: #ffffff;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr>
+            <td style="padding: 8px 0; color: #475569; font-weight: bold; width: 180px;">Entity / Authority:</td>
+            <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(entityName)}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: #475569; font-weight: bold;">Email:</td>
+            <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(executiveEmail)}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: #475569; font-weight: bold;">Phone:</td>
+            <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(phone || 'Not provided')}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: #475569; font-weight: bold;">Discipline:</td>
+            <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(discipline)}</td>
+          </tr>
+        </table>
+        <div style="margin-top: 20px; padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <div style="font-size: 12px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px;">
+            Message / Project Scope
+          </div>
+          <div style="font-size: 14px; line-height: 1.6; color: #0f172a; white-space: pre-wrap;">${escapeHtml(projectScope)}</div>
+        </div>
+        <p style="margin-top: 20px; font-size: 12px; color: #64748b;">
+          Tip: Simply hit <strong>Reply</strong> to respond directly to ${escapeHtml(executiveEmail)}.
+        </p>
+      </div>
+    </div>
+  `;
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpPort === 465,
+      auth: {
+        user: smtpUser,
+        pass: smtpPass,
+      },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
+    });
+
+    await transporter.sendMail({
+      from: `"Nile Horizon Website" <${smtpUser}>`,
+      to: toEmail,
+      replyTo: executiveEmail,
+      subject,
+      text: textBody,
+      html: htmlBody,
+    });
+
+    return res.status(200).json({ ok: true });
+  } catch (err) {
+    console.error('Callback SMTP dispatch error:', err instanceof Error ? err.message : 'Unknown');
+    return res.status(502).json({
+      ok: false,
+      error: 'Unable to deliver your message automatically right now.',
+    });
+  }
+}
