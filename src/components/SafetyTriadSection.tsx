@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import {
-  ArrowDown,
   ArrowRight,
   Award,
   CheckCircle2,
@@ -50,7 +49,7 @@ export function SafetyTriadSection({
             </p>
             <div className="mt-2.5 flex items-center justify-center gap-3">
               <span className="inline-flex items-center justify-center h-11 w-11 rounded-md bg-asher-gold/15 border border-asher-gold/30 text-asher-gold">
-                <ArrowDown className="h-6 w-6" aria-hidden="true" />
+                <ShieldCheck className="h-6 w-6" aria-hidden="true" />
               </span>
               <span className="font-mono text-5xl sm:text-6xl font-bold text-asher-gold tabular-nums tracking-tight">
                 {GOLDEN_TRIAD_CONTENT.indexCard.metric}

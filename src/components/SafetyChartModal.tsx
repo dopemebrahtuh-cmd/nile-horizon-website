@@ -1,4 +1,4 @@
-import { Download, ShieldCheck, X } from 'lucide-react';
+import { CheckCircle2, Download, ShieldCheck, X } from 'lucide-react';
 import {
   ABOUT_CONTENT,
   AFFILIATIONS_CONTENT,
@@ -61,7 +61,7 @@ export function downloadCapabilitiesBrochure() {
       .join('')}
   </div>
 
-  <h2>Safety Performance Index: -52% Lower Than National Industry Benchmark</h2>
+  <h2>HSE Governance &amp; Quality Standards (Executed to ISO 9001 &amp; ISO 45001)</h2>
   <p>${GOLDEN_TRIAD_CONTENT.intro}</p>
   <p><strong>${GOLDEN_TRIAD_CONTENT.campaign.goalTitle}</strong> ${GOLDEN_TRIAD_CONTENT.campaign.goalBody}</p>
   <p>${GOLDEN_TRIAD_CONTENT.synthesis.body}</p>
@@ -97,8 +97,6 @@ export function downloadCapabilitiesBrochure() {
 export function SafetyChartModal({ open, onClose }: SafetyChartModalProps) {
   if (!open) return null;
 
-  const maxRate = 3.5;
-
   return (
     <div
       role="dialog"
@@ -119,9 +117,9 @@ export function SafetyChartModal({ open, onClose }: SafetyChartModalProps) {
             </div>
             <h3
               id="safety-chart-title"
-              className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-white"
+              className="mt-1.5 font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white"
             >
-              -52% Lower Incident Rate vs. National Benchmark
+              Strict HSE Compliance &amp; Daily PTHA Framework
             </h3>
             <p className="mt-1 text-xs sm:text-sm text-slate-300">
               {GOLDEN_TRIAD_CONTENT.indexCard.badge}
@@ -131,71 +129,46 @@ export function SafetyChartModal({ open, onClose }: SafetyChartModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close safety chart"
+            aria-label="Close HSE summary"
             className="h-9 w-9 inline-flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300 mb-6">
-            <span>Total Recordable Incident Rate (TRIR) per 200,000 work hours</span>
-            <div className="flex items-center gap-4 font-medium">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-slate-500" aria-hidden="true" />
-                National Industry Benchmark
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-asher-gold" aria-hidden="true" />
-                Nile Horizon PLC
-              </span>
-            </div>
-          </div>
-
-          {/* Crisp tabular horizontal bar comparison */}
-          <div className="space-y-4">
-            {GOLDEN_TRIAD_CONTENT.chartYears.map((row) => {
-              const natWidth = Math.round((row.national / maxRate) * 100);
-              const nhWidth = Math.round((row.nileHorizon / maxRate) * 100);
-              const diffPct = Math.round(((row.national - row.nileHorizon) / row.national) * 100);
-
-              return (
-                <div key={row.year} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-                    <span className="font-semibold text-white">{row.year}</span>
-                    <span className="text-nile-green font-semibold">
-                      -{diffPct}% below benchmark
-                    </span>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-3">
-                      <div className="h-3 flex-1 bg-asher-navy-deep rounded-xs overflow-hidden">
-                        <div
-                          className="h-full bg-slate-500"
-                          style={{ width: `${natWidth}%` }}
-                        />
-                      </div>
-                      <span className="w-10 text-right font-mono text-xs text-slate-400 tabular-nums">
-                        {row.national.toFixed(2)}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="h-3 flex-1 bg-asher-navy-deep rounded-xs overflow-hidden">
-                        <div
-                          className="h-full bg-asher-gold"
-                          style={{ width: `${nhWidth}%` }}
-                        />
-                      </div>
-                      <span className="w-10 text-right font-mono text-xs font-semibold text-asher-gold tabular-nums">
-                        {row.nileHorizon.toFixed(2)}
-                      </span>
-                    </div>
-                  </div>
+        <div className="p-6 sm:p-7 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {GOLDEN_TRIAD_CONTENT.steps.map((step) => (
+              <div
+                key={step.id}
+                className="rounded-lg bg-asher-navy-deep/80 border border-white/10 p-4 space-y-2.5 sm:last:col-span-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-asher-gold">
+                    {step.protocolName}
+                  </h4>
+                  <span className="font-mono text-[10px] text-slate-400 uppercase">
+                    {step.standardTag}
+                  </span>
                 </div>
-              );
-            })}
+                <ul className="space-y-1.5 text-xs text-slate-200 leading-relaxed">
+                  {step.checklist.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2
+                        className="h-3.5 w-3.5 text-asher-gold mt-0.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
+
+          <p className="text-[11px] font-mono text-slate-400">
+            Note: Project-specific HSE dossiers, subcontract references, and completion certificates are furnished directly during formal tender pre-qualification.
+          </p>
 
           <p className="mt-6 pt-5 border-t border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed">
             {GOLDEN_TRIAD_CONTENT.campaign.goalBody}

@@ -1,14 +1,17 @@
 import { useState, useEffect, useCallback, useRef, type TouchEvent } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ResilientImage } from './ResilientImage';
 import type { PageId } from './Header';
 
 interface ExpertiseSlide {
   id: string;
-  group: 'CONSTRUCTION WORKS' | 'ELECTROMECHANICAL WORKS';
+  shortTab: string;
+  group: string;
   title: string;
   description: string;
+  bullets: string[];
   ctaLabel: string;
+  secondaryCta?: { label: string; page: PageId };
   image: string;
   alt: string;
   targetPage: PageId;
@@ -17,36 +20,61 @@ interface ExpertiseSlide {
 const SLIDES: ExpertiseSlide[] = [
   {
     id: 'civil-commercial-construction',
+    shortTab: '01 · Construction',
     group: 'CONSTRUCTION WORKS',
-    title: 'Buildings, Roads, Bridges & Telecom Towers',
+    title: 'Buildings, Roads, Bridges & Civil Works',
     description:
-      'Turnkey reinforced concrete structures, urban asphalt highways, box culverts, structural steelwork, and lattice telecom masts engineered to lasting Grade 5 EPC standards.',
-    ctaLabel: 'View Civil Projects',
+      'Reinforced concrete structures, urban asphalt roads, box culverts, and heavy steelwork delivered within our licensed Grade 5 scope.',
+    bullets: [
+      'Building & Commercial Construction',
+      'Road & Highway Construction',
+      'Bridge & Culvert Structures',
+      'Structural Steelwork & Industrial',
+      'Water, Drainage & Civil Works',
+    ],
+    ctaLabel: 'View Civil Capabilities',
     image: '/assets/extracted/projects/multi_storey_slab_formwork.jpg',
     alt: 'Multi-storey commercial building slab formwork and structural construction',
     targetPage: 'projects',
   },
   {
-    id: 'hv-power-substations',
+    id: 'electromechanical-power-support',
+    shortTab: '02 · Electromechanical',
     group: 'ELECTROMECHANICAL WORKS',
-    title: 'Grid Substations & HV Transmission Support',
+    title: 'Distribution, Substation & Grid Systems',
     description:
-      'Civil and electromechanical subcontracting on utility substations (including Sebeta 2) and major transmission corridors up to 400kV, alongside distribution transformers and commissioning.',
-    ctaLabel: 'View Power Projects',
+      'Distribution networks, MV/HV power works on utility corridors (including EEP & EEU programmes), renewable tie-ins, and HVAC plant.',
+    bullets: [
+      'Distribution & MV/HV Power Works',
+      'Power Line & Substation Civil / EM Works',
+      'Renewable Energy & Grid Tie',
+      'Automation & SCADA Controls',
+      'EV Charging & HVAC Plant',
+    ],
+    ctaLabel: 'View Power Capabilities',
     image: '/assets/extracted/projects/sebeta_2_substation.jpg',
     alt: 'Sebeta 2 substation full-PPE site execution team',
-    targetPage: 'projects',
+    targetPage: 'capabilities',
   },
   {
-    id: 'renewables-automation-hvac',
-    group: 'ELECTROMECHANICAL WORKS',
-    title: 'Renewable Energy, SCADA & HVAC Systems',
+    id: 'projects-telecom-hse',
+    shortTab: '03 · Telecom & Projects',
+    group: 'FLAGSHIP WORKS & HSE',
+    title: 'Telecom Towers, Flagship Sites & Quality',
     description:
-      'Hybrid solar grid integration, switchgear lineups, SCADA automation controls, fleet EV charging hubs, and commercial HVAC mechanical plants under single-point accountability.',
-    ctaLabel: 'Explore Capabilities',
+      'Field-proven subcontracting and civil delivery executed to ISO 9001 & ISO 45001 standards, with completion documentation available for tender review.',
+    bullets: [
+      'Sebeta 2 Substation Subcontracting',
+      'HV Corridor Support (up to 400kV)',
+      'Multi-Storey RC & Steel Frames',
+      'Lattice Telecom Towers & Masts',
+      'Strict HSE Compliance & Daily PTHA',
+    ],
+    ctaLabel: 'View Project Portfolio',
+    secondaryCta: { label: 'HSE Standards', page: 'safety' },
     image: '/assets/extracted/cap_automation.jpg',
     alt: 'Electrical automation, instrumentation, and SCADA control systems',
-    targetPage: 'capabilities',
+    targetPage: 'projects',
   },
 ];
 
@@ -69,7 +97,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
 
   useEffect(() => {
     if (paused) return;
-    const timer = window.setTimeout(nextSlide, 4200);
+    const timer = window.setTimeout(nextSlide, 5500);
     return () => window.clearTimeout(timer);
   }, [paused, activeIndex, nextSlide]);
 
@@ -107,12 +135,42 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchCancel}
-      className="bg-asher-navy-deep border-y border-white/10 pt-9 pb-16 sm:py-16 lg:py-20"
+      className="asher-blueprint-bg border-y border-white/10 py-8 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-        <div className="rounded-2xl overflow-hidden bg-asher-card border border-asher-gold/30 shadow-[0_24px_54px_rgba(3,10,20,0.55)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Un-zoomed crisp photo frame (top on mobile, right on desktop) */}
-          <div className="relative lg:col-span-7 lg:order-2 bg-[#0a1626] flex items-center justify-center overflow-hidden aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[420px]">
+        {/* Quick category switcher tabs */}
+        <div
+          role="tablist"
+          aria-label="Core capability categories"
+          className="mb-4 flex items-center gap-2 overflow-x-auto pb-1"
+        >
+          {SLIDES.map((slide, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => {
+                  setActiveIndex(index);
+                  setPaused(true);
+                }}
+                className={`shrink-0 px-3.5 py-2 rounded-md font-mono text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-asher-gold text-asher-navy-deep border-asher-gold shadow-sm'
+                    : 'bg-asher-card/85 text-slate-200 border-white/12 hover:border-asher-gold/60 hover:text-asher-gold'
+                }`}
+              >
+                {slide.shortTab}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="rounded-2xl overflow-hidden bg-asher-card border border-asher-gold/35 shadow-[0_20px_46px_rgba(3,10,20,0.52)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          {/* Crisp photo frame (top on mobile, right on desktop) */}
+          <div className="relative lg:col-span-6 lg:order-2 bg-[#0a1626] flex items-center justify-center overflow-hidden aspect-[16/10] lg:aspect-auto lg:min-h-[400px]">
             {SLIDES.map((slide, index) => (
               <div
                 key={slide.id}
@@ -130,22 +188,28 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
               </div>
             ))}
 
-            {/* Subtle left/right arrows over photo edges */}
+            {/* Left/right arrows over photo edges */}
             <button
               type="button"
-              onClick={prevSlide}
+              onClick={() => {
+                prevSlide();
+                setPaused(true);
+              }}
               aria-label="Previous expertise slide"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-asher-navy-deep/80 border border-white/20 hover:border-asher-gold text-white hover:text-asher-gold inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full bg-asher-navy-deep/85 border border-white/20 hover:border-asher-gold text-white hover:text-asher-gold inline-flex items-center justify-center transition-colors cursor-pointer"
             >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
             </button>
             <button
               type="button"
-              onClick={nextSlide}
+              onClick={() => {
+                nextSlide();
+                setPaused(true);
+              }}
               aria-label="Next expertise slide"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-asher-navy-deep/80 border border-white/20 hover:border-asher-gold text-white hover:text-asher-gold inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full bg-asher-navy-deep/85 border border-white/20 hover:border-asher-gold text-white hover:text-asher-gold inline-flex items-center justify-center transition-colors cursor-pointer"
             >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
             </button>
 
             <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-asher-navy-deep/85 border border-asher-gold/40 font-mono text-[11px] font-semibold tracking-wider text-asher-gold">
@@ -153,54 +217,74 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
             </span>
           </div>
 
-          {/* Text & LEARN MORE CTA (bottom on mobile, left on desktop) */}
-          <div className="lg:col-span-5 lg:order-1 p-7 sm:p-10 lg:p-11 flex flex-col justify-between">
+          {/* Merged checklist bullets, title & CTA (bottom on mobile, left on desktop) */}
+          <div className="lg:col-span-6 lg:order-1 p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
             <div>
-              <p className="font-mono text-xs font-semibold tracking-widest uppercase text-asher-gold underline underline-offset-4 decoration-2 decoration-asher-gold">
-                WE ARE EXPERTS IN
-              </p>
-              <p className="mt-3 font-mono text-[11px] font-medium tracking-widest uppercase text-slate-300/80">
-                {activeSlide.group}
-              </p>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] font-semibold tracking-widest uppercase">
+                <span className="text-asher-gold underline underline-offset-4 decoration-2 decoration-asher-gold">
+                  WE ARE EXPERTS IN
+                </span>
+                <span aria-hidden="true" className="text-white/30">
+                  ·
+                </span>
+                <span className="text-slate-300/85">{activeSlide.group}</span>
+              </div>
 
-              <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold text-white tracking-tight leading-[1.14] text-balance">
+              <h2 className="mt-2.5 font-display text-xl sm:text-2xl lg:text-[1.85rem] font-extrabold text-white tracking-tight leading-[1.16] text-balance">
                 {activeSlide.title}
               </h2>
 
-              <p className="mt-4 text-sm sm:text-base text-slate-200/90 leading-relaxed font-light">
+              <p className="mt-2.5 text-sm text-slate-200/90 leading-relaxed">
                 {activeSlide.description}
               </p>
+
+              {/* Merged capability checklist */}
+              <ul className="mt-4 rounded-lg bg-asher-navy-deep/75 border border-white/10 p-3.5 sm:p-4 space-y-2 text-[13px] sm:text-sm font-semibold text-white">
+                {activeSlide.bullets.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check
+                      className="h-4 w-4 text-asher-gold mt-0.5 shrink-0"
+                      strokeWidth={2.8}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/10">
-              <button
-                type="button"
-                onClick={() => onNavigate(activeSlide.targetPage)}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider uppercase text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer shadow-md"
-              >
-                <span>{activeSlide.ctaLabel}</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
-              </button>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => onNavigate(activeSlide.targetPage)}
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs sm:text-sm font-bold tracking-wide uppercase text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer shadow-md"
+                >
+                  <span>{activeSlide.ctaLabel}</span>
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
+                </button>
+                {activeSlide.secondaryCta && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(activeSlide.secondaryCta!.page)}
+                    className="inline-flex items-center gap-1 px-3.5 py-2.5 text-xs font-bold uppercase tracking-wide text-asher-gold border border-asher-gold/55 hover:bg-asher-gold/10 rounded-md transition-colors cursor-pointer"
+                  >
+                    <span>{activeSlide.secondaryCta.label}</span>
+                  </button>
+                )}
+              </div>
 
-              <div className="flex items-center gap-2" role="tablist" aria-label="Choose a slide">
-                {SLIDES.map((slide, index) => {
-                  const isActive = index === activeIndex;
-                  return (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Slide ${index + 1}: ${slide.title}`}
-                      onClick={() => setActiveIndex(index)}
-                      className={`h-2.5 rounded-full border transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-asher-gold border-asher-gold w-7'
-                          : 'bg-transparent border-white/60 hover:border-asher-gold w-2.5'
-                      }`}
-                    />
-                  );
-                })}
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                {SLIDES.map((slide, index) => (
+                  <span
+                    key={slide.id}
+                    className={`h-2 rounded-full border transition-all ${
+                      index === activeIndex
+                        ? 'bg-asher-gold border-asher-gold w-6'
+                        : 'bg-transparent border-white/50 w-2'
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>

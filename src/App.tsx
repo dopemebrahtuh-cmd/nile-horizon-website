@@ -48,7 +48,7 @@ const PAGE_SEO: Record<PageId, { title: string; description: string }> = {
   capabilities: {
     title: 'Products & Services | Nile Horizon General Trading PLC',
     description:
-      'Explore Nile Horizon civil construction and electromechanical EPC services: buildings, roads, bridges, HV transmission, substations, renewable energy, SCADA, and HVAC.',
+      'Explore Nile Horizon civil construction and electromechanical services: buildings, roads, bridges, distribution & MV/HV power works, substations, renewable energy, SCADA, and HVAC.',
   },
   projects: {
     title: 'Projects | Nile Horizon General Trading PLC',
@@ -58,7 +58,7 @@ const PAGE_SEO: Record<PageId, { title: string; description: string }> = {
   about: {
     title: 'About Us | Nile Horizon General Trading PLC',
     description:
-      'Learn about Nile Horizon General Trading PLC — Grade 5 EPC contractor in Sheger City, Ethiopia specializing in construction and electromechanical works.',
+      'Learn about Nile Horizon General Trading PLC — Grade 5 EPC contractor in Sheger City, Ethiopia specialising in construction and electromechanical works.',
   },
   vacancy: {
     title: 'Vacancy | Nile Horizon General Trading PLC',
@@ -73,12 +73,12 @@ const PAGE_SEO: Record<PageId, { title: string; description: string }> = {
   contact: {
     title: 'Contact Us | Nile Horizon General Trading PLC',
     description:
-      'Request a callback or contact Nile Horizon General Trading PLC in Sheger City, Ethiopia via phone (+251 913 421 883) or contact@nilehorizongeneraltrading.com.',
+      'Request an engineering consultation or contact Nile Horizon General Trading PLC in Sheger City, Ethiopia via phone (+251 913 421 883) or contact@nilehorizongeneraltrading.com.',
   },
   safety: {
     title: 'Safety & Quality | Nile Horizon General Trading PLC',
     description:
-      'Discover our Zero-Harm Site Standard HSE programme, ISO 9001 & 45001 aligned quality controls, and 52% lower incident rate across all jobsites.',
+      'Discover our Zero-Harm Site Standard HSE programme, works executed to ISO 9001 & ISO 45001 standards, daily PTHA, and strict site safety compliance.',
   },
   values: {
     title: 'Values & Impact | Nile Horizon General Trading PLC',
@@ -131,10 +131,16 @@ function pageFromPathname(pathname: string): PageId {
   }
 }
 
+function isAdminRoute(): boolean {
+  const clean = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  return clean === '/admin' || window.location.hash.toLowerCase() === '#admin';
+}
+
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(() =>
     pageFromPathname(window.location.pathname)
   );
+  const [adminMode, setAdminMode] = useState<boolean>(() => isAdminRoute());
   const [safetyChartOpen, setSafetyChartOpen] = useState(false);
   const [selectedDiscipline, setSelectedDiscipline] = useState<string>(
     TENDER_PORTAL_CONTENT.disciplines[0]
@@ -152,9 +158,10 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (page: PageId) => {
+      setAdminMode(false);
       setActivePage(page);
       const targetPath = PAGE_PATHS[page] || '/';
-      if (window.location.pathname !== targetPath) {
+      if (window.location.pathname !== targetPath || window.location.hash) {
         window.history.pushState({ page }, '', targetPath);
       }
       if (page === 'contact') {
@@ -166,25 +173,50 @@ export default function App() {
     [scrollToId]
   );
 
+  const handleExitAdmin = useCallback(() => {
+    setAdminMode(false);
+    setActivePage('home');
+    window.history.pushState({ page: 'home' }, '', '/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   useEffect(() => {
     const onPopState = () => {
+      setAdminMode(isAdminRoute());
       setActivePage(pageFromPathname(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('hashchange', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('hashchange', onPopState);
+    };
   }, []);
 
-  // Sync per-page SEO title, description, OG tags, and canonical URL for search engines
+  // Scroll directly to the verified reviews moderation section on /admin
+  useEffect(() => {
+    if (adminMode && activePage === 'home') {
+      const timer = window.setTimeout(() => {
+        scrollToId('reviews');
+      }, 140);
+      return () => window.clearTimeout(timer);
+    }
+  }, [adminMode, activePage, scrollToId]);
+
+  // Sync per-page SEO title, description, OG tags, robots, and canonical URL
   useEffect(() => {
     const seo = PAGE_SEO[activePage] ?? PAGE_SEO.home;
     const canonicalUrl = `https://www.nilehorizongeneraltrading.com${PAGE_PATHS[activePage] || '/'}`;
-    document.title = seo.title;
+    document.title = adminMode
+      ? 'Admin Moderation | Nile Horizon General Trading PLC'
+      : seo.title;
 
     const setMeta = (selector: string, content: string) => {
       const el = document.querySelector<HTMLMetaElement>(selector);
       if (el) el.content = content;
     };
 
+    setMeta('meta[name="robots"]', adminMode ? 'noindex, nofollow' : 'index, follow');
     setMeta('meta[name="description"]', seo.description);
     setMeta('meta[property="og:title"]', seo.title);
     setMeta('meta[property="og:description"]', seo.description);
@@ -194,7 +226,7 @@ export default function App() {
 
     const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.href = canonicalUrl;
-  }, [activePage]);
+  }, [activePage, adminMode]);
 
   const scrollToTenders = useCallback(
     (discipline?: string, note?: string) => {
@@ -233,6 +265,8 @@ export default function App() {
               onNavigate={handleNavigate}
               onOpenSafetyChart={() => setSafetyChartOpen(true)}
               onRequestProposal={() => scrollToTenders()}
+              adminMode={adminMode}
+              onExitAdmin={handleExitAdmin}
             />
           )}
 

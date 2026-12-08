@@ -16,20 +16,20 @@ const VERIFIED_CREDENTIALS = [
   {
     icon: ShieldCheck,
     label: 'MANAGEMENT SYSTEMS',
-    value: 'ISO 9001 & 45001 Aligned',
-    detail: 'Operations aligned with international quality and occupational safety frameworks.',
+    value: 'ISO 9001 & 45001',
+    detail: 'Executed to ISO 9001 quality and ISO 45001 occupational safety standards.',
   },
   {
     icon: FileCheck2,
-    label: 'SAFETY RECORD',
-    value: '52% Lower Rate',
-    detail: 'Incident rate below industry benchmark with a zero lost-time injury target.',
+    label: 'SAFETY GOVERNANCE',
+    value: 'Strict HSE & PTHA',
+    detail: 'Daily pre-task hazard analysis, permit-to-work, and zero lost-time injury target.',
   },
   {
     icon: Building2,
     label: 'KEY DELIVERABLES',
-    value: 'Civil & HV Power',
-    detail: 'Buildings, roads, bridges, telecom towers, plus substation & HV subcontracting (up to 400kV).',
+    value: 'Civil & Power Works',
+    detail: 'Buildings, roads, bridges, telecom towers, plus substation & MV/HV power works.',
   },
 ] as const;
 

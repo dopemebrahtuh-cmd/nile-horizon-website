@@ -24,7 +24,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'services-scope',
     question: 'What construction and electromechanical works do you deliver?',
     answer:
-      'We deliver building construction, heavy structural steelwork, road and civil works, drainage structures, and telecom towers. On the electromechanical side, we deliver electrical distribution networks, substation electromechanical installations, and specialised subcontracting support on major transmission corridors (up to 400kV), alongside renewable energy grid-tie systems, industrial automation and SCADA controls, commercial HVAC plant, and EV charging infrastructure.',
+      'We deliver building construction, heavy structural steelwork, road and civil works, drainage structures, and telecom towers. On the electromechanical side, we deliver electrical distribution networks, substation electromechanical installations, and specialised works on major transmission corridors (up to 400kV), alongside renewable energy grid-tie systems, industrial automation and SCADA controls, commercial HVAC plant, and EV charging infrastructure.',
     actionLabel: 'View Our Projects',
     actionPage: 'projects',
   },
@@ -40,7 +40,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'safety-quality',
     question: 'How does Nile Horizon maintain its safety and quality record?',
     answer:
-      'Every site operates under our zero-harm HSE programme, integrating Quality, Safety, and Schedule Accountability. Our HSE and quality management system is structured around ISO 9001 and ISO 45001 frameworks—combining daily pre-task hazard analyses, permit-to-work controls, and active engineering supervision to maintain a strong zero-incident focus across all active sites.',
+      'Every site operates under our zero-harm HSE programme, integrating Quality, Safety, and Schedule Accountability. Works are executed to ISO 9001 and ISO 45001 standards—combining daily pre-task hazard analyses (PTHA), permit-to-work controls, and active engineering supervision across all active sites.',
     actionLabel: 'Safety & Quality Standards',
     actionPage: 'safety',
   },
@@ -91,7 +91,7 @@ export function FaqSection({
   return (
     <section
       id="faq"
-      className="bg-asher-navy-deep pt-14 pb-24 sm:py-16 lg:py-22 border-t border-white/8"
+      className="bg-asher-navy-deep py-10 sm:py-14 lg:py-16 border-t border-white/8"
     >
       <div className="mx-auto max-w-[920px] px-5 sm:px-8">
         {showHeading && (

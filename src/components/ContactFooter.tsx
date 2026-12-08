@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type ChangeEvent, type FormEvent } from 'react';
+import { useState, useEffect, useRef, type FormEvent } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -9,11 +9,9 @@ import {
   Loader2,
   Mail,
   MapPin,
-  Paperclip,
   Phone,
   ShieldCheck,
   Star,
-  X,
 } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -39,22 +37,11 @@ interface InquiryFormState {
   website: string;
 }
 
-interface AttachedDocument {
-  filename: string;
-  size: number;
-  contentType: string;
-  contentBase64: string;
-}
-
 interface InquiryErrors {
   entityName?: string;
   executiveEmail?: string;
   projectScope?: string;
-  attachment?: string;
 }
-
-const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024; // 3 MB
-const ACCEPTED_FILE_TYPES = '.pdf,.dwg,.dxf,.doc,.docx,.xls,.xlsx,.zip,.png,.jpg,.jpeg';
 
 const COUNTRY_CODES = [
   { code: '+251', label: '🇪🇹 +251' },
@@ -88,12 +75,6 @@ function buildFullPhone(countryCode: string, localNumber: string): string {
   return `${countryCode} ${trimmed}`;
 }
 
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
 export function ContactFooter({
   selectedDiscipline,
   selectedNote,
@@ -109,13 +90,11 @@ export function ContactFooter({
     projectScope: '',
     website: '',
   });
-  const [attachment, setAttachment] = useState<AttachedDocument | null>(null);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [disciplineOpen, setDisciplineOpen] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const disciplineRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -158,55 +137,6 @@ export function ContactFooter({
     }
   }, [selectedNote]);
 
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (file.size > MAX_ATTACHMENT_BYTES) {
-      setAttachment(null);
-      setErrors((prev) => ({
-        ...prev,
-        attachment: `File exceeds the 3 MB limit (${formatFileSize(file.size)}). Please email larger files directly to ${COMPANY_INFO.email}.`,
-      }));
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = typeof reader.result === 'string' ? reader.result : '';
-      const commaIdx = result.indexOf(',');
-      const base64 = commaIdx >= 0 ? result.slice(commaIdx + 1) : '';
-      if (!base64) {
-        setErrors((prev) => ({
-          ...prev,
-          attachment: 'Could not read the selected file. Please try another file.',
-        }));
-        return;
-      }
-      setAttachment({
-        filename: file.name,
-        size: file.size,
-        contentType: file.type || 'application/octet-stream',
-        contentBase64: base64,
-      });
-      setErrors((prev) => ({ ...prev, attachment: undefined }));
-    };
-    reader.onerror = () => {
-      setErrors((prev) => ({
-        ...prev,
-        attachment: 'Could not read the selected file. Please try again.',
-      }));
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const clearAttachment = () => {
-    setAttachment(null);
-    setErrors((prev) => ({ ...prev, attachment: undefined }));
-    if (fileInputRef.current) fileInputRef.current.value = '';
-  };
-
   const validate = (): InquiryErrors => {
     const next: InquiryErrors = {};
     if (!form.entityName.trim()) {
@@ -246,15 +176,6 @@ export function ContactFooter({
           discipline: form.discipline,
           projectScope: form.projectScope.trim(),
           _website: form.website,
-          ...(attachment
-            ? {
-                attachment: {
-                  filename: attachment.filename,
-                  contentType: attachment.contentType,
-                  contentBase64: attachment.contentBase64,
-                },
-              }
-            : {}),
         }),
       });
 
@@ -292,8 +213,6 @@ export function ContactFooter({
       projectScope: '',
       website: '',
     });
-    setAttachment(null);
-    if (fileInputRef.current) fileInputRef.current.value = '';
     setErrors({});
     setSendError(null);
     setSubmitted(false);
@@ -302,27 +221,27 @@ export function ContactFooter({
   const mailtoHref = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
     `Callback Request (${form.discipline}) — ${form.entityName}`
   )}&body=${encodeURIComponent(
-    `Company / Organization: ${form.entityName}\nContact Name & Title: ${form.contactName || 'Not provided'}\nEmail: ${form.executiveEmail}\nPhone: ${fullPhone || 'Not provided'}\nInfrastructure Discipline: ${form.discipline}\n\nProject Scope / Technical Requirements:\n${form.projectScope}`
+    `Company / Organisation: ${form.entityName}\nContact Name & Title: ${form.contactName || 'Not provided'}\nEmail: ${form.executiveEmail}\nPhone: ${fullPhone || 'Not provided'}\nInfrastructure Discipline: ${form.discipline}\n\nProject Scope / Technical Requirements:\n${form.projectScope}`
   )}`;
 
   const fieldBoxBase =
-    'w-full rounded-lg bg-[#0d1d33] border px-3.5 py-3 text-[13.5px] sm:text-[15px] text-white placeholder:text-slate-400/65 focus:outline-none focus:border-asher-gold focus:ring-1 focus:ring-asher-gold/40 transition-colors';
+    'w-full rounded-lg bg-[#0d1d33] border px-3.5 py-2.5 text-[13.5px] sm:text-[15px] text-white placeholder:text-slate-400/65 focus:outline-none focus:border-asher-gold focus:ring-1 focus:ring-asher-gold/40 transition-colors';
 
   return (
     <footer
       id="tenders"
-      className="asher-blueprint-bg border-t border-white/10 text-white pt-16 pb-28 sm:pb-24 lg:py-24"
+      className="asher-blueprint-bg border-t border-white/10 text-white pt-10 pb-20 sm:pb-16 lg:py-16"
     >
       <div className="mx-auto max-w-[600px] px-5 sm:px-8">
         {/* Centered Engineering Consultation Form card */}
         <div
           id="expedited-form"
-          className="bg-asher-card/95 rounded-2xl px-5 py-8 sm:px-10 sm:py-11 shadow-[0_24px_54px_rgba(3,10,20,0.55)] border border-white/10"
+          className="bg-asher-card/95 rounded-2xl px-5 py-6 sm:px-9 sm:py-9 shadow-[0_24px_54px_rgba(3,10,20,0.55)] border border-white/10"
         >
-          <h2 className="font-display text-2xl sm:text-[2rem] font-extrabold text-asher-gold tracking-tight leading-[1.15]">
+          <h2 className="font-display text-2xl sm:text-[1.85rem] font-extrabold text-asher-gold tracking-tight leading-[1.15]">
             Request an Engineering Consultation
           </h2>
-          <p className="mt-2 font-mono text-[11px] font-semibold tracking-widest text-slate-300/85 uppercase">
+          <p className="mt-1.5 font-mono text-[11px] font-semibold tracking-widest text-slate-300/85 uppercase">
             24-HOUR TENDER &amp; PROJECT RESPONSE
           </p>
 
@@ -342,12 +261,12 @@ export function ContactFooter({
                   {form.contactName || form.entityName}
                 </span>
                 . Your inquiry for{' '}
-                <span className="font-semibold text-asher-gold">{form.discipline}</span>
-                {attachment ? ` (with ${attachment.filename})` : ''} has been sent directly to{' '}
+                <span className="font-semibold text-asher-gold">{form.discipline}</span> has been
+                sent directly to{' '}
                 <span className="text-white">{COMPANY_INFO.email}</span>. Our team will respond
                 within 24 business hours.
               </p>
-              <div className="mt-7 flex items-center justify-center">
+              <div className="mt-6 flex items-center justify-center">
                 <button
                   type="button"
                   onClick={handleReset}
@@ -358,7 +277,7 @@ export function ContactFooter({
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
               {/* Hidden spam-protection honeypot field */}
               <input
                 type="text"
@@ -602,68 +521,18 @@ export function ContactFooter({
                 )}
               </div>
 
-              {/* Optional Tender / BOQ / Drawing file attachment */}
-              <div>
-                <label
-                  htmlFor="tenderAttachment"
-                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
+              {/* Direct email link for heavy engineering tender files / BOQs */}
+              <p className="text-[11.5px] text-slate-300/85 leading-relaxed">
+                Sending tender packages, BOQs, or drawings (.PDF, .DWG, .XLSX, .ZIP)? Email files
+                directly to{' '}
+                <a
+                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent('Tender Package / BOQ Submission')}`}
+                  className="text-asher-gold hover:text-white underline underline-offset-2 break-all"
                 >
-                  Attach Tender / BOQ / Drawing{' '}
-                  <span className="font-normal text-slate-400">(Optional)</span>
-                </label>
-                <input
-                  ref={fileInputRef}
-                  id="tenderAttachment"
-                  type="file"
-                  accept={ACCEPTED_FILE_TYPES}
-                  onChange={handleFileChange}
-                  className="sr-only"
-                />
-                {attachment ? (
-                  <div className="flex items-center justify-between gap-3 rounded-lg bg-[#0d1d33] border border-asher-gold/45 px-3.5 py-2.5 text-xs sm:text-sm">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Paperclip
-                        className="h-4 w-4 text-asher-gold shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate text-white font-medium">
-                        {attachment.filename}
-                      </span>
-                      <span className="text-[11px] font-mono text-slate-400 shrink-0">
-                        ({formatFileSize(attachment.size)})
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={clearAttachment}
-                      aria-label="Remove attached file"
-                      className="h-7 w-7 rounded-md inline-flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-                    >
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                ) : (
-                  <label
-                    htmlFor="tenderAttachment"
-                    className="flex items-center justify-center gap-2 rounded-lg bg-[#0d1d33] border border-dashed border-white/25 hover:border-asher-gold/70 px-4 py-3 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors cursor-pointer text-center"
-                  >
-                    <Paperclip
-                      className="h-4 w-4 text-asher-gold shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>Choose PDF, DWG, XLSX, DOCX, or ZIP</span>
-                  </label>
-                )}
-                <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
-                  <span className="font-semibold text-slate-300">Max file size: 3 MB.</span> For larger BOQs or heavy .DWG / .ZIP files, email directly or paste a share link in your message.
-                </p>
-                {errors.attachment && (
-                  <p className="mt-1.5 flex items-start gap-1.5 text-xs text-rose-400">
-                    <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{errors.attachment}</span>
-                  </p>
-                )}
-              </div>
+                  {COMPANY_INFO.email}
+                </a>
+                .
+              </p>
 
               {sendError && (
                 <div

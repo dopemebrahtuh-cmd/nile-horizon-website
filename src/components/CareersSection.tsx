@@ -27,7 +27,7 @@ const JOB_DEPARTMENTS = [
     location: 'Addis Ababa / National Corridors',
     type: 'Full-Time · Project-Based',
     summary:
-      'Execute medium- and high-voltage transmission lines, substations, transformer installation, testing, and commissioning across utility corridors.',
+      'Execute distribution networks, MV/HV power corridors, substations, transformer installation, testing, and commissioning across utility sites.',
     requirements: [
       'B.Sc. in Electrical Power Engineering or Electromechanical Engineering',
       'Experience with MV/HV lines, switchgear, protection relays, or substations',
@@ -67,7 +67,7 @@ const JOB_DEPARTMENTS = [
 const COMPLIANCE_SIGNALS = [
   'Grade 5 EPC Licensed',
   'Ethiopian Labour Law Compliant',
-  'ISO 9001 & ISO 45001 Aligned',
+  'Executed to ISO 9001 & 45001',
   'Zero LTI Safety Commitment',
 ] as const;
 

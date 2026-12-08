@@ -55,7 +55,7 @@ export const PROJECTS_PAGE_CONTENT = {
   stats: [
     { value: '30+', label: 'Delivered Works & Packages', actionLabel: 'Browse Portfolio' },
     { value: '9', label: 'Engineering Disciplines', actionLabel: 'View Specifications' },
-    { value: '52%', label: 'Below Industry Incident Rate', actionLabel: 'Safety & Standards' },
+    { value: 'Zero LTI', label: 'Strict HSE & Daily PTHA', actionLabel: 'Safety & Standards' },
   ],
   bottomCta: {
     title: 'Have a similar project in mind?',

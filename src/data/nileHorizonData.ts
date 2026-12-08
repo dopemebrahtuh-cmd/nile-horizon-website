@@ -37,8 +37,8 @@ export const COMPANY_INFO = {
     { number: '+251 71 342 1883', href: 'tel:+251713421883', desk: 'PROJECTS DESK' },
   ],
   complianceTitle: 'ZERO LOST-TIME INJURY TARGET',
-  complianceSub: 'ISO 45001 & ISO 14001 Compliant Operations Grid',
-  credentials: ['GRADE 1 INDUSTRIAL GENERAL TRADING', 'VERIFIED STATE PARTNER'],
+  complianceSub: 'Executed to ISO 9001 & ISO 45001 Standards',
+  credentials: ['GRADE 5 LICENSED CONTRACTOR', 'COMMERCIAL & TIN REGISTERED'],
   sovereignReliability: {
     title: 'SOVEREIGN RELIABILITY',
     body: 'Fully licensed for pan-African cross-border strategic material transit and industrial equipment procurement.',
@@ -51,22 +51,22 @@ export const HERO_CONTENT = {
   headlineAccent: 'Construction & Electromechanical',
   headlineTail: 'Works, Industrial Infrastructure, and Energy Services',
   description:
-    'NILE HORIZON GENERAL TRADING PLC is a Grade 5 EPC contractor delivering civil construction and electromechanical works across Ethiopia. We build commercial and industrial structures, roads, bridges, structural steelwork, and water and drainage works alongside high-voltage transmission lines, substations, renewable energy, SCADA automation, and mechanical and HVAC systems.',
+    'NILE HORIZON GENERAL TRADING PLC is a Grade 5 EPC contractor delivering civil construction and electromechanical works across Ethiopia. We build commercial and industrial structures, roads, bridges, structural steelwork, and water and drainage works alongside distribution and MV/HV power works, substation civil and electromechanical works, renewable energy, SCADA automation, and mechanical and HVAC systems.',
   primaryCta: 'EXPLORE OUR CAPABILITIES',
-  secondaryCta: 'VIEW SAFETY CHART',
+  secondaryCta: 'VIEW HSE STANDARDS',
   stats: [
     {
       id: 'epc-standing',
       value: 'Grade 5',
-      title: 'EPC Contractor',
-      description: 'Licensed turnkey civil construction and electromechanical delivery across Ethiopia.',
+      title: 'Licensed Contractor',
+      description: 'Civil construction and electromechanical delivery across Ethiopia within our licensed scope.',
       accent: 'blue' as const,
     },
     {
       id: 'incident-rate',
-      value: '52%',
-      title: 'Lower Incident Rate',
-      description: 'Consistently below nationwide industrial benchmark standards.',
+      value: '100%',
+      title: 'Daily PTHA Compliance',
+      description: 'Strict HSE compliance, pre-task hazard analysis, and permit-to-work governance on every site.',
       accent: 'gold' as const,
     },
     {
@@ -107,7 +107,7 @@ export const ABOUT_CONTENT = {
       id: 'structural-steelwork',
       title: 'Structural Steelwork',
       description:
-        'Heavy structural steel fabrication, erection and bolted/welded connection for industrial plants, warehouses and multi-story frames.',
+        'Heavy structural steel fabrication, erection and bolted/welded connection for industrial plants, warehouses and multi-storey frames.',
       accent: 'gold' as const,
     },
     {
@@ -139,7 +139,7 @@ export const ABOUT_CONTENT = {
       id: 'safety-quality-schedule',
       title: 'Safety, Quality & Schedule',
       description:
-        'Zero-injury programs, open-book quality control and schedules completed on time and within budget — the standard every project is measured against.',
+        'Zero-injury programmes, open-book quality control and schedules completed on time and within budget — the standard every project is measured against.',
       accent: 'green' as const,
     },
   ],
@@ -164,7 +164,7 @@ export const CAPABILITIES_CONTENT = {
   headlineLead: 'Sovereign & Enterprise',
   headlineAccent: 'Infrastructure Services',
   intro:
-    'Nile Horizon partners with commercial enterprises and public utilities across Ethiopia as a Grade 5 EPC contractor. We build, power, service, and protect critical infrastructure—from civil structures and high-voltage substations to industrial automation and HVAC.',
+    'Nile Horizon partners with commercial enterprises and public utilities (including EEP and EEU programmes) across Ethiopia as a Grade 5 contractor. We build, power, service, and protect critical infrastructure—from civil structures and substation support works to industrial automation and HVAC.',
   quote:
     'Every structure we build and every system we wire is driven by uncompromising safety, technical excellence, and integrity.',
   quoteAuthor: 'Executive Management',
@@ -180,12 +180,12 @@ export const CAPABILITIES_CONTENT = {
     {
       id: 'hv-infrastructure',
       filterGroup: 'power',
-      tag: 'HV INFRASTRUCTURE',
-      title: 'Electrical & High Voltage Infrastructure',
+      tag: 'POWER & GRID SUPPORT',
+      title: 'Distribution & MV/HV Power Works',
       description:
-        'Turnkey overhead transmission corridors, pylon grid erection, live-line maintenance, and heavy industrial distribution spanning regional interconnections.',
-      ctaLabel: 'Request HV Grid Proposal',
-      disciplineOption: 'Electrical Grid & High Voltage',
+        'Distribution networks, MV/HV electrical works on major corridors, pylon foundation and erection, and industrial electrical systems executed within our Grade 5 licence scope.',
+      ctaLabel: 'Request Power Grid Proposal',
+      disciplineOption: 'Distribution & MV/HV Power Works',
       image: SITE_ASSETS.capHvTower,
       imageAlt: 'High-voltage 400kV steel transmission tower corridor at sunset',
     },
@@ -322,11 +322,11 @@ export const GOLDEN_TRIAD_CONTENT = {
   intro:
     'Nile Horizon General Trading PLC integrates safety, quality, and productivity across every construction and electromechanical project in Ethiopia. As a Grade 5 EPC contractor, maintaining an injury-free work environment is a non-negotiable operational standard.',
   indexCard: {
-    label: 'SAFETY PERFORMANCE INDEX',
-    metricLabel: 'TOTAL RECORDABLE INCIDENT RATE (TRIR)',
-    metric: '-52%',
-    caption: '52% Lower Incident Rate Than National Industry Benchmark',
-    badge: 'GRADE 5 EPC · ISO 9001 & ISO 45001 ALIGNED · MINISTRY OF URBAN & INFRASTRUCTURE COMPLIANT',
+    label: 'HSE GOVERNANCE STANDARD',
+    metricLabel: 'DAILY PRE-TASK HAZARD ANALYSIS (PTHA)',
+    metric: '100%',
+    caption: 'Strict HSE Compliance & Mandatory Stop-Work Authority',
+    badge: 'GRADE 5 CONTRACTOR · EXECUTED TO ISO 9001 & ISO 45001 STANDARDS',
   },
   campaign: {
     label: 'HSE GOVERNANCE & FIELD PROTOCOLS',
@@ -344,7 +344,7 @@ export const GOLDEN_TRIAD_CONTENT = {
       id: 'safety-first',
       title: '1. SAFETY FIRST',
       protocolName: 'Zero-Harm Site Standard',
-      standardTag: 'ISO 45001 Aligned · Field HSE',
+      standardTag: 'Executed to ISO 45001 · Field HSE',
       body: 'Structured field controls eliminate inherent site risks before work begins. Every crew operates under our internal Zero-Harm Site Standard with daily hazard briefings, mandatory PPE enforcement, and full stop-work authority.',
       cta: 'VIEW SAFETY PROTOCOL',
       checklist: [
@@ -359,7 +359,7 @@ export const GOLDEN_TRIAD_CONTENT = {
       id: 'quality-control',
       title: '2. QUALITY CONTROL',
       protocolName: 'Nile Horizon Quality Assurance Protocol',
-      standardTag: 'ISO 9001 Aligned · QA/QC',
+      standardTag: 'Executed to ISO 9001 · QA/QC',
       body: 'Standardised inspection and test plans govern every civil pour, road layer, and electrical termination. Our Nile Horizon Quality Assurance Protocol verifies materials, supplier certifications, and commissioning records prior to client handover.',
       cta: 'VIEW QA/QC PROTOCOL',
       checklist: [
@@ -389,7 +389,7 @@ export const GOLDEN_TRIAD_CONTENT = {
   synthesis: {
     label: 'INTEGRATED EPC VALUE',
     body: 'Integrating safety, quality, and schedule discipline reduces site risk and rework while protecting capital budgets. Nile Horizon delivers reliable construction and electromechanical projects engineered for long-term operational performance across Ethiopia.',
-    cta: 'VIEW SAFETY BENCHMARK',
+    cta: 'VIEW HSE GOVERNANCE SUMMARY',
   },
   chartYears: [
     { year: '2022', national: 3.1, nileHorizon: 1.72 },
@@ -462,8 +462,8 @@ export const TENDER_PORTAL_CONTENT = {
   formTitle: 'EXPEDITED INQUIRY',
   responseLabel: 'LEVEL 1 RESPONSE',
   disciplines: [
-    'Electrical Grid & High Voltage',
-    'Mechanical, Transformers & Substation Power',
+    'Distribution & MV/HV Power Works',
+    'Power Line & Substation Civil / EM Works',
     'Renewable Energy & Green Grid Systems',
     'Switchgear, Building Automation & Control Panels',
     'Modern Fleet EV Charging & Energy Hubs',
@@ -505,7 +505,7 @@ export const FOOTER_NAV = {
       id: 'legal',
       label: 'Legal & Compliance',
       title: 'Legal & Compliance',
-      body: 'Nile Horizon General Trading PLC operates under Ethiopian Trade Registration No: ET-MTC-2026-948271 and holds Grade 1 Industrial General Trading status. All commercial contracts, sovereign utility tenders, and cross-border material logistics adhere strictly to applicable national statutes, ISO 9001, ISO 45001, and ISO 14001 compliance grids.',
+      body: 'Nile Horizon General Trading PLC is a commercially registered and TIN-verified Ethiopian Grade 5 contractor. All commercial contracts, utility subcontracting works, and material logistics adhere strictly to applicable Ethiopian statutory regulations and are executed to ISO 9001 and ISO 45001 standards.',
     },
     {
       id: 'anti-bribery',

@@ -22,25 +22,25 @@ const VERIFIED_CREDENTIALS = [
     icon: Award,
     label: 'CLASSIFICATION',
     value: 'Grade 5 EPC',
-    detail: 'Turnkey Engineering, Procurement & Construction',
+    detail: 'Civil & Electromechanical Contractor (Licensed Scope)',
   },
   {
     icon: ShieldCheck,
     label: 'MANAGEMENT SYSTEMS',
-    value: 'ISO 9001 & 45001 Aligned',
-    detail: 'Structured QA/QC & HSE Governance Frameworks',
+    value: 'ISO 9001 & 45001',
+    detail: 'Executed to ISO 9001 & ISO 45001 Standards',
   },
   {
     icon: CheckCircle2,
-    label: 'SAFETY RECORD',
-    value: '52% Lower Rate',
-    detail: 'Incident Rate vs. Industry Average · Zero LTI Target',
+    label: 'SAFETY GOVERNANCE',
+    value: 'Strict HSE & PTHA',
+    detail: 'Daily Pre-Task Hazard Analysis · Zero LTI Target',
   },
   {
     icon: Zap,
     label: 'UTILITY SCOPE',
-    value: 'Up to 400kV Support',
-    detail: 'Specialised HV & Substation Subcontracting (incl. Sebeta 2)',
+    value: 'MV/HV Power Works',
+    detail: 'Power Line & Substation Works (incl. Sebeta 2)',
   },
 ] as const;
 

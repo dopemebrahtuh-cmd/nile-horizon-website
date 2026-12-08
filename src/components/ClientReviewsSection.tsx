@@ -123,7 +123,15 @@ function getFriendlyError(err: unknown, fallback: string): string {
   return fallback;
 }
 
-export function ClientReviewsSection() {
+interface ClientReviewsSectionProps {
+  adminMode?: boolean;
+  onExitAdmin?: () => void;
+}
+
+export function ClientReviewsSection({
+  adminMode = false,
+  onExitAdmin,
+}: ClientReviewsSectionProps = {}) {
   // Auth state
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -177,6 +185,12 @@ export function ClientReviewsSection() {
     });
     return unsubscribe;
   }, []);
+
+  useEffect(() => {
+    if (adminMode && isAdmin) {
+      setAdminOpen(true);
+    }
+  }, [adminMode, isAdmin]);
 
   // Load publicly approved reviews (one-time bounded query — quota friendly)
   const loadApprovedReviews = useCallback(async () => {
@@ -263,7 +277,7 @@ export function ClientReviewsSection() {
     }
   }, [isAdmin, adminOpen, loadAdminQueue]);
 
-  const handleGoogleSignIn = async (openAdminIfEligible = false) => {
+  const handleGoogleSignIn = useCallback(async (openAdminIfEligible = false) => {
     setErrorMsg(null);
     setAuthBusy(true);
     try {
@@ -282,7 +296,32 @@ export function ClientReviewsSection() {
     } finally {
       setAuthBusy(false);
     }
-  };
+  }, []);
+
+  // Listen for discreet footer "Admin Sign In" trigger
+  useEffect(() => {
+    const onAdminTrigger = () => {
+      document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (isAdmin) {
+        setAdminOpen(true);
+        return;
+      }
+      if (!auth.currentUser) {
+        void handleGoogleSignIn(true);
+        return;
+      }
+      void checkIsAdmin(auth.currentUser).then((eligible) => {
+        setIsAdmin(eligible);
+        if (eligible) {
+          setAdminOpen(true);
+        } else {
+          setErrorMsg('Admin moderation is restricted to authorised Nile Horizon accounts.');
+        }
+      });
+    };
+    window.addEventListener('nh-admin-review-signin', onAdminTrigger);
+    return () => window.removeEventListener('nh-admin-review-signin', onAdminTrigger);
+  }, [isAdmin, handleGoogleSignIn]);
 
   const handleSignOut = async () => {
     setErrorMsg(null);
@@ -485,10 +524,60 @@ export function ClientReviewsSection() {
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="bg-asher-navy border-b border-white/10 py-14 sm:py-18 lg:py-20"
+      className="bg-asher-navy border-b border-white/10 py-10 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
-        <div className="rounded-2xl bg-asher-card/85 border border-asher-gold/25 shadow-[0_20px_48px_rgba(3,10,20,0.45)] p-6 sm:p-9 lg:p-10">
+        {adminMode && (
+          <div className="mb-4 rounded-xl bg-[#0a1626] border border-asher-gold/50 px-4 py-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 text-xs">
+              <Lock className="h-4 w-4 text-asher-gold shrink-0" aria-hidden="true" />
+              <span className="font-mono uppercase tracking-wider text-asher-gold font-bold">
+                Private Admin Route (/admin)
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {!isAdmin ? (
+                <button
+                  type="button"
+                  disabled={authBusy}
+                  onClick={() => void handleGoogleSignIn(true)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  {authBusy ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      <span>Signing in...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="h-3 w-3" aria-hidden="true" />
+                      <span>Sign In with Google</span>
+                    </>
+                  )}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setAdminOpen((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-asher-gold/15 border border-asher-gold/45 text-asher-gold font-mono text-[11px] font-semibold uppercase tracking-wider cursor-pointer"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{adminOpen ? 'Hide Queue' : 'Open Queue'}</span>
+                </button>
+              )}
+              {onExitAdmin && (
+                <button
+                  type="button"
+                  onClick={onExitAdmin}
+                  className="px-3 py-1.5 rounded-md border border-white/15 text-[11px] font-mono uppercase tracking-wider text-slate-300 hover:text-white cursor-pointer"
+                >
+                  Exit /admin
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+        <div className="rounded-2xl bg-asher-card/85 border border-asher-gold/25 shadow-[0_20px_48px_rgba(3,10,20,0.45)] p-5 sm:p-8 lg:p-9">
           {/* Header Row */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-xl">
@@ -505,7 +594,7 @@ export function ClientReviewsSection() {
               </h2>
               <p className="mt-2.5 text-sm sm:text-[15px] text-slate-200/90 leading-relaxed">
                 Worked with Nile Horizon on a construction, electromechanical, or supply programme?
-                Share a 5-star rating. For everyone&rsquo;s privacy and safety, reviewers sign in
+                Rate your experience. For everyone&rsquo;s privacy and safety, reviewers sign in
                 with a verified Google account and every submission is moderated before publication.
               </p>
             </div>
@@ -564,7 +653,7 @@ export function ClientReviewsSection() {
                 <span className="text-xs font-medium text-asher-gold min-h-[1rem]">
                   {activeStars
                     ? `${activeStars}/5 · ${RATING_LABELS[activeStars]}`
-                    : 'Moderated 5-star scale'}
+                    : 'Moderated 1–5 rating scale'}
                 </span>
                 <button
                   type="button"
@@ -964,7 +1053,7 @@ export function ClientReviewsSection() {
                 <ExternalLink className="h-3 w-3 opacity-80" aria-hidden="true" />
               </a>
 
-              {isAdmin ? (
+              {isAdmin && (
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
@@ -983,17 +1072,7 @@ export function ClientReviewsSection() {
                     <span>Sign Out</span>
                   </button>
                 </div>
-              ) : !user ? (
-                <button
-                  type="button"
-                  disabled={authBusy}
-                  onClick={() => void handleGoogleSignIn(true)}
-                  className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-wider text-slate-400 hover:text-asher-gold transition-colors cursor-pointer"
-                >
-                  <Lock className="h-3 w-3" aria-hidden="true" />
-                  <span>Admin Sign In</span>
-                </button>
-              ) : null}
+              )}
             </div>
           </div>
 
