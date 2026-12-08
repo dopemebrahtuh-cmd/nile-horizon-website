@@ -142,7 +142,7 @@ function generateSupportReply(rawInput: string): {
 
   if (/(hour|open|time|24\/7|emergency|dispatch|weekend)/.test(q)) {
     return {
-      text: 'Our Operations & Emergency Dispatch desk supports clients 24/7. Call +251 913 800 644 for operations or +251 913 421 883 for procurement and tender inquiries.',
+      text: 'Our Procurement and Operations desks respond during business hours with a 24-hour target on tender inquiries. Call +251 91 380 0644 for operations or +251 91 342 1883 for procurement.',
       actions: [{ label: 'Call Operations', type: 'tel', value: '+251913800644' }],
     };
   }
@@ -247,7 +247,7 @@ export function CustomerSupportWidget({
   };
 
   return (
-    <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-5 z-40 flex flex-col items-end">
+    <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
       {open && (
         <section
           aria-label="Customer Support Chat"

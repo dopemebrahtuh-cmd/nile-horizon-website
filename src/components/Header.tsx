@@ -89,11 +89,13 @@ export function Header({
             onClick={() => handleSelect('home')}
             className="inline-flex items-center gap-2.5 sm:gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-asher-gold"
           >
-            <img
-              src={SITE_ASSETS.logo}
-              alt="Nile Horizon logo"
-              className="h-10 sm:h-11 w-auto object-contain shrink-0 saturate-[0.65] brightness-105 contrast-105 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
-            />
+            <span className="inline-flex items-center justify-center rounded-lg bg-white/12 ring-1 ring-white/22 px-1.5 py-1 shadow-[0_0_12px_rgba(255,255,255,0.14)] shrink-0">
+              <img
+                src={SITE_ASSETS.logo}
+                alt="Nile Horizon logo"
+                className="h-8 sm:h-9 w-auto object-contain brightness-110 contrast-105 drop-shadow-[0_0_4px_rgba(255,255,255,0.35)]"
+              />
+            </span>
             <span className="flex flex-col leading-none">
               <span className="font-display text-base sm:text-lg font-extrabold tracking-wide text-white">
                 {COMPANY_INFO.brandShort}
@@ -173,11 +175,13 @@ export function Header({
               aria-label="Return to Home page"
               className="inline-flex items-center gap-2.5 cursor-pointer shrink-0"
             >
-              <img
-                src={SITE_ASSETS.logo}
-                alt="Nile Horizon logo"
-                className="h-10 w-auto object-contain saturate-[0.65] brightness-105 contrast-105"
-              />
+              <span className="inline-flex items-center justify-center rounded-lg bg-white/12 ring-1 ring-white/22 px-1.5 py-1 shadow-[0_0_12px_rgba(255,255,255,0.14)] shrink-0">
+                <img
+                  src={SITE_ASSETS.logo}
+                  alt="Nile Horizon logo"
+                  className="h-8 w-auto object-contain brightness-110 contrast-105 drop-shadow-[0_0_4px_rgba(255,255,255,0.35)]"
+                />
+              </span>
               <span className="flex flex-col text-left leading-none">
                 <span className="font-display text-sm font-extrabold tracking-wide text-white">
                   {COMPANY_INFO.brandShort}

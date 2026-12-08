@@ -127,6 +127,60 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(400).json({ ok: false, error: 'Please include a brief project scope message.' });
   }
 
+  // Optional Tender / BOQ / Drawing attachment (max 3 MB raw file)
+  const ALLOWED_EXTENSIONS = new Set([
+    '.pdf',
+    '.dwg',
+    '.dxf',
+    '.doc',
+    '.docx',
+    '.xls',
+    '.xlsx',
+    '.zip',
+    '.png',
+    '.jpg',
+    '.jpeg',
+  ]);
+  const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
+  let mailAttachment: { filename: string; content: Buffer; contentType?: string } | null = null;
+
+  if (rawBody.attachment && typeof rawBody.attachment === 'object') {
+    const att = rawBody.attachment as Record<string, unknown>;
+    const rawName = typeof att.filename === 'string' ? stripHeaderBreaks(att.filename) : '';
+    const base64 = typeof att.contentBase64 === 'string' ? att.contentBase64.trim() : '';
+    const contentType =
+      typeof att.contentType === 'string' ? stripHeaderBreaks(att.contentType) : undefined;
+
+    const safeFilename = rawName.replace(/[^a-zA-Z0-9._ -]/g, '_').slice(0, 120);
+    const dotIdx = safeFilename.lastIndexOf('.');
+    const ext = dotIdx >= 0 ? safeFilename.slice(dotIdx).toLowerCase() : '';
+
+    if (!safeFilename || !ALLOWED_EXTENSIONS.has(ext)) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Unsupported attachment file type. Please attach PDF, DWG, DXF, Office, image, or ZIP files.',
+      });
+    }
+    if (!base64 || base64.length > Math.ceil(MAX_ATTACHMENT_BYTES * 1.4)) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Attachment exceeds the 3 MB size limit. Please email larger files directly.',
+      });
+    }
+    const buf = Buffer.from(base64, 'base64');
+    if (buf.byteLength === 0 || buf.byteLength > MAX_ATTACHMENT_BYTES) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Attachment exceeds the 3 MB size limit. Please email larger files directly.',
+      });
+    }
+    mailAttachment = {
+      filename: safeFilename,
+      content: buf,
+      contentType: contentType && contentType.length < 100 ? contentType : undefined,
+    };
+  }
+
   const smtpHost = process.env.SMTP_HOST || 'mail.nilehorizongeneraltrading.com';
   const smtpPort = Number(process.env.SMTP_PORT || '465');
   const smtpUser = process.env.SMTP_USER || 'contact@nilehorizongeneraltrading.com';
@@ -230,8 +284,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       to: toEmail,
       replyTo: executiveEmail,
       subject,
-      text: textBody,
+      text: mailAttachment
+        ? `${textBody}\n\nAttached file: ${mailAttachment.filename}`
+        : textBody,
       html: htmlBody,
+      ...(mailAttachment ? { attachments: [mailAttachment] } : {}),
     });
 
     return res.status(200).json({ ok: true });
