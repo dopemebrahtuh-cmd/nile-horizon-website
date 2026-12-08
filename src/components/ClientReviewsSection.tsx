@@ -23,6 +23,7 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
+  ExternalLink,
   Loader2,
   Lock,
   LogOut,
@@ -34,6 +35,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { COMPANY_INFO } from '../data/nileHorizonData';
 import {
   auth,
   checkIsAdmin,
@@ -951,36 +953,48 @@ export function ClientReviewsSection() {
               <span>All public reviews are verified &amp; tamper-protected</span>
             </span>
 
-            {isAdmin ? (
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setAdminOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-asher-gold hover:text-white cursor-pointer"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{adminOpen ? 'Close Moderation' : 'Admin Moderation'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleSignOut()}
-                  className="inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-wider text-slate-400 hover:text-white cursor-pointer"
-                >
-                  <LogOut className="h-3 w-3" aria-hidden="true" />
-                  <span>Sign Out</span>
-                </button>
-              </div>
-            ) : !user ? (
-              <button
-                type="button"
-                disabled={authBusy}
-                onClick={() => void handleGoogleSignIn(true)}
-                className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-wider text-slate-400 hover:text-asher-gold transition-colors cursor-pointer"
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a
+                href={COMPANY_INFO.googleReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-wider text-slate-300 hover:text-asher-gold underline-offset-4 hover:underline transition-colors"
               >
-                <Lock className="h-3 w-3" aria-hidden="true" />
-                <span>Admin Sign In</span>
-              </button>
-            ) : null}
+                <span>Review on Google</span>
+                <ExternalLink className="h-3 w-3 opacity-80" aria-hidden="true" />
+              </a>
+
+              {isAdmin ? (
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setAdminOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-asher-gold hover:text-white cursor-pointer"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{adminOpen ? 'Close Moderation' : 'Admin Moderation'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleSignOut()}
+                    className="inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-wider text-slate-400 hover:text-white cursor-pointer"
+                  >
+                    <LogOut className="h-3 w-3" aria-hidden="true" />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              ) : !user ? (
+                <button
+                  type="button"
+                  disabled={authBusy}
+                  onClick={() => void handleGoogleSignIn(true)}
+                  className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-wider text-slate-400 hover:text-asher-gold transition-colors cursor-pointer"
+                >
+                  <Lock className="h-3 w-3" aria-hidden="true" />
+                  <span>Admin Sign In</span>
+                </button>
+              ) : null}
+            </div>
           </div>
 
           {/* Private Admin Moderation Queue */}

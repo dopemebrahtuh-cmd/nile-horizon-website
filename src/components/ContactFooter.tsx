@@ -5,12 +5,14 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  ExternalLink,
   Loader2,
   Mail,
   MapPin,
   Paperclip,
   Phone,
   ShieldCheck,
+  Star,
   X,
 } from 'lucide-react';
 import {
@@ -838,6 +840,19 @@ export function ContactFooter({
               ·
             </span>
             <span className="text-slate-300">Commercial &amp; Tax / TIN Registered</span>
+            <span aria-hidden="true" className="text-white/30">
+              ·
+            </span>
+            <a
+              href={COMPANY_INFO.googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-slate-300 hover:text-asher-gold underline-offset-4 hover:underline transition-colors"
+            >
+              <Star className="h-3 w-3 text-asher-gold/85 shrink-0" aria-hidden="true" />
+              <span>Review us on Google</span>
+              <ExternalLink className="h-2.5 w-2.5 opacity-75 shrink-0" aria-hidden="true" />
+            </a>
           </div>
 
           <p className="mt-4 text-xs text-slate-400">
