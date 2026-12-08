@@ -99,7 +99,7 @@ export function Header({
             <span className="flex flex-col justify-center gap-1 leading-none">
               <span className="font-display text-[15.5px] sm:text-lg font-extrabold tracking-wide text-white leading-none">
                 {COMPANY_INFO.brandShort}
-              </span>
+              </span>{' '}
               <span className="font-display text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.2em] text-white/80 uppercase leading-none">
                 GENERAL TRADING PLC
               </span>

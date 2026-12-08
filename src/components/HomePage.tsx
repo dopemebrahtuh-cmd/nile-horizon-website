@@ -51,7 +51,7 @@ export function HomePage({
             <h1 className="font-display font-extrabold tracking-tight leading-[1.06] drop-shadow-[0_2px_10px_rgba(6,24,44,0.28)]">
               <span className="block text-asher-gold text-[clamp(2.25rem,4.8vw,3.85rem)]">
                 Your Vision,
-              </span>
+              </span>{' '}
               <span className="block text-white text-[clamp(2.6rem,5.6vw,4.5rem)] leading-[1.03] mt-0.5">
                 Our Horizon
               </span>

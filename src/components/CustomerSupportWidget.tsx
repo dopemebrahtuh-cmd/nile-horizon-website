@@ -84,7 +84,7 @@ function generateSupportReply(rawInput: string): {
   if (/(location|address|where|office|headquarter|hq|sheger|addis|city|map|direction)/.test(q)) {
     return {
       text: `Our corporate headquarters is located at ${COMPANY_INFO.headquarters}. We deliver projects across Addis Ababa, Sheger City, and throughout Ethiopia.`,
-      actions: [{ label: 'Request a Callback', type: 'quote', value: 'tenders' }],
+      actions: [{ label: 'Request Consultation', type: 'quote', value: 'tenders' }],
     };
   }
 
