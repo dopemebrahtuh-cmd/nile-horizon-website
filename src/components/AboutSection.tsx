@@ -36,50 +36,51 @@ const VERIFIED_CREDENTIALS = [
 export function AboutSection({ onStartConversation }: AboutSectionProps) {
   return (
     <>
-      {/* High-contrast crisp light editorial band for effortless executive readability */}
+      {/* Dark-navy editorial band aligned with the site-wide navy & gold theme */}
       <section
         id="about"
-        className="bg-[#f8fafc] text-asher-navy py-16 lg:py-24 border-b border-slate-200 overflow-hidden"
+        className="bg-asher-navy-deep text-white py-16 lg:py-24 border-b border-white/10 overflow-hidden"
       >
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Authentic field project photography */}
             <div className="lg:col-span-5 space-y-5">
-              <figure className="rounded-xl overflow-hidden border border-slate-200 shadow-[0_18px_38px_-18px_rgba(12,24,40,0.28)] bg-asher-navy">
+              <figure className="rounded-xl overflow-hidden border border-asher-gold/25 shadow-[0_18px_38px_-18px_rgba(0,0,0,0.55)] bg-asher-card">
                 <ResilientImage
                   src="/assets/extracted/projects/site_supervision_qaqc.jpg"
                   alt="On-site civil engineering supervision and quality control inspection in Ethiopia"
                   fallbackLabel="Site Supervision & QA/QC"
                   className="w-full aspect-[16/10] object-cover"
                 />
-                <figcaption className="px-4 py-2.5 bg-asher-navy text-[11px] font-mono uppercase tracking-wider text-slate-200 flex items-center justify-between gap-2">
+                <figcaption className="px-4 py-2.5 bg-asher-navy border-t border-white/10 text-[11px] font-mono uppercase tracking-wider text-slate-200 flex items-center justify-between gap-2">
                   <span>Field QA/QC &amp; Site Supervision</span>
                   <span className="text-asher-gold">Ethiopia</span>
                 </figcaption>
               </figure>
 
-              <figure className="rounded-xl overflow-hidden border border-slate-200 shadow-[0_18px_38px_-18px_rgba(12,24,40,0.24)] bg-asher-navy">
+              <figure className="rounded-xl overflow-hidden border border-asher-gold/25 shadow-[0_18px_38px_-18px_rgba(0,0,0,0.55)] bg-asher-card">
                 <ResilientImage
                   src="/assets/extracted/projects/sebeta_2_substation.jpg"
-                  alt="Sebeta 2 electrical grid substation infrastructure and power transformers"
+                  alt="Sebeta 2 electrical grid substation subcontracting crew in PPE"
                   fallbackLabel="Sebeta 2 Substation Works"
                   className="w-full aspect-[16/10] object-cover"
                 />
-                <figcaption className="px-4 py-2.5 bg-asher-navy text-[11px] font-mono uppercase tracking-wider text-slate-200 flex items-center justify-between gap-2">
+                <figcaption className="px-4 py-2.5 bg-asher-navy border-t border-white/10 text-[11px] font-mono uppercase tracking-wider text-slate-200 flex items-center justify-between gap-2">
                   <span>Sebeta 2 Grid Substation</span>
                   <span className="text-asher-gold">HV Power</span>
                 </figcaption>
               </figure>
             </div>
 
-            {/* Clean executive narrative (no duplicate ABOUT NILE HORIZON kicker) */}
+            {/* Clean executive narrative */}
             <div className="lg:col-span-7">
               <div className="h-[3px] w-16 bg-asher-gold mb-4" aria-hidden="true" />
-              <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-asher-navy text-balance leading-[1.14]">
-                {ABOUT_CONTENT.headlineLead} {ABOUT_CONTENT.headlineAccent}
+              <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-white text-balance leading-[1.14]">
+                {ABOUT_CONTENT.headlineLead}{' '}
+                <span className="text-asher-gold">{ABOUT_CONTENT.headlineAccent}</span>
               </h2>
 
-              <div className="mt-6 space-y-4 text-[15.5px] sm:text-[1.05rem] text-slate-700 leading-[1.72]">
+              <div className="mt-6 space-y-4 text-[15.5px] sm:text-[1.05rem] text-slate-200 leading-[1.72]">
                 {ABOUT_CONTENT.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -87,7 +88,7 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
 
               {/* Refined left-bordered motto callout */}
               <blockquote className="mt-8 pl-5 border-l-4 border-asher-gold py-1">
-                <p className="font-display text-xl sm:text-2xl font-extrabold text-asher-navy leading-tight">
+                <p className="font-display text-xl sm:text-2xl font-extrabold text-white leading-tight">
                   {COMPANY_INFO.mottoQuoted}
                 </p>
               </blockquote>
@@ -96,7 +97,7 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
                 <button
                   type="button"
                   onClick={onStartConversation}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-asher-gold bg-asher-navy hover:bg-asher-navy-deep rounded-md shadow-md transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-asher-navy"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md shadow-md transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-asher-gold"
                 >
                   <span>{ABOUT_CONTENT.cta}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -130,7 +131,7 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
               onClick={onStartConversation}
               className="self-start md:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-asher-gold border border-asher-gold/55 hover:bg-asher-gold hover:text-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>Request Official Licenses &amp; Profile</span>
+              <span>Request Official Licences &amp; Profile</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
