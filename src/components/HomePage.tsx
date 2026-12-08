@@ -6,6 +6,7 @@ import {
 } from '../data/nileHorizonData';
 import { ExpertiseSlider } from './ExpertiseSlider';
 import { SafetyProgramShowcase } from './SafetyProgramShowcase';
+import { ClientReviewsSection } from './ClientReviewsSection';
 import { FaqSection } from './FaqSection';
 import { ResilientImage } from './ResilientImage';
 import type { PageId } from './Header';
@@ -321,7 +322,10 @@ export function HomePage({
         onOpenSafetyChart={onOpenSafetyChart}
       />
 
-      {/* 5. EXACT ASHER POWER STACKED NAVY FAQ SECTION */}
+      {/* 5. VERIFIED 5-STAR CLIENT REVIEWS & RATINGS */}
+      <ClientReviewsSection />
+
+      {/* 6. EXACT ASHER POWER STACKED NAVY FAQ SECTION */}
       <FaqSection
         limit={5}
         onNavigate={onNavigate}

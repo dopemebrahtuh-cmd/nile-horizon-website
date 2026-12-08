@@ -1,0 +1,199 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net — default deny everything not explicitly permitted
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helper Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'dopemebrahtuh@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapAdmin() ||
+        (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // 3. Entity Validation Blueprints (Anti-Update-Gap)
+    function isValidReview(data) {
+      return data.keys().hasAll([
+          'rating',
+          'reviewerName',
+          'organisation',
+          'projectRef',
+          'comment',
+          'status',
+          'consentToPublish',
+          'authorUid',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'rating',
+          'reviewerName',
+          'organisation',
+          'projectRef',
+          'comment',
+          'status',
+          'consentToPublish',
+          'authorUid',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.rating is int &&
+        data.rating >= 1 &&
+        data.rating <= 5 &&
+        data.reviewerName is string &&
+        data.reviewerName.size() >= 2 &&
+        data.reviewerName.size() <= 80 &&
+        data.organisation is string &&
+        data.organisation.size() <= 120 &&
+        data.projectRef is string &&
+        data.projectRef.size() <= 120 &&
+        data.comment is string &&
+        data.comment.size() >= 10 &&
+        data.comment.size() <= 1000 &&
+        data.status is string &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        data.consentToPublish is bool &&
+        data.authorUid is string &&
+        data.authorUid.size() >= 1 &&
+        data.authorUid.size() <= 128 &&
+        data.authorUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateContact(data) {
+      return data.keys().hasAll(['authorUid', 'verificationEmail', 'createdAt']) &&
+        data.keys().hasOnly(['authorUid', 'verificationEmail', 'createdAt']) &&
+        data.authorUid is string &&
+        data.authorUid.size() >= 1 &&
+        data.authorUid.size() <= 128 &&
+        data.authorUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.verificationEmail is string &&
+        data.verificationEmail.size() >= 5 &&
+        data.verificationEmail.size() <= 180 &&
+        data.verificationEmail.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['role', 'createdAt']) &&
+        data.keys().hasOnly(['role', 'createdAt']) &&
+        data.role is string &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    // 4. Public-Safe Client Reviews Collection (ZERO PII)
+    match /reviews/{reviewId} {
+      // Single-document read: public sees only approved; owner sees own; admin sees all
+      allow get: if isValidId(reviewId) && (
+        existing().status == 'approved' ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
+        isAdmin()
+      );
+
+      // Query-enforced list: prevents scraping pending/rejected reviews
+      allow list: if (
+        resource.data.status == 'approved' ||
+        (isVerifiedUser() && resource.data.authorUid == request.auth.uid) ||
+        isAdmin()
+      );
+
+      // Verified Google users may create reviews ONLY in 'pending' state with their own UID
+      allow create: if isVerifiedUser() &&
+        isValidId(reviewId) &&
+        isValidReview(incoming()) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      // Action-based update: ONLY verified admins may moderate status & updatedAt.
+      // Reviewer's original rating, comment, name, organisation, projectRef, authorUid, and createdAt remain immutable.
+      allow update: if isVerifiedUser() &&
+        isValidId(reviewId) &&
+        isValidReview(incoming()) &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+
+      // Review author may retract/delete their own review; admin may delete any review
+      allow delete: if isVerifiedUser() &&
+        isValidId(reviewId) && (
+          existing().authorUid == request.auth.uid ||
+          isAdmin()
+        );
+
+      // 5. Strictly Isolated Private Verification Contact Subcollection (Master Gate)
+      match /private/{contactId} {
+        allow get: if isVerifiedUser() &&
+          isValidId(reviewId) &&
+          contactId == 'contact' && (
+            get(/databases/$(database)/documents/reviews/$(reviewId)).data.authorUid == request.auth.uid ||
+            isAdmin()
+          );
+
+        allow list: if false;
+
+        allow create: if isVerifiedUser() &&
+          isValidId(reviewId) &&
+          contactId == 'contact' &&
+          isValidPrivateContact(incoming()) &&
+          incoming().authorUid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          existsAfter(/databases/$(database)/documents/reviews/$(reviewId)) &&
+          getAfter(/databases/$(database)/documents/reviews/$(reviewId)).data.authorUid == request.auth.uid;
+
+        allow update: if false;
+
+        allow delete: if isVerifiedUser() &&
+          isValidId(reviewId) &&
+          contactId == 'contact' && (
+            existing().authorUid == request.auth.uid ||
+            isAdmin()
+          );
+      }
+    }
+
+    // 6. Trusted Admin Registry (locked strictly to verified admins)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isAdmin();
+      allow list: if false;
+      allow create: if isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(adminUid) && isAdmin();
+    }
+  }
+}

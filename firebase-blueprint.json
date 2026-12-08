@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "ClientReview": {
+      "title": "ClientReview",
+      "description": "Public-safe 5-star client review document. Contains zero PII (no email or phone). New submissions start as pending until verified and approved by an admin.",
+      "type": "object",
+      "properties": {
+        "rating": {
+          "type": "integer",
+          "description": "Star rating strictly between 1 and 5."
+        },
+        "reviewerName": {
+          "type": "string",
+          "description": "Public display name or initials chosen by the reviewer.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "organisation": {
+          "type": "string",
+          "description": "Optional organisation or company name.",
+          "maxLength": 120
+        },
+        "projectRef": {
+          "type": "string",
+          "description": "Optional project or engineering service category.",
+          "maxLength": 120
+        },
+        "comment": {
+          "type": "string",
+          "description": "Client review feedback text.",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "description": "Moderation lifecycle state.",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "consentToPublish": {
+          "type": "boolean",
+          "description": "Explicit reviewer consent to display this review publicly after verification."
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the reviewer (immutable).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set at creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on moderation state change."
+        }
+      },
+      "required": [
+        "rating",
+        "reviewerName",
+        "organisation",
+        "projectRef",
+        "comment",
+        "status",
+        "consentToPublish",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReviewPrivateContact": {
+      "title": "ReviewPrivateContact",
+      "description": "Strictly isolated PII subcollection storing optional verification email readable only by the review owner or an admin.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching parent review authorUid.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "verificationEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Private email address used strictly for executive verification.",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set at creation (immutable)."
+        }
+      },
+      "required": ["authorUid", "verificationEmail", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator registry entry for RBAC verification.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "description": "Administrator role identifier.",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ClientReview" },
+      "description": "Moderated 5-star client reviews with zero PII. Public can read only approved reviews."
+    },
+    "/reviews/{reviewId}/private/{contactId}": {
+      "schema": { "$ref": "#/entities/ReviewPrivateContact" },
+      "description": "Isolated private verification contact subcollection locked to review author and admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry readable and writable only by verified administrators."
+    }
+  }
+}

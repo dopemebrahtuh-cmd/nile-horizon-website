@@ -26,10 +26,10 @@ export const COMPANY_INFO = {
   footerSummary:
     'Pioneering heavyweight logistics, structural civil engineering supply, and sovereign utility infrastructure across East Africa.',
   headquartersLabel: 'CORPORATE HEADQUARTERS',
-  headquarters: 'Sheger City, Melka Nono Sub City, Bero Woreda, Ethiopia',
+  headquarters: 'New Ambo Rd, Melka Nono Sub City, Bero Woreda, Sheger City, 1000, Ethiopia',
   tradeRegistration: 'Trade Registration No: ET-MTC-2026-948271',
   email: 'contact@nilehorizongeneraltrading.com',
-  emailSubtext: 'Mon – Sat: 8:00 AM – 5:30 PM EAT | 24-Hour Tender Response',
+  emailSubtext: 'Mon–Fri: 8:30 AM – 5:30 PM · Sat: 9:00 AM – 12:30 PM EAT',
   phones: [
     { number: '+251 91 342 1883', href: 'tel:+251913421883', desk: 'PROCUREMENT DESK' },
     { number: '+251 91 380 0644', href: 'tel:+251913800644', desk: 'OPERATIONS DESK' },
