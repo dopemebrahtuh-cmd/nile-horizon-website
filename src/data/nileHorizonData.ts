@@ -166,8 +166,8 @@ export const CAPABILITIES_CONTENT = {
     'Nile Horizon partners with commercial enterprises and public utilities across Ethiopia as a Grade 5 EPC contractor. We build, power, service, and protect critical infrastructure—from civil structures and high-voltage substations to industrial automation and HVAC.',
   quote:
     'Every structure we build and every system we wire is driven by uncompromising safety, technical excellence, and integrity.',
-  quoteAuthor: 'Leul Mebrahtu',
-  quoteRole: 'Chief Executive Officer & General Manager',
+  quoteAuthor: 'Executive Management',
+  quoteRole: 'Nile Horizon General Trading PLC',
   quoteBadge: 'Quality & Safety Commitment',
   actions: [
     { id: 'build', title: 'Build', subtitle: 'Deliver reliable infrastructure' },
@@ -469,6 +469,8 @@ export const TENDER_PORTAL_CONTENT = {
     'Commercial HVAC & Air Handling Solutions',
     'Modern Construction & Structural Steelwork',
     'High-Grade Material Supply & General Trading',
+    'Multi-Disciplinary / Turnkey Project',
+    'Other / General Inquiry',
   ],
   submitCta: 'SUBMIT TO TECHNICAL DESK',
 } as const;

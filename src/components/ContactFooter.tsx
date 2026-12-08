@@ -2,7 +2,9 @@ import { useState, useEffect, useRef, type ChangeEvent, type FormEvent } from 'r
 import {
   AlertCircle,
   ArrowRight,
+  Check,
   CheckCircle2,
+  ChevronDown,
   Loader2,
   Mail,
   MapPin,
@@ -110,7 +112,27 @@ export function ContactFooter({
   const [submitting, setSubmitting] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [disciplineOpen, setDisciplineOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const disciplineRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!disciplineOpen) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (disciplineRef.current && !disciplineRef.current.contains(event.target as Node)) {
+        setDisciplineOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDisciplineOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [disciplineOpen]);
 
   useEffect(() => {
     if (selectedDiscipline) {
@@ -382,7 +404,8 @@ export function ContactFooter({
                   htmlFor="contactName"
                   className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
                 >
-                  Your Name &amp; Job Title
+                  Your Name &amp; Job Title{' '}
+                  <span className="font-normal text-slate-400">(Optional)</span>
                 </label>
                 <input
                   id="contactName"
@@ -432,14 +455,15 @@ export function ContactFooter({
                   htmlFor="callbackPhone"
                   className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
                 >
-                  Phone / WhatsApp
+                  Phone / WhatsApp{' '}
+                  <span className="font-normal text-slate-400">(Optional)</span>
                 </label>
                 <div className="flex items-stretch rounded-lg bg-[#0d1d33] border border-white/18 focus-within:border-asher-gold focus-within:ring-1 focus-within:ring-asher-gold/40 transition-colors overflow-hidden">
                   <select
                     aria-label="Country calling code"
                     value={form.countryCode}
                     onChange={(e) => setForm({ ...form, countryCode: e.target.value })}
-                    className="bg-[#122640] text-white text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-3 border-r border-white/15 focus:outline-none cursor-pointer shrink-0"
+                    className="bg-[#122640] text-white text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-3 border-r border-white/15 focus:outline-none cursor-pointer shrink-0 [color-scheme:dark]"
                   >
                     {COUNTRY_CODES.map((c) => (
                       <option
@@ -459,33 +483,90 @@ export function ContactFooter({
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder={
-                      form.countryCode === '+251' ? '911 234 567' : 'Enter phone number'
+                      form.countryCode === '+251' ? '9XX XXX XXX' : 'Enter phone number'
                     }
                     className="flex-1 min-w-0 bg-transparent px-3.5 py-3 text-sm sm:text-[15px] text-white placeholder:text-slate-400/60 focus:outline-none font-mono"
                   />
                 </div>
+                {form.countryCode === '+251' && (
+                  <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
+                    9 digits without leading zero (e.g., 911…, 711…, or 11…).
+                  </p>
+                )}
               </div>
 
-              <div>
+              <div ref={disciplineRef} className="relative">
                 <label
-                  htmlFor="discipline"
+                  id="discipline-label"
+                  htmlFor="discipline-trigger"
                   className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
                 >
                   Infrastructure Discipline *
                 </label>
-                <select
-                  id="discipline"
-                  name="discipline"
-                  value={form.discipline}
-                  onChange={(e) => setForm({ ...form, discipline: e.target.value })}
-                  className={`${fieldBoxBase} border-white/18 cursor-pointer`}
+                <input type="hidden" name="discipline" value={form.discipline} />
+                <button
+                  id="discipline-trigger"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded={disciplineOpen}
+                  aria-labelledby="discipline-label discipline-trigger"
+                  onClick={() => setDisciplineOpen((prev) => !prev)}
+                  className={`${fieldBoxBase} flex items-center justify-between gap-3 text-left cursor-pointer ${
+                    disciplineOpen
+                      ? 'border-asher-gold ring-1 ring-asher-gold/40'
+                      : 'border-white/18 hover:border-white/30'
+                  }`}
                 >
-                  {TENDER_PORTAL_CONTENT.disciplines.map((opt) => (
-                    <option key={opt} value={opt} className="bg-asher-navy-deep text-white">
-                      {opt}
-                    </option>
-                  ))}
-                </select>
+                  <span className="truncate">{form.discipline}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-asher-gold shrink-0 transition-transform duration-200 ${
+                      disciplineOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {disciplineOpen && (
+                  <ul
+                    role="listbox"
+                    aria-labelledby="discipline-label"
+                    className="absolute left-0 right-0 z-30 mt-1.5 max-h-72 overflow-y-auto rounded-lg bg-[#0b192c] border border-asher-gold/45 shadow-[0_18px_42px_rgba(3,10,20,0.82)] divide-y divide-white/8 py-1"
+                  >
+                    {TENDER_PORTAL_CONTENT.disciplines.map((opt) => {
+                      const isSelected = form.discipline === opt;
+                      return (
+                        <li key={opt} role="option" aria-selected={isSelected}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setForm((prev) => ({ ...prev, discipline: opt }));
+                              setDisciplineOpen(false);
+                            }}
+                            className={`w-full px-3.5 py-2.5 text-left text-[13.5px] sm:text-sm flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-asher-gold/15 text-asher-gold font-semibold'
+                                : 'text-slate-100 hover:bg-white/6 hover:text-white'
+                            }`}
+                          >
+                            <span className="leading-snug">{opt}</span>
+                            {isSelected ? (
+                              <Check
+                                className="h-4 w-4 text-asher-gold shrink-0"
+                                strokeWidth={2.5}
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <span
+                                className="h-3.5 w-3.5 rounded-full border border-white/25 shrink-0"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
               </div>
 
               <div>
@@ -568,11 +649,11 @@ export function ContactFooter({
                       className="h-4 w-4 text-asher-gold shrink-0"
                       aria-hidden="true"
                     />
-                    <span>Choose PDF, DWG, XLSX, DOCX, or ZIP (max 3 MB)</span>
+                    <span>Choose PDF, DWG, XLSX, DOCX, or ZIP</span>
                   </label>
                 )}
                 <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
-                  For larger BOQs or AutoCAD drawings, email directly or paste a share link in your message.
+                  <span className="font-semibold text-slate-300">Max file size: 3 MB.</span> For larger BOQs or heavy .DWG / .ZIP files, email directly or paste a share link in your message.
                 </p>
                 {errors.attachment && (
                   <p className="mt-1.5 flex items-start gap-1.5 text-xs text-rose-400">
