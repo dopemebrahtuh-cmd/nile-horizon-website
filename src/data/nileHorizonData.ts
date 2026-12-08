@@ -255,14 +255,14 @@ export const VALUES_CONTENT = {
   headlineLead: 'Our',
   headlineAccent: 'Values',
   intro:
-    "Here at NILE HORIZON GENERAL TRADING PLC, we're driven by values. We use them as a metric, a guideline, a way to ensure that each activity we engage in is aligned with the principles we believe in. We bring our best to our organization everyday, and our values speak to that commitment.",
+    'At Nile Horizon, our work is driven by clear engineering values. They serve as our benchmark and guideline to ensure every project we undertake upholds the standards we believe in. We bring our best to our organisation every day, and our values reflect that commitment.',
   pillars: [
     {
       id: 'mission-first',
       tag: 'OPERATIONAL DISCIPLINE',
       title: 'MISSION FIRST',
       subtitle:
-        'Every infrastructure contract demands absolute execution fidelity, statutory compliance, and rigorous engineering stewardship.',
+        'Every infrastructure contract demands execution fidelity, statutory compliance, and rigorous engineering stewardship.',
       footerLabel: 'PILLAR 01 / NILE GOVERNANCE',
       footerCta: 'ZERO DEVIATIONS',
       tone: 'blue' as const,
@@ -270,17 +270,17 @@ export const VALUES_CONTENT = {
         {
           title: 'INTEGRITY',
           description:
-            'In everything we do. We hold ourselves to uncompromising ethical metrics in government tendering, materials sourcing, and contract delivery.',
+            'In everything we do, we hold ourselves to uncompromising ethical standards in tendering, materials sourcing, and contract delivery.',
         },
         {
           title: 'DISCIPLINE',
           description:
-            'Execution with precision, efficiency, competence and professionalism. From high-voltage wire stringing to critical mechanical installations.',
+            'Execution with precision, efficiency, competence, and professionalism. From high-voltage wire stringing to critical mechanical installations.',
         },
         {
           title: 'TRANSPARENCY',
           description:
-            'Sharing information to facilitate better communication. Open-book project milestones, telemetry sharing, and transparent risk assessments.',
+            'Sharing clear information to facilitate better communication. Open-book project milestones, documented site reporting, and transparent risk assessments.',
         },
       ],
     },
@@ -289,7 +289,7 @@ export const VALUES_CONTENT = {
       tag: 'HUMAN CENTRICITY',
       title: 'PEOPLE ALWAYS',
       subtitle:
-        "Our craftspeople, field engineers, and partner communities form the indestructible core of Nile Horizon's operational success.",
+        "Our craftspeople, field engineers, and partner communities form the core of Nile Horizon's operational success.",
       footerLabel: 'PILLAR 02 / NILE GOVERNANCE',
       footerCta: '100% PROTECTED WORKFORCE',
       tone: 'gold' as const,
@@ -297,7 +297,7 @@ export const VALUES_CONTENT = {
         {
           title: 'MUTUAL RESPECT AND TRUST',
           description:
-            'Treating people with dignity and consideration and encouraging openness and cooperation across all organizational levels.',
+            'Treating people with dignity and consideration and encouraging openness and cooperation across all organisational levels.',
         },
         {
           title: 'COMMITMENT TO SAFETY',
@@ -307,7 +307,7 @@ export const VALUES_CONTENT = {
         {
           title: 'TEAMWORK',
           description:
-            'Working together to develop and unleash our full potential to achieve exceptional results for our customers and shareholders.',
+            'Working together to develop and apply our full potential to achieve exceptional results for our clients and partners.',
         },
       ],
     },
@@ -399,18 +399,18 @@ export const GOLDEN_TRIAD_CONTENT = {
 } as const;
 
 export const AFFILIATIONS_CONTENT = {
-  kicker: 'INSTITUTIONAL RECOGNITION',
-  headlineLead: 'AFFILIATION & PROFESSIONAL',
-  headlineAccent: 'ACCREDITATIONS',
+  kicker: 'TECHNICAL COMPLIANCE',
+  headlineLead: 'ENGINEERING CODES &',
+  headlineAccent: 'STANDARDS WE FOLLOW',
   intro:
-    'Nile Horizon General Trading PLC aligns its engineering delivery with leading construction, mechanical, electrical, HVAC, life safety, and energy service standards.',
+    'Our engineers execute civil construction, structural, electrical, mechanical, HVAC, and life-safety works in alignment with established Ethiopian and international technical codes.',
   items: [
-    { code: 'IEEE', name: 'Power & Energy', tone: 'blue' as const },
-    { code: 'NECA', name: 'National Electrical Contractors', tone: 'gold' as const },
-    { code: 'ASHRAE', name: 'HVAC & Refrigeration', tone: 'blue' as const },
-    { code: 'NFPA', name: 'Fire Protection', tone: 'gold' as const },
-    { code: 'USGBC', name: 'LEED Certified Grid', tone: 'green' as const },
-    { code: 'ISO', name: '9001 / 45001', tone: 'gold' as const },
+    { code: 'IEC & IEEE', name: 'Electrical & Power Standards', tone: 'blue' as const },
+    { code: 'EBCS', name: 'Ethiopian Building Code Standards', tone: 'gold' as const },
+    { code: 'ASHRAE', name: 'HVAC & Mechanical Systems', tone: 'blue' as const },
+    { code: 'NFPA', name: 'Fire & Life Safety Codes', tone: 'gold' as const },
+    { code: 'ISO 9001', name: 'Quality Management Framework', tone: 'green' as const },
+    { code: 'ISO 45001', name: 'Occupational Health & Safety', tone: 'gold' as const },
   ],
 } as const;
 
@@ -420,30 +420,30 @@ export const COMMUNITY_CONTENT = {
   headlineAccent: 'TOUCHING LIVES',
   headlineTail: 'BEYOND CONSTRUCTION',
   intro:
-    "NILE HORIZON GENERAL TRADING PLC's long history of corporate responsibility is built on a commitment to touch the lives of people in meaningful ways. In the communities in which we work, NILE HORIZON GENERAL TRADING PLC companies believe in getting involved. You'll find our employees engaging in a variety of charitable causes, community outreach programs, and other philanthropic activities in their local markets.",
+    "Nile Horizon General Trading PLC's core commitment to corporate responsibility is built on supporting the communities where we operate. Nile Horizon believes in active community involvement, supporting local outreach, workplace safety awareness, and technical development programmes across Ethiopia.",
   cards: [
     {
       id: 'stem',
-      metric: '2,400+',
-      title: 'YOUTH STEM & TRADES APPRENTICESHIPS',
-      body: 'Funding electrical lineman academies, high-voltage technical labs, and mechanical vocational apprenticeships that prepare regional talent for well-compensated industrial careers.',
-      cta: 'SPONSORED LINEMAN ACADEMIES',
+      eyebrow: 'SKILLS DEVELOPMENT',
+      title: 'YOUTH STEM & TECHNICAL APPRENTICESHIPS',
+      body: 'Supporting and training young civil, electrical, and mechanical technicians through supervised field exposure, safety mentoring, and vocational career pathways across Ethiopia.',
+      cta: 'PARTNER ON TRAINING',
       accent: 'blue' as const,
     },
     {
       id: 'disaster-relief',
-      metric: '100+',
-      title: 'LOCAL DISASTER RELIEF & ENERGY RESILIENCE',
-      body: 'Emergency rapid deployment of utility transformers, mobile microgrids, and humanitarian drinking water pumping infrastructure following climate and weather emergencies.',
-      cta: 'CRITICAL EMERGENCY GRID RESPONSE',
+      eyebrow: 'OPERATIONAL READINESS',
+      title: 'RAPID GRID & UTILITY RESTORATION SUPPORT',
+      body: 'Maintaining technical readiness to deploy distribution transformers, backup microgrids, and water pumping infrastructure when communities face weather or utility service disruptions.',
+      cta: 'EMERGENCY SUPPORT DESK',
       accent: 'gold' as const,
     },
     {
       id: 'environment',
-      metric: '50,000+',
-      title: 'ENVIRONMENTAL STEWARDSHIP & URBAN GREENING',
-      body: 'Aggressive carbon offset restoration, native watershed protection along major transmission right-of-ways, and over 50,000 cumulative employee volunteer hours.',
-      cta: 'ACTIVE VOLUNTEER COMMUNITY HOURS',
+      eyebrow: 'SUSTAINABLE OPERATIONS',
+      title: 'ENVIRONMENTAL STEWARDSHIP & GREEN INITIATIVES',
+      body: 'Committed to responsible site management—protecting local watersheds along project corridors, minimising construction waste, and adopting eco-friendly work practices.',
+      cta: 'LEARN MORE',
       accent: 'green' as const,
     },
   ],
