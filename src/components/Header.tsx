@@ -163,55 +163,45 @@ export function Header({
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-0 z-[60] bg-asher-navy px-6 sm:px-10 pt-5 pb-10 overflow-y-auto"
+          className="fixed inset-0 z-[60] bg-asher-navy px-6 sm:px-10 pb-10 overflow-y-auto flex flex-col"
         >
-          {/* Top-right thin gold close X */}
-          <div className="flex justify-end">
+          {/* Sticky top bar so the gold close X button never scrolls out of view on mobile */}
+          <div className="sticky top-0 z-10 -mx-6 sm:-mx-10 px-6 sm:px-10 py-3.5 bg-asher-navy/95 backdrop-blur-md border-b border-white/10 flex items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={() => handleSelect('home')}
+              aria-label="Return to Home page"
+              className="inline-flex items-center gap-2.5 cursor-pointer shrink-0"
+            >
+              <img
+                src={SITE_ASSETS.logo}
+                alt="Nile Horizon logo"
+                className="h-10 w-auto object-contain saturate-[0.65] brightness-105 contrast-105"
+              />
+              <span className="flex flex-col text-left leading-none">
+                <span className="font-display text-sm font-extrabold tracking-wide text-white">
+                  {COMPANY_INFO.brandShort}
+                </span>
+                <span className="mt-0.5 font-display text-[8px] font-semibold tracking-[0.2em] text-white/75 uppercase">
+                  GENERAL TRADING PLC
+                </span>
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close menu"
-              className="h-11 w-11 inline-flex items-center justify-center text-asher-gold hover:text-white transition-colors cursor-pointer"
+              className="h-11 w-11 inline-flex items-center justify-center rounded-md border border-asher-gold/45 bg-asher-card/80 text-asher-gold hover:bg-asher-gold hover:text-asher-navy transition-colors cursor-pointer shrink-0"
             >
-              <X className="h-8 w-8" strokeWidth={1.6} />
+              <X className="h-6 w-6" strokeWidth={2.2} />
             </button>
           </div>
 
-          {/* 5 exact right-aligned bold gold rows with logo on left of first row */}
-          <nav aria-label="Mobile menu" className="mt-4">
-            {/* Row 1: Logo left (goes Home) + About right */}
-            <div className="flex items-end justify-between gap-4 pb-3 border-b border-white/14">
-              <button
-                type="button"
-                onClick={() => handleSelect('home')}
-                aria-label="Return to Home page"
-                className="cursor-pointer shrink-0 pb-1"
-              >
-                <img
-                  src={SITE_ASSETS.logo}
-                  alt="Nile Horizon logo"
-                  className="h-16 w-auto object-contain"
-                />
-              </button>
-              <a
-                href={MENU_ITEMS[0].href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleSelect(MENU_ITEMS[0].page);
-                }}
-                className={`font-display text-[1.75rem] font-bold tracking-tight leading-tight transition-colors cursor-pointer ${
-                  activePage === MENU_ITEMS[0].page
-                    ? 'text-white'
-                    : 'text-asher-gold hover:text-white'
-                }`}
-              >
-                {MENU_ITEMS[0].label}
-              </a>
-            </div>
-
-            {/* Rows 2+ */}
+          {/* Right-aligned bold gold rows with clear active state */}
+          <nav aria-label="Mobile menu" className="mt-2">
             {[
-              ...MENU_ITEMS.slice(1),
+              ...MENU_ITEMS,
               { label: 'Values & Impact', page: 'values' as PageId, href: '/values' },
               { label: 'Contact Us', page: 'contact' as PageId, href: '/contact-us' },
             ].map((item, idx, arr) => {
@@ -227,15 +217,22 @@ export function Header({
                 >
                   <a
                     href={item.href}
+                    aria-current={isCurrent ? 'page' : undefined}
                     onClick={(e) => {
                       e.preventDefault();
                       handleSelect(item.page);
                     }}
-                    className={`block w-full py-3 text-right font-display text-[1.6rem] font-bold tracking-tight leading-tight transition-colors cursor-pointer ${
+                    className={`flex items-center justify-end gap-3 w-full py-2.5 text-right font-display text-[1.45rem] sm:text-[1.6rem] font-bold tracking-tight leading-tight transition-colors cursor-pointer ${
                       isCurrent ? 'text-white' : 'text-asher-gold hover:text-white'
                     }`}
                   >
-                    {item.label}
+                    {isCurrent && (
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full bg-asher-gold shrink-0"
+                      />
+                    )}
+                    <span>{item.label}</span>
                   </a>
                 </div>
               );
@@ -243,13 +240,13 @@ export function Header({
           </nav>
 
           {/* Bottom right action pair: Solid gold square icon + Gold-outlined Quick Quote */}
-          <div className="mt-7 flex items-center justify-end gap-3.5">
+          <div className="mt-6 flex items-center justify-end gap-3.5">
             <a
               href="tel:+251913421883"
               aria-label="Call Nile Horizon Procurement Desk"
-              className="h-[52px] w-[52px] rounded-md bg-asher-gold hover:bg-asher-gold-light text-asher-navy inline-flex items-center justify-center transition-colors shrink-0"
+              className="h-[50px] w-[50px] rounded-md bg-asher-gold hover:bg-asher-gold-light text-asher-navy inline-flex items-center justify-center transition-colors shrink-0"
             >
-              <Phone className="h-6 w-6 fill-current" strokeWidth={1.6} aria-hidden="true" />
+              <Phone className="h-5.5 w-5.5 fill-current" strokeWidth={1.6} aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -257,7 +254,7 @@ export function Header({
                 setMenuOpen(false);
                 onRequestProposal();
               }}
-              className="h-[52px] px-8 text-lg font-display font-bold text-asher-gold border-2 border-asher-gold hover:bg-asher-gold hover:text-asher-navy rounded-md transition-colors cursor-pointer whitespace-nowrap"
+              className="h-[50px] px-7 text-base font-display font-bold text-asher-gold border-2 border-asher-gold hover:bg-asher-gold hover:text-asher-navy rounded-md transition-colors cursor-pointer whitespace-nowrap"
             >
               Quick Quote
             </button>

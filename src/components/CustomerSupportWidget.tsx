@@ -174,7 +174,7 @@ export function CustomerSupportWidget({
     const onScroll = () => {
       setScrolling(true);
       if (scrollTimer) window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => setScrolling(false), 650);
+      scrollTimer = window.setTimeout(() => setScrolling(false), 750);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
@@ -247,7 +247,7 @@ export function CustomerSupportWidget({
   };
 
   return (
-    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end">
+    <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-5 z-40 flex flex-col items-end">
       {open && (
         <section
           aria-label="Customer Support Chat"
@@ -393,13 +393,15 @@ export function CustomerSupportWidget({
         </section>
       )}
 
-      {/* Floating launcher button — auto-dims softly while scrolling on mobile */}
+      {/* Floating launcher button — tucks safely out of the way while scrolling on mobile */}
       <button
         type="button"
         onClick={handleToggle}
         aria-label={open ? 'Close Customer Support chat' : 'Open Customer Support chat'}
         className={`relative h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_8px_20px_rgba(3,10,20,0.5)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
-          !open && scrolling ? 'opacity-35 scale-90 sm:opacity-100 sm:scale-100' : 'opacity-95 sm:opacity-100 scale-100'
+          !open && scrolling
+            ? 'opacity-0 pointer-events-none translate-y-2 scale-90 sm:opacity-100 sm:pointer-events-auto sm:translate-y-0 sm:scale-100'
+            : 'opacity-95 sm:opacity-100 translate-y-0 scale-100'
         }`}
       >
         {open ? (

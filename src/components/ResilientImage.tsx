@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Building2 } from 'lucide-react';
 
 interface ResilientImageProps {
@@ -16,7 +16,23 @@ export function ResilientImage({
   fallbackLabel,
   priority = false,
 }: ResilientImageProps) {
+  const [retryCount, setRetryCount] = useState(0);
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setRetryCount(0);
+    setHasError(false);
+  }, [src]);
+
+  const handleError = () => {
+    if (retryCount < 2) {
+      window.setTimeout(() => {
+        setRetryCount((prev) => prev + 1);
+      }, 450 * (retryCount + 1));
+    } else {
+      setHasError(true);
+    }
+  };
 
   if (hasError) {
     return (
@@ -33,13 +49,16 @@ export function ResilientImage({
     );
   }
 
+  const resolvedSrc = retryCount > 0 ? `${src}?r=${retryCount}` : src;
+
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading={priority ? 'eager' : 'lazy'}
-      onError={() => setHasError(true)}
+      decoding="async"
+      onError={handleError}
       className={className}
     />
   );
