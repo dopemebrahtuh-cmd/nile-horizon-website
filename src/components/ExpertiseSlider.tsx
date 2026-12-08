@@ -107,7 +107,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchCancel}
-      className="bg-asher-navy-deep border-y border-white/10 py-14 sm:py-18 lg:py-20"
+      className="bg-asher-navy-deep border-y border-white/10 pt-9 pb-16 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
         <div className="rounded-2xl overflow-hidden bg-asher-card border border-asher-gold/30 shadow-[0_24px_54px_rgba(3,10,20,0.55)] grid grid-cols-1 lg:grid-cols-12 items-stretch">

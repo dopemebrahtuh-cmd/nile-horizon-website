@@ -89,18 +89,18 @@ export function Header({
             onClick={() => handleSelect('home')}
             className="inline-flex items-center gap-2.5 sm:gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-asher-gold"
           >
-            <span className="inline-flex items-center justify-center rounded-lg bg-white/12 ring-1 ring-white/22 px-1.5 py-1 shadow-[0_0_12px_rgba(255,255,255,0.14)] shrink-0">
+            <span className="inline-flex items-center justify-center h-10 w-11 sm:h-10 sm:w-12 rounded-lg bg-white/12 ring-1 ring-white/22 p-1 shadow-[0_0_12px_rgba(255,255,255,0.14)] shrink-0">
               <img
                 src={SITE_ASSETS.logo}
                 alt="Nile Horizon logo"
-                className="h-8 sm:h-9 w-auto object-contain brightness-110 contrast-105 drop-shadow-[0_0_4px_rgba(255,255,255,0.35)]"
+                className="h-full w-full object-contain brightness-110 contrast-105 drop-shadow-[0_0_4px_rgba(255,255,255,0.35)]"
               />
             </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-base sm:text-lg font-extrabold tracking-wide text-white">
+            <span className="flex flex-col justify-center gap-1 leading-none">
+              <span className="font-display text-[15.5px] sm:text-lg font-extrabold tracking-wide text-white leading-none">
                 {COMPANY_INFO.brandShort}
               </span>
-              <span className="mt-1 font-display text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.2em] text-white/80 uppercase">
+              <span className="font-display text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.2em] text-white/80 uppercase leading-none">
                 GENERAL TRADING PLC
               </span>
             </span>
@@ -151,9 +151,9 @@ export function Header({
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-label="Open menu"
-              className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-md text-asher-gold hover:bg-white/10 transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center h-10 w-10 -mr-1.5 rounded-md text-asher-gold hover:bg-white/10 transition-colors cursor-pointer"
             >
-              <Menu className="h-8 w-8" strokeWidth={1.75} />
+              <Menu className="h-7 w-7" strokeWidth={1.85} />
             </button>
           </div>
         </div>

@@ -63,7 +63,7 @@ function generateSupportReply(rawInput: string): {
 
   if (/(quote|price|pricing|cost|estimate|tender|bid|proposal|rfp|rfq|hire|callback)/.test(q)) {
     return {
-      text: `We prepare fast, tailored proposals for both civil construction and electromechanical tenders. Share your project scope, location, and timeline through our Request a Callback form, email ${COMPANY_INFO.email}, or call our Procurement Desk at +251 913 421 883.`,
+      text: `We prepare fast, tailored proposals for both civil construction and electromechanical tenders. Share your project scope, location, and timeline through our Request an Engineering Consultation form, email ${COMPANY_INFO.email}, or call our Procurement Desk at +251 913 421 883.`,
       actions: [
         { label: 'Request a Quote', type: 'quote', value: 'tenders' },
         { label: 'Email Us', type: 'mailto', value: COMPANY_INFO.email },
@@ -148,9 +148,9 @@ function generateSupportReply(rawInput: string): {
   }
 
   return {
-    text: `Thanks for your question! For specific project or technical details, our engineering desk can help you directly at ${COMPANY_INFO.email} or +251 913 421 883 — or send us a message through the Request a Callback form.`,
+    text: `Thanks for your question! For specific project or technical details, our engineering desk can help you directly at ${COMPANY_INFO.email} or +251 913 421 883 — or send us a message through the Request an Engineering Consultation form.`,
     actions: [
-      { label: 'Request a Callback', type: 'quote', value: 'tenders' },
+      { label: 'Request Consultation', type: 'quote', value: 'tenders' },
       { label: 'Email Us', type: 'mailto', value: COMPANY_INFO.email },
       { label: 'Call Desk', type: 'tel', value: '+251913421883' },
     ],
@@ -174,7 +174,7 @@ export function CustomerSupportWidget({
     const onScroll = () => {
       setScrolling(true);
       if (scrollTimer) window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => setScrolling(false), 750);
+      scrollTimer = window.setTimeout(() => setScrolling(false), 1100);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
@@ -247,7 +247,7 @@ export function CustomerSupportWidget({
   };
 
   return (
-    <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
+    <div className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-2.5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
       {open && (
         <section
           aria-label="Customer Support Chat"
@@ -400,8 +400,8 @@ export function CustomerSupportWidget({
         aria-label={open ? 'Close Customer Support chat' : 'Open Customer Support chat'}
         className={`relative h-9 w-9 sm:h-12 sm:w-12 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_8px_20px_rgba(3,10,20,0.5)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
           !open && scrolling
-            ? 'opacity-0 pointer-events-none translate-y-2 scale-90 sm:opacity-100 sm:pointer-events-auto sm:translate-y-0 sm:scale-100'
-            : 'opacity-95 sm:opacity-100 translate-y-0 scale-100'
+            ? 'opacity-0 pointer-events-none translate-y-3 scale-90 sm:opacity-100 sm:pointer-events-auto sm:translate-y-0 sm:scale-100'
+            : 'opacity-85 hover:opacity-100 sm:opacity-100 translate-y-0 scale-100'
         }`}
       >
         {open ? (

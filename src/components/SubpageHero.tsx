@@ -30,7 +30,7 @@ export function SubpageHero({
   backdropSrc = SITE_ASSETS.heroBackdrop,
 }: SubpageHeroProps) {
   return (
-    <section className="relative min-h-[370px] lg:min-h-[440px] flex items-center overflow-hidden pt-24 pb-11 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16 bg-asher-navy text-white">
+    <section className="relative min-h-[370px] lg:min-h-[440px] flex items-center overflow-hidden pt-[100px] pb-11 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16 bg-asher-navy text-white">
       <div className="absolute inset-0">
         <ResilientImage
           src={backdropSrc}

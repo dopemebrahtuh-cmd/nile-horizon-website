@@ -212,16 +212,19 @@ export function CapabilitiesSection({ onSelectDiscipline }: CapabilitiesSectionP
         </div>
 
         {/* Attributed executive statement quote */}
-        <figure className="mt-16 pt-12 border-t border-white/10 max-w-3xl mx-auto text-center">
-          <blockquote className="font-display text-xl sm:text-2xl lg:text-[1.85rem] font-bold text-asher-gold text-balance leading-snug">
+        <figure className="mt-12 pt-9 border-t border-white/10 max-w-2xl lg:max-w-3xl mx-auto text-center px-1">
+          <blockquote className="font-display text-[1.2rem] sm:text-2xl lg:text-[1.8rem] font-bold text-asher-gold text-balance leading-[1.3] tracking-tight">
             “{CAPABILITIES_CONTENT.quote}”
           </blockquote>
-          <figcaption className="mt-4 flex flex-col items-center gap-0.5">
+          <figcaption className="mt-4 flex flex-col items-center gap-1">
             <span className="font-display text-sm font-bold tracking-wide text-white">
               — {CAPABILITIES_CONTENT.quoteAuthor}
             </span>
-            <span className="font-mono text-[11px] tracking-wider uppercase text-slate-400">
+            <span className="font-mono text-[10.5px] sm:text-[11px] tracking-[0.13em] uppercase text-slate-300 leading-snug">
               {CAPABILITIES_CONTENT.quoteRole}
+            </span>
+            <span className="mt-0.5 inline-flex items-center font-mono text-[9.5px] sm:text-[10px] tracking-[0.16em] uppercase text-asher-gold/90 bg-asher-gold/10 border border-asher-gold/25 rounded-sm px-2.5 py-0.5">
+              {CAPABILITIES_CONTENT.quoteBadge}
             </span>
           </figcaption>
         </figure>

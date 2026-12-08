@@ -114,7 +114,7 @@ export function HomePage({
       </section>
 
       {/* 2. GOLD-FRAMED CAPABILITY & TRACK-RECORD CARDS */}
-      <section className="asher-blueprint-bg pt-10 pb-14 lg:py-18">
+      <section className="asher-blueprint-bg pt-10 pb-10 lg:py-16">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
             {/* Card 1: Construction Works */}
@@ -293,16 +293,19 @@ export function HomePage({
           </div>
 
           {/* Centered Gold Executive Quote */}
-          <figure className="mt-16 lg:mt-20 max-w-3xl mx-auto text-center">
-            <blockquote className="font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-extrabold text-asher-gold text-balance leading-snug">
+          <figure className="mt-10 sm:mt-12 lg:mt-14 max-w-2xl lg:max-w-3xl mx-auto text-center px-1">
+            <blockquote className="font-display text-[1.28rem] sm:text-2xl lg:text-[1.95rem] font-extrabold text-asher-gold text-balance leading-[1.3] tracking-tight">
               “{CAPABILITIES_CONTENT.quote}”
             </blockquote>
-            <figcaption className="mt-4 flex flex-col items-center gap-0.5">
+            <figcaption className="mt-4 flex flex-col items-center gap-1">
               <span className="font-display text-sm font-bold tracking-wide text-white">
                 — {CAPABILITIES_CONTENT.quoteAuthor}
               </span>
-              <span className="font-mono text-[11px] tracking-wider uppercase text-slate-400">
+              <span className="font-mono text-[10.5px] sm:text-[11px] tracking-[0.13em] uppercase text-slate-300 leading-snug">
                 {CAPABILITIES_CONTENT.quoteRole}
+              </span>
+              <span className="mt-0.5 inline-flex items-center font-mono text-[9.5px] sm:text-[10px] tracking-[0.16em] uppercase text-asher-gold/90 bg-asher-gold/10 border border-asher-gold/25 rounded-sm px-2.5 py-0.5">
+                {CAPABILITIES_CONTENT.quoteBadge}
               </span>
             </figcaption>
           </figure>

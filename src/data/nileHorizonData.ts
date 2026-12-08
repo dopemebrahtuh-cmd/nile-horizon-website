@@ -167,7 +167,8 @@ export const CAPABILITIES_CONTENT = {
   quote:
     'Every structure we build and every system we wire is driven by uncompromising safety, technical excellence, and integrity.',
   quoteAuthor: 'Leul Mebrahtu',
-  quoteRole: 'Chief Executive Officer & General Manager · Quality & Safety Commitment',
+  quoteRole: 'Chief Executive Officer & General Manager',
+  quoteBadge: 'Quality & Safety Commitment',
   actions: [
     { id: 'build', title: 'Build', subtitle: 'Deliver reliable infrastructure' },
     { id: 'power', title: 'Power', subtitle: 'Keep critical systems running' },

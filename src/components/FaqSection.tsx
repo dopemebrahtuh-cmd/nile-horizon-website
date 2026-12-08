@@ -14,7 +14,7 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'grade5-epc',
-    question: 'What does Nile Horizon’s Grade 5 | EPC classification mean?',
+    question: 'What does Nile Horizon’s Grade 5 EPC classification mean?',
     answer:
       'Grade 5 confirms our licensed contractor standing under Ethiopian regulatory standards to execute building, civil, and electromechanical construction projects within our licensed scope. EPC stands for Engineering, Procurement, and Construction—meaning we provide single-point turnkey delivery from design coordination and sourcing through installation, testing, commissioning, and handover.',
     actionLabel: 'Explore Capabilities',
@@ -158,9 +158,9 @@ export function FaqSection({
                             href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
                               'Tender / Quote Inquiry — Nile Horizon'
                             )}`}
-                            className="inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded-md bg-asher-navy-deep border border-asher-gold/40 text-asher-gold hover:text-white hover:border-asher-gold transition-colors text-[12px] sm:text-xs font-semibold tracking-tight break-all sm:whitespace-nowrap"
+                            className="inline-flex items-center gap-1.5 sm:gap-2 max-w-full px-2.5 sm:px-3 py-1.5 rounded-md bg-asher-navy-deep border border-asher-gold/40 text-asher-gold hover:text-white hover:border-asher-gold transition-colors text-[10.5px] min-[380px]:text-[11.5px] sm:text-xs font-semibold whitespace-nowrap"
                           >
-                            <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" aria-hidden="true" />
                             <span>{COMPANY_INFO.email}</span>
                           </a>
                           <a

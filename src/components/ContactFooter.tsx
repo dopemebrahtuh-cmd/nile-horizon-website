@@ -680,7 +680,7 @@ export function ContactFooter({
             </span>
             <a
               href={`mailto:${COMPANY_INFO.email}`}
-              className="mt-3.5 text-[12px] min-[375px]:text-[13.5px] sm:text-base text-asher-gold underline underline-offset-4 decoration-asher-gold/60 hover:text-white hover:decoration-white transition-colors whitespace-nowrap"
+              className="mt-3.5 max-w-full px-1 text-[11px] min-[380px]:text-[12.5px] sm:text-base text-asher-gold underline underline-offset-4 decoration-asher-gold/60 hover:text-white hover:decoration-white transition-colors whitespace-nowrap"
             >
               {COMPANY_INFO.email}
             </a>

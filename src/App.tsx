@@ -394,7 +394,7 @@ export default function App() {
                 kicker="FREQUENTLY ASKED QUESTIONS"
                 titleLead="Answers About Our"
                 titleAccent="Services & EPC Delivery"
-                description="Clear information on Nile Horizon’s Grade 5 | EPC classification, construction and electromechanical capabilities, safety standards, and tender process."
+                description="Clear information on Nile Horizon’s Grade 5 EPC classification, construction and electromechanical capabilities, safety standards, and tender process."
                 icon={HelpCircle}
                 onPrimaryCta={() => scrollToTenders()}
                 onSecondaryCta={() => handleNavigate('projects')}
