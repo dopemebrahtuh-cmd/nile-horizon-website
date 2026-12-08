@@ -398,16 +398,16 @@ export function CustomerSupportWidget({
         type="button"
         onClick={handleToggle}
         aria-label={open ? 'Close Customer Support chat' : 'Open Customer Support chat'}
-        className={`relative h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_8px_20px_rgba(3,10,20,0.5)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
+        className={`relative h-9 w-9 sm:h-12 sm:w-12 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_8px_20px_rgba(3,10,20,0.5)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
           !open && scrolling
             ? 'opacity-0 pointer-events-none translate-y-2 scale-90 sm:opacity-100 sm:pointer-events-auto sm:translate-y-0 sm:scale-100'
             : 'opacity-95 sm:opacity-100 translate-y-0 scale-100'
         }`}
       >
         {open ? (
-          <X className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.4} aria-hidden="true" />
+          <X className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.4} aria-hidden="true" />
         ) : (
-          <MessageCircle className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.3} aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.3} aria-hidden="true" />
         )}
         {!open && hasUnread && (
           <span

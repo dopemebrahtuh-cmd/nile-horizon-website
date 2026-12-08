@@ -78,7 +78,7 @@ const PAGE_SEO: Record<PageId, { title: string; description: string }> = {
   safety: {
     title: 'Safety & Quality | Nile Horizon General Trading PLC',
     description:
-      'Discover our BE VIGILANT! HSE safety program, ISO 9001 & 45001 aligned standards, and 52% lower incident rate across all jobsites.',
+      'Discover our Zero-Harm Site Standard HSE programme, ISO 9001 & 45001 aligned quality controls, and 52% lower incident rate across all jobsites.',
   },
   values: {
     title: 'Values & Impact | Nile Horizon General Trading PLC',

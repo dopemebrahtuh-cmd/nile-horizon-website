@@ -198,7 +198,7 @@ export function Header({
             </button>
           </div>
 
-          {/* Right-aligned bold gold rows with clear active state */}
+          {/* Left-aligned bold gold rows matching the logo alignment */}
           <nav aria-label="Mobile menu" className="mt-2">
             {[
               ...MENU_ITEMS,
@@ -222,7 +222,7 @@ export function Header({
                       e.preventDefault();
                       handleSelect(item.page);
                     }}
-                    className={`flex items-center justify-end gap-3 w-full py-2.5 text-right font-display text-[1.45rem] sm:text-[1.6rem] font-bold tracking-tight leading-tight transition-colors cursor-pointer ${
+                    className={`flex items-center justify-start gap-3 w-full py-2.5 text-left font-display text-[1.45rem] sm:text-[1.6rem] font-bold tracking-tight leading-tight transition-colors cursor-pointer ${
                       isCurrent ? 'text-white' : 'text-asher-gold hover:text-white'
                     }`}
                   >
@@ -239,8 +239,8 @@ export function Header({
             })}
           </nav>
 
-          {/* Bottom right action pair: Solid gold square icon + Gold-outlined Quick Quote */}
-          <div className="mt-6 flex items-center justify-end gap-3.5">
+          {/* Bottom left-aligned action pair matching menu alignment */}
+          <div className="mt-6 flex items-center justify-start gap-3.5">
             <a
               href="tel:+251913421883"
               aria-label="Call Nile Horizon Procurement Desk"
