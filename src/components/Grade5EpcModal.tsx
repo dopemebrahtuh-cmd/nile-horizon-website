@@ -18,7 +18,7 @@ const EPC_PILLARS = [
   {
     letter: 'P',
     title: 'Procurement',
-    description: 'Verified sourcing, supply, quality inspection, and logistics for specialized materials and industrial equipment.',
+    description: 'Verified sourcing, supply, quality inspection, and logistics for specialised materials and industrial equipment.',
     Icon: PackageCheck,
   },
   {

@@ -23,18 +23,18 @@ const SLIDES: ExpertiseSlide[] = [
       'Turnkey reinforced concrete structures, urban asphalt highways, box culverts, structural steelwork, and lattice telecom masts engineered to lasting Grade 5 EPC standards.',
     ctaLabel: 'View Civil Projects',
     image: '/assets/extracted/projects/multi_storey_slab_formwork.jpg',
-    alt: 'Multi-story commercial building slab formwork and structural construction',
+    alt: 'Multi-storey commercial building slab formwork and structural construction',
     targetPage: 'projects',
   },
   {
     id: 'hv-power-substations',
     group: 'ELECTROMECHANICAL WORKS',
-    title: '400kV Transmission & Grid Substations',
+    title: 'Grid Substations & HV Transmission Support',
     description:
-      'Utility-scale substations including Sebeta 2, high-voltage overhead transmission corridors, power transformer installation, testing, and commissioning across Ethiopia.',
+      'Civil and electromechanical subcontracting on utility substations (including Sebeta 2) and major transmission corridors up to 400kV, alongside distribution transformers and commissioning.',
     ctaLabel: 'View Power Projects',
     image: '/assets/extracted/projects/sebeta_2_substation.jpg',
-    alt: 'Sebeta 2 electrical substation equipment and transformers',
+    alt: 'Sebeta 2 substation full-PPE site execution team',
     targetPage: 'projects',
   },
   {

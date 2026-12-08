@@ -16,8 +16,8 @@ const VERIFIED_CREDENTIALS = [
   {
     icon: ShieldCheck,
     label: 'MANAGEMENT SYSTEMS',
-    value: 'ISO 9001 & 45001',
-    detail: 'Operations aligned with international quality and occupational safety standards.',
+    value: 'ISO 9001 & 45001 Aligned',
+    detail: 'Operations aligned with international quality and occupational safety frameworks.',
   },
   {
     icon: FileCheck2,
@@ -28,8 +28,8 @@ const VERIFIED_CREDENTIALS = [
   {
     icon: Building2,
     label: 'KEY DELIVERABLES',
-    value: 'Civil & 400kV Power',
-    detail: 'Sebeta 2 substation, HV corridors, commercial buildings, roads, bridges & telecom towers.',
+    value: 'Civil & HV Power',
+    detail: 'Buildings, roads, bridges, telecom towers, plus substation & HV subcontracting (up to 400kV).',
   },
 ] as const;
 

@@ -460,18 +460,17 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     featured: true,
     sectorId: 'substations-transformers',
     sectorBadge: 'SUBSTATIONS & TRANSFORMERS',
-    title: 'Sebeta 2 Substation — Civil & Electromechanical Delivery',
+    title: 'Sebeta 2 Substation — Civil & Electromechanical Subcontracting',
     statusLabel: 'COMPLETED & ENERGISED',
     statusTone: 'green',
     location: 'Sebeta, Oromia',
-    scale: 'HV Grid Point',
+    scale: 'HV Grid Subcontract',
     clientSector: 'National Utility',
     verifiedBadge: 'Sebeta 2 Substation · Zero LTI',
     photos: [
       {
         src: '/assets/extracted/projects/sebeta_2_substation.jpg',
         caption: 'Sebeta 2 full-PPE site execution team',
-        imageClassName: 'object-[50%_18%] scale-[1.28] origin-[50%_14%] group-hover:scale-[1.32]',
       },
       {
         src: '/assets/extracted/projects/surge_protection_insulator.jpg',
@@ -568,11 +567,11 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     featured: true,
     sectorId: 'hv-transmission',
     sectorBadge: 'HV & TRANSMISSION',
-    title: '400kV National Transmission Corridor',
+    title: '400kV Transmission Corridor — Subcontracting Works',
     statusLabel: 'COMPLETED & ENERGISED',
     statusTone: 'green',
     location: 'National Spine',
-    scale: '400 kV HV',
+    scale: 'Up to 400 kV Support',
     clientSector: 'National Utility',
     photos: [
       {

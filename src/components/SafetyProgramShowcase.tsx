@@ -70,10 +70,10 @@ export function SafetyProgramShowcase({
                 <span>Proactive Risk Management</span>
               </div>
               <h3 className="font-display text-lg font-bold tracking-tight leading-snug text-white">
-                Preventive Field Controls &amp; Audit Rigor
+                Preventive Field Controls &amp; Audit Rigour
               </h3>
               <p className="mt-3 text-sm sm:text-[15px] text-slate-200/90 leading-relaxed">
-                Structured hazard identification, formal permit-to-work authorization, and dedicated HSE engineering oversight ensure every project team operates within strict international safety margins—maintaining an incident rate 52% below the industry benchmark.
+                Structured hazard identification, formal permit-to-work authorisation, and dedicated HSE engineering oversight ensure every project team operates within strict international safety margins—maintaining an incident rate 52% below the industry benchmark.
               </p>
             </div>
           </article>
@@ -88,7 +88,7 @@ export function SafetyProgramShowcase({
                 Zero Lost-Time Injuries Standard
               </h3>
               <p className="mt-3 text-sm sm:text-[15px] text-slate-200/90 leading-relaxed">
-                Every jobsite undergoes daily pre-task hazard analysis (PTHA), mandatory arc-flash inspections, high-angle harness checks, and lockout/tagout protocol verification before energized power or mechanical tooling activates.
+                Every jobsite undergoes daily pre-task hazard analysis (PTHA), mandatory arc-flash inspections, high-angle harness checks, and lockout/tagout protocol verification before energised power or mechanical tooling activates.
               </p>
             </div>
           </article>

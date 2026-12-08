@@ -186,7 +186,7 @@ export function ContactFooter({
   const validate = (): InquiryErrors => {
     const next: InquiryErrors = {};
     if (!form.entityName.trim()) {
-      next.entityName = 'Please enter your Company / Organization Name.';
+      next.entityName = 'Please enter your Company / Organisation Name.';
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!form.executiveEmail.trim()) {
@@ -282,7 +282,7 @@ export function ContactFooter({
   )}`;
 
   const fieldBoxBase =
-    'w-full rounded-lg bg-[#0d1d33] border px-3.5 py-3 text-sm sm:text-[15px] text-white placeholder:text-slate-400/60 focus:outline-none focus:border-asher-gold focus:ring-1 focus:ring-asher-gold/40 transition-colors';
+    'w-full rounded-lg bg-[#0d1d33] border px-3.5 py-3 text-[13.5px] sm:text-[15px] text-white placeholder:text-slate-400/65 focus:outline-none focus:border-asher-gold focus:ring-1 focus:ring-asher-gold/40 transition-colors';
 
   return (
     <footer
@@ -352,7 +352,7 @@ export function ContactFooter({
                   htmlFor="entityName"
                   className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
                 >
-                  Company / Organization Name *
+                  Company / Organisation Name *
                 </label>
                 <input
                   id="entityName"
@@ -388,7 +388,7 @@ export function ContactFooter({
                   id="contactName"
                   name="contactName"
                   type="text"
-                  placeholder="e.g., Abebe Kebede — Project Engineer"
+                  placeholder="e.g., Abebe Kebede — Project Manager"
                   value={form.contactName}
                   onChange={(e) => setForm({ ...form, contactName: e.target.value })}
                   className={`${fieldBoxBase} border-white/18`}
@@ -498,16 +498,16 @@ export function ContactFooter({
                 <textarea
                   id="projectScope"
                   name="message"
-                  rows={4}
+                  rows={5}
                   required
-                  placeholder="Share project scope, site location, estimated capacity/timeline, or tender documents needed..."
+                  placeholder="Share project scope, site location, timeline, or tender documents needed..."
                   value={form.projectScope}
                   onChange={(e) => {
                     setForm({ ...form, projectScope: e.target.value });
                     if (errors.projectScope)
                       setErrors({ ...errors, projectScope: undefined });
                   }}
-                  className={`${fieldBoxBase} resize-y ${
+                  className={`${fieldBoxBase} min-h-[136px] pb-4 resize-y leading-relaxed ${
                     errors.projectScope ? 'border-rose-400' : 'border-white/18'
                   }`}
                 />
@@ -562,7 +562,7 @@ export function ContactFooter({
                 ) : (
                   <label
                     htmlFor="tenderAttachment"
-                    className="flex items-center justify-center gap-2 rounded-lg bg-[#0d1d33] border border-dashed border-white/25 hover:border-asher-gold/70 px-4 py-3 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors cursor-pointer"
+                    className="flex items-center justify-center gap-2 rounded-lg bg-[#0d1d33] border border-dashed border-white/25 hover:border-asher-gold/70 px-4 py-3 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors cursor-pointer text-center"
                   >
                     <Paperclip
                       className="h-4 w-4 text-asher-gold shrink-0"
@@ -571,6 +571,9 @@ export function ContactFooter({
                     <span>Choose PDF, DWG, XLSX, DOCX, or ZIP (max 3 MB)</span>
                   </label>
                 )}
+                <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
+                  For larger BOQs or AutoCAD drawings, email directly or paste a share link in your message.
+                </p>
                 {errors.attachment && (
                   <p className="mt-1.5 flex items-start gap-1.5 text-xs text-rose-400">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" aria-hidden="true" />
@@ -648,19 +651,19 @@ export function ContactFooter({
                   key={item.href}
                   href={item.href}
                   aria-label={`Call ${item.desk}: ${item.number}`}
-                  className="flex items-center justify-between gap-3 w-full px-3.5 py-2.5 rounded-lg bg-[#0d1d33]/90 border border-asher-gold/25 hover:border-asher-gold hover:bg-[#122640] transition-colors group"
+                  className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3 w-full px-4 py-3 rounded-lg bg-[#0d1d33]/90 border border-asher-gold/25 hover:border-asher-gold hover:bg-[#122640] transition-colors group text-left"
                 >
-                  <span className="inline-flex items-center gap-2.5 min-w-0">
+                  <span className="text-[10px] font-sans font-bold tracking-[0.14em] text-asher-gold/90 uppercase sm:order-2">
+                    {item.desk}
+                  </span>
+                  <span className="inline-flex items-center gap-2.5 sm:order-1">
                     <Phone
                       className="h-3.5 w-3.5 text-asher-gold shrink-0"
                       aria-hidden="true"
                     />
-                    <span className="font-mono text-sm sm:text-[15px] font-semibold tabular-nums text-white group-hover:text-asher-gold underline decoration-asher-gold/40 underline-offset-4 transition-colors whitespace-nowrap">
+                    <span className="font-mono text-[15px] font-semibold tabular-nums text-white group-hover:text-asher-gold underline decoration-asher-gold/40 underline-offset-4 transition-colors whitespace-nowrap">
                       {item.number}
                     </span>
-                  </span>
-                  <span className="text-[10px] font-sans font-semibold tracking-[0.12em] text-slate-300 uppercase shrink-0">
-                    {item.desk}
                   </span>
                 </a>
               ))}

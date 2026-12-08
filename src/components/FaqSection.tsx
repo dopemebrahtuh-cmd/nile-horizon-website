@@ -64,7 +64,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'quote-process',
     question: 'How can I request a quote or submit a tender inquiry?',
     answer:
-      'Use the Request a Callback form at the bottom of any page, email our team directly at contact@nilehorizongeneraltrading.com, or call our Procurement Desk at +251 91 342 1883. Share your scope, location, and target timeline and our engineering team will respond promptly.',
+      'Use the Request an Engineering Consultation form at the bottom of any page, email our team directly at contact@nilehorizongeneraltrading.com, or call our Procurement Desk at +251 91 342 1883. Share your scope, location, and target timeline and our engineering team will respond promptly.',
   },
 ];
 
@@ -148,16 +148,17 @@ export function FaqSection({
                     {item.id === 'quote-process' ? (
                       <div className="pt-4 text-sm sm:text-[15px] text-slate-200 leading-relaxed max-w-[68ch] space-y-3">
                         <p>
-                          Use the Request a Callback form at the bottom of any page, or contact our
-                          Procurement Desk directly. Share your project scope, location, and target
-                          timeline and our engineering team will respond promptly.
+                          Use the Request an Engineering Consultation form at the bottom of any
+                          page, or contact our Procurement Desk directly. Share your project scope,
+                          location, and target timeline and our engineering team will respond
+                          promptly.
                         </p>
                         <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
                           <a
                             href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
                               'Tender / Quote Inquiry — Nile Horizon'
                             )}`}
-                            className="inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded-md bg-asher-navy-deep border border-asher-gold/40 text-asher-gold hover:text-white hover:border-asher-gold transition-colors font-mono text-[11px] min-[370px]:text-[12px] sm:text-xs font-semibold whitespace-nowrap overflow-x-auto"
+                            className="inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded-md bg-asher-navy-deep border border-asher-gold/40 text-asher-gold hover:text-white hover:border-asher-gold transition-colors text-[12px] sm:text-xs font-semibold tracking-tight break-all sm:whitespace-nowrap"
                           >
                             <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>{COMPANY_INFO.email}</span>

@@ -29,7 +29,7 @@ export const COMPANY_INFO = {
   headquarters: 'Sheger City, Melka Nono Sub City, Bero Woreda, Ethiopia',
   tradeRegistration: 'Trade Registration No: ET-MTC-2026-948271',
   email: 'contact@nilehorizongeneraltrading.com',
-  emailSubtext: 'Business Hours & Rapid Project Response',
+  emailSubtext: 'Mon – Sat: 8:00 AM – 5:30 PM EAT | 24-Hour Tender Response',
   phones: [
     { number: '+251 91 342 1883', href: 'tel:+251913421883', desk: 'PROCUREMENT DESK' },
     { number: '+251 91 380 0644', href: 'tel:+251913800644', desk: 'OPERATIONS DESK' },
@@ -167,7 +167,7 @@ export const CAPABILITIES_CONTENT = {
   quote:
     'Every structure we build and every system we wire is driven by uncompromising safety, technical excellence, and integrity.',
   quoteAuthor: 'Leul Mebrahtu',
-  quoteRole: 'Chief Executive Officer · Quality & Safety Commitment',
+  quoteRole: 'Chief Executive Officer & General Manager · Quality & Safety Commitment',
   actions: [
     { id: 'build', title: 'Build', subtitle: 'Deliver reliable infrastructure' },
     { id: 'power', title: 'Power', subtitle: 'Keep critical systems running' },
@@ -454,7 +454,7 @@ export const TENDER_PORTAL_CONTENT = {
   headlineLead: 'PARTNER WITH NILE HORIZON FOR YOUR',
   headlineAccent: 'NEXT AMBITIOUS PROJECT',
   intro:
-    'Engage our master estimating and project engineering divisions for sovereign utilities, commercial megaprojects, and multi-facility industrial modernization.',
+    'Engage our master estimating and project engineering divisions for sovereign utilities, commercial megaprojects, and multi-facility industrial modernisation.',
   primaryCta: 'REQUEST PROJECT CONSULTATION',
   secondaryCta: 'DOWNLOAD SAFETY & CAPABILITIES BROCHURE',
   formTitle: 'EXPEDITED INQUIRY',
@@ -477,7 +477,7 @@ export const CONTACT_SECTION_CONTENT = {
   headlineLead: 'Reach the desk that',
   headlineAccent: 'delivers',
   intro:
-    'Call, email or write to the Nile Horizon head office — our estimating and project engineering divisions respond to every inquiry, from a single service call to a multi-site capital program.',
+    'Call, email or write to the Nile Horizon head office — our estimating and project engineering divisions respond to every inquiry, from a single service call to a multi-site capital programme.',
 } as const;
 
 export const FOOTER_NAV = {

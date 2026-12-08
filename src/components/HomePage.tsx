@@ -63,7 +63,7 @@ export function HomePage({
 
             {/* Crisp subtitle */}
             <p className="mt-3 text-[1rem] sm:text-lg text-white/92 leading-[1.52] max-w-[44ch] font-light drop-shadow-[0_1px_6px_rgba(6,24,44,0.35)]">
-              Building durable structures and reliable electro-mechanical systems—delivered safely and on schedule.
+              Building durable structures and reliable electromechanical systems—delivered safely and on schedule.
             </p>
 
             {/* Clear CTA hierarchy: prominent Request a Tender / Proposal + compact Email/Call row */}
@@ -202,9 +202,9 @@ export function HomePage({
                 <div className="my-2.5 h-px bg-asher-gold-rule/60" aria-hidden="true" />
                 <ul className="flex-1 bg-asher-card rounded-lg p-4 sm:p-5 space-y-2.5 text-[13.5px] sm:text-sm font-semibold text-white">
                   {[
-                    'Sebeta 2 Grid Substation',
-                    '400kV HV Transmission Corridors',
-                    'Multi-Story RC & Steel Frames',
+                    'Sebeta 2 Substation Subcontracting',
+                    'HV Corridor Support (up to 400kV)',
+                    'Multi-Storey RC & Steel Frames',
                     'Urban Asphalt Roads & Culverts',
                     'Lattice Telecom Towers & Masts',
                   ].map((item) => (
@@ -268,6 +268,28 @@ export function HomePage({
                 </button>
               </div>
             </article>
+          </div>
+
+          {/* Sectors Served Strip (NDA-safe enterprise sector alignment) */}
+          <div className="mt-10 rounded-xl bg-asher-card/80 border border-asher-gold/25 px-5 py-4 sm:px-7 sm:py-5">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+              <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-asher-gold uppercase shrink-0">
+                SECTORS SERVED
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-x-6 gap-y-2 text-xs sm:text-[13px] font-semibold text-slate-200">
+                {[
+                  'Telecommunications Infrastructure',
+                  'National Power Utilities',
+                  'Fuel & Energy Depots',
+                  'Commercial & Civil Real Estate',
+                ].map((sector) => (
+                  <span key={sector} className="inline-flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-asher-gold shrink-0" aria-hidden="true" />
+                    <span>{sector}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Centered Gold Executive Quote */}

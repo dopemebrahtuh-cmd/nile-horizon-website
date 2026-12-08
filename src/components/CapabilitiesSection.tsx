@@ -27,8 +27,8 @@ const VERIFIED_CREDENTIALS = [
   {
     icon: ShieldCheck,
     label: 'MANAGEMENT SYSTEMS',
-    value: 'ISO 9001 & 45001',
-    detail: 'Aligned QA/QC & HSE Governance',
+    value: 'ISO 9001 & 45001 Aligned',
+    detail: 'Structured QA/QC & HSE Governance Frameworks',
   },
   {
     icon: CheckCircle2,
@@ -39,8 +39,8 @@ const VERIFIED_CREDENTIALS = [
   {
     icon: Zap,
     label: 'UTILITY SCOPE',
-    value: 'Up to 400kV',
-    detail: 'Sebeta 2 Substation & HV Corridor Execution',
+    value: 'Up to 400kV Support',
+    detail: 'Specialised HV & Substation Subcontracting (incl. Sebeta 2)',
   },
 ] as const;
 
@@ -180,7 +180,7 @@ export function CapabilitiesSection({ onSelectDiscipline }: CapabilitiesSectionP
               </h2>
             </div>
             <p className="text-xs text-slate-400">
-              Trade licenses &amp; technical profile available upon tender request.
+              Trade licences &amp; technical profile available upon tender request.
             </p>
           </div>
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
