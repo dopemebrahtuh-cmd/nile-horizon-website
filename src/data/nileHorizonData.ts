@@ -382,12 +382,12 @@ export const GOLDEN_TRIAD_CONTENT = {
     label: 'HSE GOVERNANCE & FIELD PROTOCOLS',
     headlineLead: 'Proactive Risk Prevention',
     headlineAccent: 'On Every Site',
-    warningTitle: 'ENGINEERED HAZARD CONTROLS & ZERO DOWNTIME',
+    warningTitle: 'ENGINEERED HAZARD & ENVIRONMENTAL CONTROLS',
     warningBody:
-      'Disciplined hazard identification, formal permit-to-work authorisation, and site-wide stop-work authority protect crews, safeguard client assets, and keep critical infrastructure schedules on track without costly safety stand-downs.',
+      'Disciplined hazard identification, formal Permit-to-Work (PTW) authorisation, site-wide stop-work authority, and environmental spill containment & compliant waste disposal (transformer oils, spent batteries, and site debris aligned with ISO 14001) protect crews and keep infrastructure schedules on track.',
     goalTitle: 'ZERO INJURIES IS ALWAYS THE GOAL',
     goalBody:
-      'Every jobsite undergoes daily pre-task hazard analysis (PTHA), mandatory arc-flash inspections, high-angle harness checks, and lockout/tagout verification before energised power or mechanical tooling activates.',
+      'Every jobsite undergoes daily pre-task hazard analysis (PTHA), mandatory arc-flash inspections, certified tower climbing gear, double-lanyard fall arrest checks, high-angle harness checks & rescue plans, and lockout/tagout verification before work starts.',
   },
   steps: [
     {
@@ -395,12 +395,13 @@ export const GOLDEN_TRIAD_CONTENT = {
       title: '1. SAFETY FIRST',
       protocolName: 'Zero-Harm Site Standard',
       standardTag: 'Aligned with ISO 45001 · Field HSE',
-      body: 'Structured field controls eliminate inherent site risks before work begins. Every crew operates under our internal Zero-Harm Site Standard with daily hazard briefings, mandatory PPE enforcement, and full stop-work authority.',
+      body: 'Structured field controls eliminate high-risk site hazards before work begins—enforcing Working at Height rescue readiness, electrical LOTO, environmental spill containment, and full stop-work authority.',
       cta: 'VIEW SAFETY PROTOCOL',
       checklist: [
         'Daily Pre-Task Hazard Analysis (PTHA) & toolbox talks logged prior to shift start',
-        'Formal Permit-to-Work (PTW) & Lockout/Tagout (LOTO) for MV/HV energisation',
-        'Mandatory arc-flash PPE, insulated tooling, and fall-arrest harness inspections',
+        'Working at Height & Fall Arrest: certified tower climbing gear, double-lanyard checks, high-angle harnesses & rescue plans',
+        'Formal Permit-to-Work (PTW), Lockout/Tagout (LOTO) & arc-flash PPE for MV/HV energisation',
+        'Environmental spill containment & compliant disposal of transformer oils, batteries, and construction debris (aligned with ISO 14001)',
         'Non-negotiable stop-work authority empowering every worker on active sites',
       ],
       accent: 'gold' as const,
@@ -438,8 +439,8 @@ export const GOLDEN_TRIAD_CONTENT = {
   ],
   synthesis: {
     label: 'INTEGRATED EPC VALUE',
-    body: 'Integrating safety, quality, and schedule discipline reduces site risk and rework while protecting capital budgets. Nile Horizon delivers reliable construction and electromechanical projects engineered for long-term operational performance across Ethiopia.',
-    cta: 'VIEW HSE GOVERNANCE SUMMARY',
+    body: 'Integrating Working-at-Height controls, environmental spill containment & compliant waste disposal, QA/QC rigour, and schedule discipline reduces site risk while protecting capital budgets across Ethiopia.',
+    cta: 'HSE GOVERNANCE SUMMARY',
   },
   chartYears: [
     { year: '2022', national: 3.1, nileHorizon: 1.72 },

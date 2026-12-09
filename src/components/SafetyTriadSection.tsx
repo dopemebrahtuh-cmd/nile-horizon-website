@@ -178,7 +178,7 @@ export function SafetyTriadSection({
             <button
               type="button"
               onClick={onOpenSafetyChart}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold tracking-wide uppercase text-asher-navy bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold tracking-wide uppercase text-asher-navy bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer text-center sm:whitespace-nowrap shrink-0"
             >
               <span>{GOLDEN_TRIAD_CONTENT.synthesis.cta}</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

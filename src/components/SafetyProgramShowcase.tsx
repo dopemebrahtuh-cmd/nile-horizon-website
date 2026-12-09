@@ -73,7 +73,7 @@ export function SafetyProgramShowcase({
                 Preventive Field Controls &amp; Audit Rigour
               </h3>
               <p className="mt-2.5 text-sm text-slate-200/90 leading-relaxed">
-                Structured hazard identification, formal permit-to-work authorisation, and dedicated HSE engineering oversight ensure every project team operates under strict HSE compliance and daily PTHA verification.
+                Structured hazard identification, formal Permit-to-Work (PTW) authorisation, environmental spill containment &amp; compliant waste disposal (used oils, batteries &amp; debris aligned with ISO 14001), and daily PTHA verification govern every site.
               </p>
             </div>
           </article>
@@ -88,7 +88,7 @@ export function SafetyProgramShowcase({
                 Zero Lost-Time Injuries Target
               </h3>
               <p className="mt-2.5 text-sm text-slate-200/90 leading-relaxed">
-                Every jobsite undergoes daily pre-task hazard analysis (PTHA), mandatory arc-flash inspections, high-angle harness checks, and lockout/tagout protocol verification before energised power or mechanical tooling activates.
+                Every jobsite enforces daily PTHA briefings, arc-flash and lockout/tagout verification, certified tower climbing gear, double-lanyard fall arrest checks, high-angle harness checks, and active rescue plans.
               </p>
             </div>
           </article>
