@@ -231,13 +231,13 @@ export function ContactFooter({
   return (
     <footer
       id="tenders"
-      className="asher-blueprint-bg border-t border-white/10 text-white pt-10 pb-20 sm:pb-16 lg:py-16"
+      className="asher-blueprint-bg scroll-mt-24 border-t border-white/10 text-white pt-10 pb-20 sm:pb-16 lg:py-16"
     >
       <div className="mx-auto max-w-[600px] px-5 sm:px-8">
         {/* Centered Engineering Consultation Form card */}
         <div
           id="expedited-form"
-          className="bg-asher-card/95 rounded-2xl px-5 py-6 sm:px-9 sm:py-9 shadow-[0_24px_54px_rgba(3,10,20,0.55)] border border-white/10"
+          className="scroll-mt-24 bg-asher-card/95 rounded-2xl px-5 py-6 sm:px-9 sm:py-9 shadow-[0_24px_54px_rgba(3,10,20,0.55)] border border-white/10"
         >
           <h2 className="font-display text-2xl sm:text-[1.85rem] font-extrabold text-asher-gold tracking-tight leading-[1.15]">
             Request an Engineering Consultation
@@ -586,7 +586,7 @@ export function ContactFooter({
         </div>
 
         {/* Direct contact cards with clear tap-to-call indicators */}
-        <div id="contact" className="mt-10 space-y-4 text-center">
+        <div id="contact" className="mt-10 scroll-mt-24 space-y-4 text-center">
           <div className="bg-asher-card/65 border border-white/10 rounded-xl px-4 sm:px-6 py-5 flex flex-col items-center">
             <span className="h-10 w-10 rounded-lg bg-asher-gold/12 border border-asher-gold/30 inline-flex items-center justify-center">
               <Phone
@@ -737,36 +737,37 @@ export function ContactFooter({
             </span>
           </div>
 
-          <p className="mt-3 text-xs text-slate-300 leading-relaxed max-w-[54ch]">
+          <p className="mt-2.5 text-xs sm:text-[13px] italic font-medium tracking-wide text-asher-gold-light">
+            Your Vision, Our Horizon
+          </p>
+
+          <p className="mt-2.5 text-xs text-slate-300 leading-relaxed max-w-[54ch]">
             Licensed Grade 5 EPC contractor delivering civil construction, structural steelwork,
             road works, and electromechanical infrastructure systems across Ethiopia.
           </p>
 
-          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-mono text-asher-gold/95">
-            <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] font-mono text-slate-300">
+            <span className="inline-flex items-center gap-1.5 text-slate-200">
+              <ShieldCheck className="h-3.5 w-3.5 text-asher-gold/85 shrink-0" aria-hidden="true" />
               <span>Grade 5 Licensed Contractor</span>
             </span>
             <span aria-hidden="true" className="hidden sm:inline text-white/30">
               ·
             </span>
             <span className="text-slate-300">Commercial &amp; Tax / TIN Registered</span>
-            <span aria-hidden="true" className="hidden sm:inline text-white/30">
-              ·
-            </span>
+          </div>
+
+          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-mono">
             <a
               href={COMPANY_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-slate-200 hover:text-asher-gold underline-offset-4 hover:underline transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-white/22 bg-[#0d1d33]/80 text-slate-100 hover:border-asher-gold hover:text-asher-gold underline underline-offset-4 decoration-white/40 transition-colors"
             >
-              <MapPin className="h-3 w-3 text-asher-gold shrink-0" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 text-asher-gold shrink-0" aria-hidden="true" />
               <span>Google Maps Profile</span>
-              <ExternalLink className="h-2.5 w-2.5 opacity-75 shrink-0" aria-hidden="true" />
+              <ExternalLink className="h-2.5 w-2.5 opacity-80 shrink-0" aria-hidden="true" />
             </a>
-            <span aria-hidden="true" className="hidden sm:inline text-white/30">
-              ·
-            </span>
             <a
               href="#expedited-form"
               onClick={(e) => {
@@ -775,14 +776,14 @@ export function ContactFooter({
                   .getElementById('expedited-form')
                   ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className="inline-flex items-center gap-1 text-asher-gold hover:text-white underline-offset-4 hover:underline transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-asher-gold/65 bg-asher-gold/12 text-asher-gold hover:bg-asher-gold hover:text-asher-navy-deep font-semibold transition-colors"
             >
-              <FileText className="h-3 w-3 text-asher-gold shrink-0" aria-hidden="true" />
+              <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Request a Tender / Quote</span>
             </a>
           </div>
 
-          <p className="mt-3.5 text-[11.5px] text-slate-300 leading-relaxed max-w-[56ch]">
+          <p className="mt-4 text-[11.5px] text-slate-300 leading-relaxed max-w-[56ch]">
             {COMPANY_INFO.brandTitleCase} ·{' '}
             <a
               href={COMPANY_INFO.googleMapsUrl}
@@ -794,7 +795,27 @@ export function ContactFooter({
             </a>
           </p>
 
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11.5px] text-slate-200">
+            <a
+              href={COMPANY_INFO.phones[0].href}
+              className="inline-flex items-center gap-1 font-mono hover:text-asher-gold underline underline-offset-2 decoration-asher-gold/45 transition-colors whitespace-nowrap"
+            >
+              <Phone className="h-3 w-3 text-asher-gold shrink-0" aria-hidden="true" />
+              <span>{COMPANY_INFO.phones[0].number}</span>
+            </a>
+            <span aria-hidden="true" className="text-white/30">
+              ·
+            </span>
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              className="inline-flex items-center gap-1 hover:text-asher-gold underline underline-offset-2 decoration-asher-gold/45 transition-colors break-all"
+            >
+              <Mail className="h-3 w-3 text-asher-gold shrink-0" aria-hidden="true" />
+              <span>{COMPANY_INFO.email}</span>
+            </a>
+          </p>
+
+          <p className="mt-3.5 text-xs text-slate-400">
             © {new Date().getFullYear()} {COMPANY_INFO.brandTitleCase}. All rights reserved.
           </p>
         </div>
