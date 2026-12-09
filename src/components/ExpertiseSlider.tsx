@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, type TouchEvent } from 'react';
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { ResilientImage } from './ResilientImage';
 import type { PageId } from './Header';
 
@@ -72,8 +72,8 @@ const SLIDES: ExpertiseSlide[] = [
     ],
     ctaLabel: 'View Project Portfolio',
     secondaryCta: { label: 'HSE Standards', page: 'safety' },
-    image: '/assets/extracted/cap_automation.jpg',
-    alt: 'Electrical automation, instrumentation, and SCADA control systems',
+    image: '/assets/extracted/projects/live_line_maintenance.jpg',
+    alt: 'Nile Horizon technician in full fall-arrest harness executing overhead power line work from insulated aerial boom',
     targetPage: 'projects',
   },
 ];
@@ -139,33 +139,38 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
     >
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
         {/* Quick category switcher tabs */}
-        <div
-          role="tablist"
-          aria-label="Core capability categories"
-          className="mb-4 flex flex-wrap items-center gap-1.5 sm:gap-2"
-        >
-          {SLIDES.map((slide, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => {
-                  setActiveIndex(index);
-                  setPaused(true);
-                }}
-                className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-md font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-normal sm:tracking-wider whitespace-nowrap border transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-asher-gold text-asher-navy-deep border-asher-gold shadow-sm'
-                    : 'bg-asher-card/85 text-slate-200 border-white/12 hover:border-asher-gold/60 hover:text-asher-gold'
-                }`}
-              >
-                {slide.shortTab}
-              </button>
-            );
-          })}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div
+            role="tablist"
+            aria-label="Core capability categories"
+            className="flex flex-wrap items-center gap-1.5 sm:gap-2"
+          >
+            {SLIDES.map((slide, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => {
+                    setActiveIndex(index);
+                    setPaused(true);
+                  }}
+                  className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-md font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-normal sm:tracking-wider whitespace-nowrap border transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-asher-gold text-asher-navy-deep border-asher-gold shadow-sm'
+                      : 'bg-asher-card/85 text-slate-200 border-white/12 hover:border-asher-gold/60 hover:text-asher-gold'
+                  }`}
+                >
+                  {slide.shortTab}
+                </button>
+              );
+            })}
+          </div>
+          <span className="font-mono text-[10px] tracking-wider uppercase text-slate-400">
+            Tap a tab or swipe card
+          </span>
         </div>
 
         <div className="rounded-2xl overflow-hidden bg-asher-card border border-asher-gold/35 shadow-[0_20px_46px_rgba(3,10,20,0.52)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -187,30 +192,6 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
                 />
               </div>
             ))}
-
-            {/* Left/right arrows over photo edges */}
-            <button
-              type="button"
-              onClick={() => {
-                prevSlide();
-                setPaused(true);
-              }}
-              aria-label="Previous expertise slide"
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full bg-asher-navy-deep/85 border border-white/20 hover:border-asher-gold text-white hover:text-asher-gold inline-flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                nextSlide();
-                setPaused(true);
-              }}
-              aria-label="Next expertise slide"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full bg-asher-navy-deep/85 border border-white/20 hover:border-asher-gold text-white hover:text-asher-gold inline-flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
-            </button>
 
             <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-asher-navy-deep/85 border border-asher-gold/40 font-mono text-[11px] font-semibold tracking-wider text-asher-gold">
               {String(activeIndex + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
@@ -272,19 +253,6 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
                     <span>{activeSlide.secondaryCta.label}</span>
                   </button>
                 )}
-              </div>
-
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                {SLIDES.map((slide, index) => (
-                  <span
-                    key={slide.id}
-                    className={`h-2 rounded-full border transition-all ${
-                      index === activeIndex
-                        ? 'bg-asher-gold border-asher-gold w-6'
-                        : 'bg-transparent border-white/50 w-2'
-                    }`}
-                  />
-                ))}
               </div>
             </div>
           </div>

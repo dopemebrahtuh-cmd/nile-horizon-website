@@ -172,10 +172,10 @@ export function CustomerSupportWidget({
   useEffect(() => {
     let scrollTimer: number | undefined;
     const checkFooterOverlap = () => {
-      const contactEl = document.getElementById('contact');
-      const atContactOrBelow = contactEl
-        ? contactEl.getBoundingClientRect().top < window.innerHeight - 60
-        : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 260;
+      const formEl = document.getElementById('expedited-form');
+      const atContactOrBelow = formEl
+        ? formEl.getBoundingClientRect().top < window.innerHeight - 80
+        : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 400;
       setNearFooter(atContactOrBelow);
     };
 
@@ -259,7 +259,7 @@ export function CustomerSupportWidget({
   };
 
   return (
-    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
+    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end">
       {open && (
         <section
           aria-label="Customer Support Chat"

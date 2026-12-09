@@ -67,7 +67,12 @@ export function FlagshipCaseStudiesSection({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div className="mb-3 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400 md:hidden">
+          <span>Swipe cards horizontally</span>
+          <span className="text-asher-gold">01 — 0{caseStudies.length} →</span>
+        </div>
+
+        <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-3 md:pb-0 -mx-5 px-5 md:mx-0 md:px-0 items-stretch">
           {caseStudies.map((project) => {
             const leadPhoto = project.photos[0];
             const specs = getProjectEvaluationSpecs(project);
@@ -75,7 +80,7 @@ export function FlagshipCaseStudiesSection({
             return (
               <article
                 key={project.id}
-                className="group rounded-xl bg-asher-card border border-asher-gold/30 hover:border-asher-gold/75 overflow-hidden flex flex-col justify-between transition-colors shadow-[0_14px_32px_rgba(3,10,20,0.42)]"
+                className="group shrink-0 w-[86vw] max-w-[350px] md:w-auto md:max-w-none snap-start rounded-xl bg-asher-card border border-asher-gold/30 hover:border-asher-gold/75 overflow-hidden flex flex-col justify-between transition-colors shadow-[0_14px_32px_rgba(3,10,20,0.42)]"
               >
                 <div className="flex flex-col flex-1">
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-asher-navy-deep border-b border-asher-gold/20">
@@ -106,7 +111,7 @@ export function FlagshipCaseStudiesSection({
                         <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
                           Location
                         </div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-white truncate">
+                        <div className="mt-0.5 text-[11px] font-semibold text-white leading-snug break-words">
                           {project.location}
                         </div>
                       </div>
@@ -114,7 +119,7 @@ export function FlagshipCaseStudiesSection({
                         <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
                           Capacity / Spec
                         </div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-asher-gold truncate">
+                        <div className="mt-0.5 text-[11px] font-semibold text-asher-gold leading-snug break-words">
                           {specs.technicalCapacity}
                         </div>
                       </div>
@@ -122,7 +127,7 @@ export function FlagshipCaseStudiesSection({
                         <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
                           Standards
                         </div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-slate-100 truncate">
+                        <div className="mt-0.5 text-[11px] font-semibold text-slate-100 leading-snug break-words">
                           {specs.standardsCompliance}
                         </div>
                       </div>
@@ -130,7 +135,7 @@ export function FlagshipCaseStudiesSection({
                         <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
                           Outcome
                         </div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-emerald-300 truncate">
+                        <div className="mt-0.5 text-[11px] font-semibold text-emerald-300 leading-snug break-words">
                           {specs.completionRecord}
                         </div>
                       </div>

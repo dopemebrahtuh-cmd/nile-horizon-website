@@ -576,12 +576,12 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     clientSector: 'National Utility',
     photos: [
       {
-        src: '/assets/extracted/projects/400kv_transmission_corridor.jpg',
-        caption: '400kV overhead transmission line corridor',
+        src: '/assets/extracted/projects/transmission_tower_span.jpg',
+        caption: '400kV steel lattice tower span assembly & earthing',
       },
       {
-        src: '/assets/extracted/projects/transmission_tower_span.jpg',
-        caption: 'Steel lattice tower span assembly & earthing',
+        src: '/assets/extracted/projects/hv_pylon_erection.jpg',
+        caption: 'HV transmission pylon erection & line stringing',
       },
     ],
     bullets: [
@@ -712,9 +712,9 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     clientSector: 'Commercial',
     photos: [
       {
-        src: '/assets/extracted/projects/lv_distribution_board.jpg',
-        caption: 'Modernised MCB/RCBO DIN-rail distribution assembly',
-        imageClassName: 'brightness-[0.94] contrast-[1.06] saturate-[0.86] group-hover:scale-[1.03]',
+        src: '/assets/extracted/projects/pcc_switchgear_lineup.jpg',
+        caption: 'Modernised LV & PCC switchgear assembly room',
+        imageClassName: 'brightness-[0.96] contrast-[1.04] group-hover:scale-[1.03]',
       },
     ],
     bullets: [

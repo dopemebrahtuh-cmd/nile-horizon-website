@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ExternalLink,
-  FileText,
   Loader2,
   Mail,
   MapPin,
@@ -523,16 +522,15 @@ export function ContactFooter({
               </div>
 
               {/* Direct email link for heavy engineering tender files / BOQs */}
-              <p className="text-[11.5px] text-slate-300/85 leading-relaxed">
+              <p className="text-[11.5px] text-slate-300/90 leading-relaxed">
                 Sending tender packages, BOQs, or drawings (.PDF, .DWG, .XLSX, .ZIP)? Email files
-                directly to{' '}
+                directly to:
                 <a
                   href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent('Tender Package / BOQ Submission')}`}
-                  className="text-asher-gold hover:text-white underline underline-offset-2 break-all"
+                  className="mt-1 block font-medium text-asher-gold hover:text-white underline underline-offset-4 break-words"
                 >
                   {COMPANY_INFO.email}
                 </a>
-                .
               </p>
 
               {sendError && (
@@ -585,112 +583,88 @@ export function ContactFooter({
           )}
         </div>
 
-        {/* Direct contact cards with clear tap-to-call indicators */}
-        <div id="contact" className="mt-10 scroll-mt-24 space-y-4 text-center">
-          <div className="bg-asher-card/65 border border-white/10 rounded-xl px-4 sm:px-6 py-5 flex flex-col items-center">
-            <span className="h-10 w-10 rounded-lg bg-asher-gold/12 border border-asher-gold/30 inline-flex items-center justify-center">
-              <Phone
-                className="h-5 w-5 text-asher-gold"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-            </span>
-            <p className="mt-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
-              TAP ANY DESK TO CALL
+        {/* Unified Contact & Corporate Headquarters Card */}
+        <div id="contact" className="mt-10 scroll-mt-24 text-center">
+          <div className="bg-asher-card/75 border border-white/12 rounded-2xl px-4 sm:px-7 py-6 shadow-[0_18px_40px_rgba(3,10,20,0.4)]">
+            <p className="font-mono text-[10.5px] font-semibold tracking-[0.16em] text-asher-gold uppercase">
+              DIRECT ENGINEERING &amp; TENDER DESKS
             </p>
-            <div className="mt-3 space-y-2.5 w-full max-w-md">
+            <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {COMPANY_INFO.phones.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   aria-label={`Call ${item.desk}: ${item.number}`}
-                  className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3 w-full px-4 py-3 rounded-lg bg-[#0d1d33]/90 border border-asher-gold/25 hover:border-asher-gold hover:bg-[#122640] transition-colors group text-left"
+                  className="flex flex-row sm:flex-col items-center justify-between sm:justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-[#0d1d33]/90 border border-asher-gold/25 hover:border-asher-gold hover:bg-[#122640] transition-colors group"
                 >
-                  <span className="text-[10px] font-sans font-bold tracking-[0.14em] text-asher-gold/90 uppercase sm:order-2">
+                  <span className="text-[9.5px] font-sans font-bold tracking-[0.13em] text-asher-gold/90 uppercase">
                     {item.desk}
                   </span>
-                  <span className="inline-flex items-center gap-2.5 sm:order-1">
-                    <Phone
-                      className="h-3.5 w-3.5 text-asher-gold shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span className="font-mono text-[15px] font-semibold tabular-nums text-white group-hover:text-asher-gold underline decoration-asher-gold/40 underline-offset-4 transition-colors whitespace-nowrap">
-                      {item.number}
-                    </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold tabular-nums text-white group-hover:text-asher-gold whitespace-nowrap">
+                    <Phone className="h-3 w-3 text-asher-gold shrink-0" aria-hidden="true" />
+                    <span>{item.number}</span>
                   </span>
                 </a>
               ))}
             </div>
-          </div>
 
-          <div className="bg-asher-card/65 border border-white/10 rounded-xl px-4 py-5 flex flex-col items-center">
-            <span className="h-10 w-10 rounded-lg bg-asher-gold/12 border border-asher-gold/30 inline-flex items-center justify-center">
-              <Mail
-                className="h-5 w-5 text-asher-gold"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-            </span>
-            <a
-              href={`mailto:${COMPANY_INFO.email}`}
-              className="mt-3.5 max-w-full px-1 text-[11px] min-[380px]:text-[12.5px] sm:text-base text-asher-gold underline underline-offset-4 decoration-asher-gold/60 hover:text-white hover:decoration-white transition-colors whitespace-nowrap"
-            >
-              {COMPANY_INFO.email}
-            </a>
-            <p className="mt-1.5 text-xs text-slate-300">{COMPANY_INFO.emailSubtext}</p>
-          </div>
+            <div className="mt-4 pt-4 border-t border-white/10 flex flex-col items-center">
+              <a
+                href={`mailto:${COMPANY_INFO.email}`}
+                className="inline-flex items-center gap-1.5 text-[12px] sm:text-sm font-medium text-asher-gold underline underline-offset-4 decoration-asher-gold/60 hover:text-white hover:decoration-white transition-colors whitespace-nowrap"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{COMPANY_INFO.email}</span>
+              </a>
+              <p className="mt-1 text-[11.5px] text-slate-300">{COMPANY_INFO.emailSubtext}</p>
+            </div>
 
-          <div className="bg-asher-card/65 border border-white/10 rounded-xl px-5 sm:px-8 py-6 flex flex-col items-center">
-            <span className="h-10 w-10 rounded-lg bg-asher-gold/12 border border-asher-gold/30 inline-flex items-center justify-center">
-              <MapPin
-                className="h-5 w-5 text-asher-gold"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-            </span>
-            <p className="mt-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
-              {COMPANY_INFO.headquartersLabel}
-            </p>
-            <a
-              href={COMPANY_INFO.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2.5 text-sm sm:text-base text-white hover:text-asher-gold underline decoration-asher-gold/45 underline-offset-4 font-light leading-relaxed max-w-[28ch] sm:max-w-[36ch] transition-colors"
-            >
-              {COMPANY_INFO.headquarters}
-            </a>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-5 pt-5 border-t border-white/12 flex flex-col items-center">
+              <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
+                {COMPANY_INFO.headquartersLabel}
+              </p>
               <a
                 href={COMPANY_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-asher-gold text-asher-navy-deep hover:bg-asher-gold-light text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+                className="mt-2 inline-flex items-start gap-1.5 text-sm sm:text-[15px] text-white hover:text-asher-gold underline decoration-asher-gold/45 underline-offset-4 font-light leading-relaxed max-w-[34ch] transition-colors"
               >
-                <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>View on Google Maps</span>
-                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-asher-gold shrink-0 mt-1" aria-hidden="true" />
+                <span>{COMPANY_INFO.headquarters}</span>
               </a>
-              <a
-                href={COMPANY_INFO.googleMapsDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0d1d33] text-asher-gold border border-asher-gold/45 hover:bg-asher-gold/12 text-xs font-bold uppercase tracking-wider transition-colors"
-              >
-                <Navigation className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Get Directions</span>
-              </a>
-            </div>
 
-            <div className="mt-5 w-full overflow-hidden rounded-xl border border-white/15 bg-asher-navy-deep shadow-inner aspect-[16/10] max-h-[260px]">
-              <iframe
-                title="Nile Horizon General Trading PLC — Office Location on Google Maps"
-                src={COMPANY_INFO.googleMapsEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="h-full w-full border-0"
-              />
+              <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5">
+                <a
+                  href={COMPANY_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-asher-gold text-asher-navy-deep hover:bg-asher-gold-light text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+                >
+                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>View on Google Maps</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
+                <a
+                  href={COMPANY_INFO.googleMapsDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0d1d33] text-asher-gold border border-asher-gold/45 hover:bg-asher-gold/12 text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  <Navigation className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Get Directions</span>
+                </a>
+              </div>
+
+              <div className="mt-4 w-full overflow-hidden rounded-xl border border-white/15 bg-asher-navy-deep shadow-inner aspect-[16/10] max-h-[220px]">
+                <iframe
+                  title="Nile Horizon General Trading PLC — Office Location on Google Maps"
+                  src={COMPANY_INFO.googleMapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -768,22 +742,9 @@ export function ContactFooter({
               <span>Google Maps Profile</span>
               <ExternalLink className="h-2.5 w-2.5 opacity-80 shrink-0" aria-hidden="true" />
             </a>
-            <a
-              href="#expedited-form"
-              onClick={(e) => {
-                e.preventDefault();
-                document
-                  .getElementById('expedited-form')
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-asher-gold/65 bg-asher-gold/12 text-asher-gold hover:bg-asher-gold hover:text-asher-navy-deep font-semibold transition-colors"
-            >
-              <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Request a Tender / Quote</span>
-            </a>
           </div>
 
-          <p className="mt-4 text-[11.5px] text-slate-300 leading-relaxed max-w-[56ch]">
+          <p className="mt-3.5 text-[11.5px] text-slate-300 leading-relaxed max-w-[56ch]">
             {COMPANY_INFO.brandTitleCase} ·{' '}
             <a
               href={COMPANY_INFO.googleMapsUrl}
@@ -795,17 +756,7 @@ export function ContactFooter({
             </a>
           </p>
 
-          <p className="mt-2 flex items-center justify-center text-[11.5px] text-slate-200">
-            <a
-              href={`mailto:${COMPANY_INFO.email}`}
-              className="inline-flex items-center gap-1 hover:text-asher-gold underline underline-offset-2 decoration-asher-gold/45 transition-colors break-all"
-            >
-              <Mail className="h-3 w-3 text-asher-gold shrink-0" aria-hidden="true" />
-              <span>{COMPANY_INFO.email}</span>
-            </a>
-          </p>
-
-          <p className="mt-3.5 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-slate-400">
             © {new Date().getFullYear()} {COMPANY_INFO.brandTitleCase}. All rights reserved.
           </p>
         </div>

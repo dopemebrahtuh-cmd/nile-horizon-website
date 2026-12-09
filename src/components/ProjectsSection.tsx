@@ -237,7 +237,7 @@ function ProjectCaseStudyCard({
               <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
                 Location
               </div>
-              <div className="mt-0.5 text-[11px] font-semibold text-white truncate">
+              <div className="mt-0.5 text-[11px] font-semibold text-white leading-snug break-words">
                 {project.location}
               </div>
             </div>
@@ -245,7 +245,7 @@ function ProjectCaseStudyCard({
               <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
                 Capacity / Spec
               </div>
-              <div className="mt-0.5 text-[11px] font-semibold text-asher-gold truncate">
+              <div className="mt-0.5 text-[11px] font-semibold text-asher-gold leading-snug break-words">
                 {evalSpecs.technicalCapacity}
               </div>
             </div>
@@ -253,7 +253,7 @@ function ProjectCaseStudyCard({
               <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
                 Client Sector
               </div>
-              <div className="mt-0.5 text-[11px] font-semibold text-slate-100 truncate">
+              <div className="mt-0.5 text-[11px] font-semibold text-slate-100 leading-snug break-words">
                 {evalSpecs.authorityOrClient}
               </div>
             </div>
@@ -261,7 +261,7 @@ function ProjectCaseStudyCard({
               <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
                 QA &amp; Safety Record
               </div>
-              <div className="mt-0.5 text-[11px] font-semibold text-emerald-300 truncate">
+              <div className="mt-0.5 text-[11px] font-semibold text-emerald-300 leading-snug break-words">
                 {evalSpecs.completionRecord}
               </div>
             </div>
