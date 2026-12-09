@@ -6,12 +6,13 @@ import {
   CheckCircle2,
   ChevronDown,
   ExternalLink,
+  FileText,
   Loader2,
   Mail,
   MapPin,
+  Navigation,
   Phone,
   ShieldCheck,
-  Star,
 } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -639,7 +640,7 @@ export function ContactFooter({
             <p className="mt-1.5 text-xs text-slate-300">{COMPANY_INFO.emailSubtext}</p>
           </div>
 
-          <div className="bg-asher-card/65 border border-white/10 rounded-xl px-8 py-5 flex flex-col items-center">
+          <div className="bg-asher-card/65 border border-white/10 rounded-xl px-5 sm:px-8 py-6 flex flex-col items-center">
             <span className="h-10 w-10 rounded-lg bg-asher-gold/12 border border-asher-gold/30 inline-flex items-center justify-center">
               <MapPin
                 className="h-5 w-5 text-asher-gold"
@@ -647,9 +648,50 @@ export function ContactFooter({
                 aria-hidden="true"
               />
             </span>
-            <p className="mt-3.5 text-sm sm:text-base text-white font-light leading-relaxed max-w-[26ch] sm:max-w-[34ch]">
-              {COMPANY_INFO.headquarters}
+            <p className="mt-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
+              {COMPANY_INFO.headquartersLabel}
             </p>
+            <a
+              href={COMPANY_INFO.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2.5 text-sm sm:text-base text-white hover:text-asher-gold underline decoration-asher-gold/45 underline-offset-4 font-light leading-relaxed max-w-[28ch] sm:max-w-[36ch] transition-colors"
+            >
+              {COMPANY_INFO.headquarters}
+            </a>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              <a
+                href={COMPANY_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-asher-gold text-asher-navy-deep hover:bg-asher-gold-light text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+              >
+                <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>View on Google Maps</span>
+                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href={COMPANY_INFO.googleMapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0d1d33] text-asher-gold border border-asher-gold/45 hover:bg-asher-gold/12 text-xs font-bold uppercase tracking-wider transition-colors"
+              >
+                <Navigation className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Get Directions</span>
+              </a>
+            </div>
+
+            <div className="mt-5 w-full overflow-hidden rounded-xl border border-white/15 bg-asher-navy-deep shadow-inner aspect-[16/10] max-h-[260px]">
+              <iframe
+                title="Nile Horizon General Trading PLC — Office Location on Google Maps"
+                src={COMPANY_INFO.googleMapsEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
           </div>
         </div>
 
@@ -700,31 +742,59 @@ export function ContactFooter({
             road works, and electromechanical infrastructure systems across Ethiopia.
           </p>
 
-          <div className="mt-3.5 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-mono text-asher-gold/95">
+          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-mono text-asher-gold/95">
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Grade 5 Licensed Contractor</span>
-            </span>{' '}
-            <span aria-hidden="true" className="text-white/30">
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline text-white/30">
               ·
-            </span>{' '}
-            <span className="text-slate-300">Commercial &amp; Tax / TIN Registered</span>{' '}
-            <span aria-hidden="true" className="text-white/30">
+            </span>
+            <span className="text-slate-300">Commercial &amp; Tax / TIN Registered</span>
+            <span aria-hidden="true" className="hidden sm:inline text-white/30">
               ·
-            </span>{' '}
+            </span>
             <a
-              href={COMPANY_INFO.googleReviewUrl}
+              href={COMPANY_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-slate-300 hover:text-asher-gold underline-offset-4 hover:underline transition-colors"
+              className="inline-flex items-center gap-1 text-slate-200 hover:text-asher-gold underline-offset-4 hover:underline transition-colors"
             >
-              <Star className="h-3 w-3 text-asher-gold/85 shrink-0" aria-hidden="true" />
-              <span>Review us on Google</span>
+              <MapPin className="h-3 w-3 text-asher-gold shrink-0" aria-hidden="true" />
+              <span>Google Maps Profile</span>
               <ExternalLink className="h-2.5 w-2.5 opacity-75 shrink-0" aria-hidden="true" />
+            </a>
+            <span aria-hidden="true" className="hidden sm:inline text-white/30">
+              ·
+            </span>
+            <a
+              href="#expedited-form"
+              onClick={(e) => {
+                e.preventDefault();
+                document
+                  .getElementById('expedited-form')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="inline-flex items-center gap-1 text-asher-gold hover:text-white underline-offset-4 hover:underline transition-colors"
+            >
+              <FileText className="h-3 w-3 text-asher-gold shrink-0" aria-hidden="true" />
+              <span>Request a Tender / Quote</span>
             </a>
           </div>
 
-          <p className="mt-4 text-xs text-slate-400">
+          <p className="mt-3.5 text-[11.5px] text-slate-300 leading-relaxed max-w-[56ch]">
+            {COMPANY_INFO.brandTitleCase} ·{' '}
+            <a
+              href={COMPANY_INFO.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-asher-gold underline underline-offset-2 decoration-white/25"
+            >
+              {COMPANY_INFO.headquarters}
+            </a>
+          </p>
+
+          <p className="mt-3 text-xs text-slate-400">
             © {new Date().getFullYear()} {COMPANY_INFO.brandTitleCase}. All rights reserved.
           </p>
         </div>

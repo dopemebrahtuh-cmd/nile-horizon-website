@@ -132,7 +132,7 @@ function ProjectCaseStudyCard({
 
           {/* Top-Left Status Badge */}
           <span
-            className={`pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase shadow-md backdrop-blur-sm border ${
+            className={`pointer-events-none absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[9.5px] font-mono font-bold tracking-wider uppercase shadow-md backdrop-blur-sm border ${
               project.statusTone === 'green'
                 ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400/50'
                 : 'bg-amber-950/90 text-asher-gold border-asher-gold/60'

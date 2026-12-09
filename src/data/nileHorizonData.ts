@@ -30,6 +30,11 @@ export const COMPANY_INFO = {
   tradeRegistration: 'Trade Registration No: ET-MTC-2026-948271',
   email: 'contact@nilehorizongeneraltrading.com',
   emailSubtext: 'Mon–Fri: 8:30 AM – 5:30 PM · Sat: 9:00 AM – 12:30 PM EAT',
+  googleMapsUrl: 'https://www.google.com/maps?cid=9717068628993637728',
+  googleBusinessProfileUrl: 'https://g.page/r/CWD9QVFv9tmGEBI',
+  googleMapsDirectionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=Nile+Horizon+General+Trading+PLC&destination_place_id=ChIJE-UEqT6FSxYRYP1BUW_22YY',
+  googleMapsEmbedUrl: 'https://www.google.com/maps?cid=9717068628993637728&output=embed',
   googleReviewUrl: 'https://g.page/r/CWD9QVFv9tmGEBI/review',
   phones: [
     { number: '+251 91 342 1883', href: 'tel:+251913421883', desk: 'PROCUREMENT DESK' },

@@ -20,7 +20,7 @@ interface ExpertiseSlide {
 const SLIDES: ExpertiseSlide[] = [
   {
     id: 'civil-commercial-construction',
-    shortTab: '01 · Construction',
+    shortTab: '01 · Civil Works',
     group: 'CONSTRUCTION WORKS',
     title: 'Buildings, Roads, Bridges & Civil Works',
     description:
@@ -39,7 +39,7 @@ const SLIDES: ExpertiseSlide[] = [
   },
   {
     id: 'electromechanical-power-support',
-    shortTab: '02 · Electromechanical',
+    shortTab: '02 · Electromech',
     group: 'ELECTROMECHANICAL WORKS',
     title: 'Distribution, Substation & Grid Systems',
     description:
@@ -52,13 +52,13 @@ const SLIDES: ExpertiseSlide[] = [
       'EV Charging & HVAC Plant',
     ],
     ctaLabel: 'View Power Capabilities',
-    image: '/assets/extracted/projects/sebeta_2_substation.jpg',
-    alt: 'Sebeta 2 substation full-PPE site execution team',
+    image: '/assets/extracted/projects/grid_substation_build.jpg',
+    alt: 'High-voltage substation power transformer bay and outdoor switchgear installation',
     targetPage: 'capabilities',
   },
   {
     id: 'projects-telecom-hse',
-    shortTab: '03 · Telecom & Projects',
+    shortTab: '03 · Projects & HSE',
     group: 'FLAGSHIP WORKS & HSE',
     title: 'Telecom Towers, Flagship Sites & Quality',
     description:
@@ -142,7 +142,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
         <div
           role="tablist"
           aria-label="Core capability categories"
-          className="mb-4 flex items-center gap-2 overflow-x-auto pb-1"
+          className="mb-4 flex flex-wrap items-center gap-1.5 sm:gap-2"
         >
           {SLIDES.map((slide, index) => {
             const isActive = index === activeIndex;
@@ -156,7 +156,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
                   setActiveIndex(index);
                   setPaused(true);
                 }}
-                className={`shrink-0 px-3.5 py-2 rounded-md font-mono text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-md font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-normal sm:tracking-wider whitespace-nowrap border transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-asher-gold text-asher-navy-deep border-asher-gold shadow-sm'
                     : 'bg-asher-card/85 text-slate-200 border-white/12 hover:border-asher-gold/60 hover:text-asher-gold'
@@ -183,7 +183,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
                   src={slide.image}
                   alt={slide.alt}
                   fallbackLabel={slide.title}
-                  className="h-full w-full object-contain bg-[#0a1626]"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
             ))}

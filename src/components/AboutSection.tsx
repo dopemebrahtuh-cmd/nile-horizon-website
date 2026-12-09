@@ -60,10 +60,10 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
 
               <figure className="rounded-xl overflow-hidden border border-asher-gold/25 shadow-[0_18px_38px_-18px_rgba(0,0,0,0.55)] bg-asher-card">
                 <ResilientImage
-                  src="/assets/extracted/projects/sebeta_2_substation.jpg"
-                  alt="Sebeta 2 electrical grid substation subcontracting crew in PPE"
+                  src="/assets/aistudio/IMG_20261209_161833_acbb980e.jpg"
+                  alt="Sebeta 2 electrical grid substation full-PPE crew with safety rules banner, full-body harness, insulated operating rods, and field rescue gear"
                   fallbackLabel="Sebeta 2 Substation Works"
-                  className="w-full aspect-[16/10] object-cover"
+                  className="w-full aspect-[16/10] object-cover object-[center_42%]"
                 />
                 <figcaption className="px-4 py-2.5 bg-asher-navy border-t border-white/10 text-[11px] font-mono uppercase tracking-wider text-slate-200 flex items-center justify-between gap-2">
                   <span>Sebeta 2 Grid Substation</span>

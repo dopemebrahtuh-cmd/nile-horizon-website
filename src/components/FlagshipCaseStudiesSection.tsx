@@ -83,9 +83,11 @@ export function FlagshipCaseStudiesSection({
                       src={leadPhoto.src}
                       alt={`${project.title} — ${leadPhoto.caption}`}
                       fallbackLabel={project.title}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className={`h-full w-full object-cover transition-transform duration-300 ${
+                        leadPhoto.imageClassName ?? 'group-hover:scale-[1.03]'
+                      }`}
                     />
-                    <span className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase bg-emerald-950/90 text-emerald-300 border border-emerald-400/50 shadow-md backdrop-blur-sm">
+                    <span className="pointer-events-none absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[9.5px] font-mono font-bold tracking-wider uppercase bg-emerald-950/90 text-emerald-300 border border-emerald-400/50 shadow-md backdrop-blur-sm">
                       <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                       <span>{project.statusLabel}</span>
                     </span>

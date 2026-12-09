@@ -469,8 +469,9 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     verifiedBadge: 'Sebeta 2 Substation · Zero LTI',
     photos: [
       {
-        src: '/assets/extracted/projects/sebeta_2_substation.jpg',
-        caption: 'Sebeta 2 full-PPE site execution team',
+        src: '/assets/aistudio/IMG_20261209_161833_acbb980e.jpg',
+        caption: 'Sebeta 2 full-PPE substation & line execution crew with safety gear',
+        imageClassName: 'object-[center_40%] group-hover:scale-[1.03]',
       },
       {
         src: '/assets/extracted/projects/surge_protection_insulator.jpg',

@@ -163,6 +163,7 @@ export function CustomerSupportWidget({
 }: CustomerSupportWidgetProps) {
   const [open, setOpen] = useState(false);
   const [scrolling, setScrolling] = useState(false);
+  const [nearFooter, setNearFooter] = useState(false);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [buildInitialMessage()]);
@@ -170,14 +171,27 @@ export function CustomerSupportWidget({
 
   useEffect(() => {
     let scrollTimer: number | undefined;
+    const checkFooterOverlap = () => {
+      const contactEl = document.getElementById('contact');
+      const atContactOrBelow = contactEl
+        ? contactEl.getBoundingClientRect().top < window.innerHeight - 60
+        : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 260;
+      setNearFooter(atContactOrBelow);
+    };
+
     const onScroll = () => {
       setScrolling(true);
+      checkFooterOverlap();
       if (scrollTimer) window.clearTimeout(scrollTimer);
       scrollTimer = window.setTimeout(() => setScrolling(false), 1400);
     };
+
+    checkFooterOverlap();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', checkFooterOverlap, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', checkFooterOverlap);
       if (scrollTimer) window.clearTimeout(scrollTimer);
     };
   }, []);
@@ -245,7 +259,7 @@ export function CustomerSupportWidget({
   };
 
   return (
-    <div className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-2.5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
       {open && (
         <section
           aria-label="Customer Support Chat"
@@ -391,15 +405,15 @@ export function CustomerSupportWidget({
         </section>
       )}
 
-      {/* Compact floating launcher — auto-hides smoothly while scrolling */}
+      {/* Compact floating launcher — auto-hides smoothly while scrolling or at the contact/footer band */}
       <button
         type="button"
         onClick={handleToggle}
         aria-label={open ? 'Close Customer Support chat' : 'Open Customer Support chat'}
         className={`relative h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-asher-gold/95 hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_6px_18px_rgba(3,10,20,0.45)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
-          !open && scrolling
+          !open && (scrolling || nearFooter)
             ? 'opacity-0 pointer-events-none translate-y-4 scale-90'
-            : 'opacity-80 hover:opacity-100 translate-y-0 scale-100'
+            : 'opacity-85 hover:opacity-100 translate-y-0 scale-100'
         }`}
       >
         {open ? (
