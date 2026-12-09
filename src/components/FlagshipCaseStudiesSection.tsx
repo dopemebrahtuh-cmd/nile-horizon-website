@@ -1,22 +1,83 @@
-import { ArrowRight, Check, CheckCircle2, Layers, ShieldCheck } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  ShieldCheck,
+} from 'lucide-react';
 import {
   DELIVERED_PROJECTS,
   getProjectEvaluationSpecs,
 } from '../data/projectsData';
 import { ResilientImage } from './ResilientImage';
 
-const FLAGSHIP_IDS = [
-  'sebeta-2-substation',
-  '400kv-transmission-corridor',
-  'high-rise-commercial-tower',
+type ShowcaseCategory = 'all' | 'power-grid' | 'civil-roads' | 'telecom-mep';
+
+interface FlagshipSpec {
+  id: string;
+  category: Exclude<ShowcaseCategory, 'all'>;
+  discipline: string;
+}
+
+const FLAGSHIP_SPECS: readonly FlagshipSpec[] = [
+  {
+    id: 'sebeta-2-substation',
+    category: 'power-grid',
+    discipline: 'Power Line & Substation Civil / EM Works',
+  },
+  {
+    id: '400kv-transmission-corridor',
+    category: 'power-grid',
+    discipline: 'Distribution & MV/HV Power Works',
+  },
+  {
+    id: 'high-rise-commercial-tower',
+    category: 'civil-roads',
+    discipline: 'Modern Construction & Structural Steelwork',
+  },
+  {
+    id: 'highway-corridor-earthworks',
+    category: 'civil-roads',
+    discipline: 'Modern Construction & Structural Steelwork',
+  },
+  {
+    id: 'box-culvert-drainage',
+    category: 'civil-roads',
+    discipline: 'Modern Construction & Structural Steelwork',
+  },
+  {
+    id: 'lattice-telecom-tower',
+    category: 'telecom-mep',
+    discipline: 'Distribution & MV/HV Power Works',
+  },
+  {
+    id: 'lv-distribution-board',
+    category: 'telecom-mep',
+    discipline: 'Switchgear, Building Automation & Control Panels',
+  },
+  {
+    id: 'rooftop-mechanical-plant',
+    category: 'telecom-mep',
+    discipline: 'Commercial HVAC & Air Handling Solutions',
+  },
+  {
+    id: 'renewable-grid-tie',
+    category: 'power-grid',
+    discipline: 'Renewable Energy & Green Grid Systems',
+  },
 ] as const;
 
-const FLAGSHIP_DISCIPLINES: Record<string, string> = {
-  'sebeta-2-substation': 'Power Line & Substation Civil / EM Works',
-  '400kv-transmission-corridor': 'Distribution & MV/HV Power Works',
-  'high-rise-commercial-tower': 'Modern Construction & Structural Steelwork',
-};
+const SHOWCASE_TABS: { id: ShowcaseCategory; label: string; count: number }[] = [
+  { id: 'all', label: 'All Work Scopes', count: FLAGSHIP_SPECS.length },
+  { id: 'power-grid', label: 'Power & Energy', count: 3 },
+  { id: 'civil-roads', label: 'Civil, Roads & Structural', count: 3 },
+  { id: 'telecom-mep', label: 'Telecom, HVAC & Controls', count: 3 },
+];
 
+const AUTO_SWIPE_INTERVAL_MS = 2500;
 
 interface FlagshipCaseStudiesSectionProps {
   onOpenProjects: () => void;
@@ -27,9 +88,109 @@ export function FlagshipCaseStudiesSection({
   onOpenProjects,
   onRequestProposal,
 }: FlagshipCaseStudiesSectionProps) {
-  const caseStudies = FLAGSHIP_IDS.map((id) =>
-    DELIVERED_PROJECTS.find((p) => p.id === id)
-  ).filter((p): p is (typeof DELIVERED_PROJECTS)[number] => Boolean(p));
+  const [activeCategory, setActiveCategory] = useState<ShowcaseCategory>('all');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const resumeTimerRef = useRef<number | null>(null);
+
+  const visibleItems = FLAGSHIP_SPECS.filter(
+    (spec) => activeCategory === 'all' || spec.category === activeCategory
+  )
+    .map((spec) => {
+      const project = DELIVERED_PROJECTS.find((p) => p.id === spec.id);
+      return project ? { project, discipline: spec.discipline } : null;
+    })
+    .filter(
+      (entry): entry is { project: (typeof DELIVERED_PROJECTS)[number]; discipline: string } =>
+        Boolean(entry)
+    );
+
+  const handleCategoryChange = (category: ShowcaseCategory) => {
+    setActiveCategory(category);
+    setActiveIndex(0);
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleTrackScroll = () => {
+    const el = trackRef.current;
+    if (!el || visibleItems.length <= 1) return;
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    const gap = 20;
+    const step = firstCard ? firstCard.offsetWidth + gap : el.clientWidth * 0.85;
+    if (step <= 0) return;
+    const nextIdx = Math.min(
+      visibleItems.length - 1,
+      Math.max(0, Math.round(el.scrollLeft / step))
+    );
+    setActiveIndex(nextIdx);
+  };
+
+  const scrollByCard = useCallback((direction: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el || visibleItems.length <= 1) return;
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    const step = firstCard ? firstCard.offsetWidth + 20 : 340;
+    const maxScrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+
+    if (direction === 1) {
+      if (el.scrollLeft >= maxScrollLeft - 12) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollTo({
+          left: Math.min(maxScrollLeft, el.scrollLeft + step),
+          behavior: 'smooth',
+        });
+      }
+    } else {
+      if (el.scrollLeft <= 12) {
+        el.scrollTo({ left: maxScrollLeft, behavior: 'smooth' });
+      } else {
+        el.scrollTo({
+          left: Math.max(0, el.scrollLeft - step),
+          behavior: 'smooth',
+        });
+      }
+    }
+  }, [visibleItems.length]);
+
+  const pauseTemporarily = useCallback((ms = 4000) => {
+    setIsPaused(true);
+    if (resumeTimerRef.current !== null) {
+      window.clearTimeout(resumeTimerRef.current);
+    }
+    resumeTimerRef.current = window.setTimeout(() => {
+      setIsPaused(false);
+    }, ms);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current !== null) {
+        window.clearTimeout(resumeTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || visibleItems.length <= 1) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      scrollByCard(1);
+    }, AUTO_SWIPE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, scrollByCard, visibleItems.length]);
+
+  const formatNum = (n: number) => String(n).padStart(2, '0');
 
   return (
     <section
@@ -38,49 +199,117 @@ export function FlagshipCaseStudiesSection({
       className="bg-asher-navy border-b border-white/10 py-10 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-asher-gold uppercase mb-2">
               <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Executed Portfolio &amp; Case Studies</span>
+              <span>Executed Portfolio &amp; Work Scopes</span>
             </p>
             <h2
               id="case-studies-heading"
               className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white text-balance"
             >
               Proven Delivery Across{' '}
-              <span className="text-asher-gold">Power &amp; Civil Infrastructure</span>
+              <span className="text-asher-gold">Power, Civil &amp; MEP Infrastructure</span>
             </h2>
             <p className="mt-2.5 text-sm sm:text-[15px] text-slate-200/90 leading-relaxed">
-              Verified Grade 5 EPC and utility infrastructure deliverables with field QA/QC testing,
-              approved handover dossiers, and zero lost-time injury performance.
+              Verified Grade 5 EPC deliverables spanning HV substations, transmission spans, roadworks,
+              civil structures, telecom towers, HVAC, and switchgear commissioning.
             </p>
           </div>
 
           <button
             type="button"
             onClick={onOpenProjects}
-            className="self-start lg:self-end inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-bold text-asher-navy bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-md"
+            className="self-start lg:self-end inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-bold text-asher-navy bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-md shrink-0"
           >
             <span>Explore Full Project Portfolio</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mb-3 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400 md:hidden">
-          <span>Swipe cards horizontally</span>
-          <span className="text-asher-gold">01 — 0{caseStudies.length} →</span>
+        {/* Category Filter Tabs + Horizontal Navigation Strip */}
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div
+            role="tablist"
+            aria-label="Filter showcase by work scope"
+            className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 -mx-5 px-5 sm:mx-0 sm:px-0"
+          >
+            {SHOWCASE_TABS.map((tab) => {
+              const selected = activeCategory === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={selected}
+                  onClick={() => handleCategoryChange(tab.id)}
+                  className={`px-3 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums border ${
+                    selected
+                      ? 'bg-asher-gold text-asher-navy-deep border-asher-gold font-bold'
+                      : 'bg-asher-card/80 text-slate-200 border-white/15 hover:border-asher-gold/55 hover:text-white'
+                  }`}
+                >
+                  {tab.label} ({tab.count})
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center justify-between sm:justify-end gap-3 text-[11px] font-mono uppercase tracking-wider text-slate-400 shrink-0">
+            <span className="md:hidden">Swipe cards horizontally</span>
+            <span className="text-asher-gold tabular-nums">
+              {formatNum(activeIndex + 1)} — {formatNum(visibleItems.length)}
+            </span>
+            <div className="inline-flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Previous project card"
+                onClick={() => {
+                  pauseTemporarily();
+                  scrollByCard(-1);
+                }}
+                disabled={visibleItems.length <= 1}
+                className="h-8 w-8 rounded-md bg-asher-card border border-white/18 hover:border-asher-gold text-white hover:text-asher-gold disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next project card"
+                onClick={() => {
+                  pauseTemporarily();
+                  scrollByCard(1);
+                }}
+                disabled={visibleItems.length <= 1}
+                className="h-8 w-8 rounded-md bg-asher-card border border-white/18 hover:border-asher-gold text-white hover:text-asher-gold disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-3 md:pb-0 -mx-5 px-5 md:mx-0 md:px-0 items-stretch">
-          {caseStudies.map((project) => {
+        {/* Horizontal Swipeable / Scrollable Card Track */}
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => pauseTemporarily(3500)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+          className="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-3 -mx-5 px-5 sm:mx-0 sm:px-0 items-stretch scroll-smooth"
+        >
+          {visibleItems.map(({ project, discipline }) => {
             const leadPhoto = project.photos[0];
             const specs = getProjectEvaluationSpecs(project);
 
             return (
               <article
                 key={project.id}
-                className="group shrink-0 w-[86vw] max-w-[350px] md:w-auto md:max-w-none snap-start rounded-xl bg-asher-card border border-asher-gold/30 hover:border-asher-gold/75 overflow-hidden flex flex-col justify-between transition-colors shadow-[0_14px_32px_rgba(3,10,20,0.42)]"
+                className="group shrink-0 w-[86vw] max-w-[350px] md:w-[calc((100%-1.5rem)/2)] md:max-w-none lg:w-[calc((100%-3rem)/3)] snap-start rounded-xl bg-asher-card border border-asher-gold/30 hover:border-asher-gold/75 overflow-hidden flex flex-col justify-between transition-colors shadow-[0_14px_32px_rgba(3,10,20,0.42)]"
               >
                 <div className="flex flex-col flex-1">
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-asher-navy-deep border-b border-asher-gold/20">
@@ -161,12 +390,7 @@ export function FlagshipCaseStudiesSection({
                 <div className="px-5 pb-5 pt-1">
                   <button
                     type="button"
-                    onClick={() =>
-                      onRequestProposal(
-                        FLAGSHIP_DISCIPLINES[project.id] ?? project.disciplineOption,
-                        project.title
-                      )
-                    }
+                    onClick={() => onRequestProposal(discipline, project.title)}
                     className="w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 text-xs font-bold text-asher-gold bg-asher-navy-deep/85 hover:bg-asher-gold hover:text-asher-navy border border-asher-gold/45 rounded-md transition-colors cursor-pointer"
                   >
                     <span>Request Similar Scope</span>

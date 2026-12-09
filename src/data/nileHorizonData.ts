@@ -37,9 +37,9 @@ export const COMPANY_INFO = {
   googleMapsEmbedUrl: 'https://www.google.com/maps?cid=9717068628993637728&output=embed',
   googleReviewUrl: 'https://g.page/r/CWD9QVFv9tmGEBI/review',
   phones: [
-    { number: '+251 91 342 1883', href: 'tel:+251913421883', desk: 'PROCUREMENT DESK' },
+    { number: '+251 91 342 1883', href: 'tel:+251913421883', desk: 'EXECUTIVE & TENDER DESK' },
     { number: '+251 91 380 0644', href: 'tel:+251913800644', desk: 'OPERATIONS DESK' },
-    { number: '+251 71 342 1883', href: 'tel:+251713421883', desk: 'PROJECTS DESK' },
+    { number: '+251 91 900 7225', href: 'tel:+251919007225', desk: 'PROJECTS & PROCUREMENT DESK' },
   ],
   complianceTitle: 'ZERO LOST-TIME INJURY TARGET',
   complianceSub: 'Executed to ISO 9001 & ISO 45001 Standards',

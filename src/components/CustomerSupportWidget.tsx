@@ -63,7 +63,7 @@ function generateSupportReply(rawInput: string): {
 
   if (/(quote|price|pricing|cost|estimate|tender|bid|proposal|rfp|rfq|hire|callback)/.test(q)) {
     return {
-      text: `We prepare fast, tailored proposals for both civil construction and electromechanical tenders. Share your project scope, location, and timeline through our Request an Engineering Consultation form, email ${COMPANY_INFO.email}, or call our Procurement Desk at +251 913 421 883.`,
+      text: `We prepare fast, tailored proposals for both civil construction and electromechanical tenders. Share your project scope, location, and timeline through our Request an Engineering Consultation form, email ${COMPANY_INFO.email}, or call our Executive & Tender Desk at +251 91 342 1883.`,
       actions: [
         { label: 'Request a Quote', type: 'quote', value: 'tenders' },
         { label: 'Email Us', type: 'mailto', value: COMPANY_INFO.email },
@@ -73,9 +73,9 @@ function generateSupportReply(rawInput: string): {
 
   if (/(phone|call|number|email|mail|contact|reach|desk|whatsapp|telegram)/.test(q)) {
     return {
-      text: `You can reach our team directly:\n• Procurement Desk: +251 913 421 883\n• Operations Desk: +251 913 800 644\n• Projects Desk: +251 713 421 883\n• Email: ${COMPANY_INFO.email}`,
+      text: `You can reach our team directly:\n• Executive & Tender Desk: +251 91 342 1883\n• Operations Desk: +251 91 380 0644\n• Projects & Procurement Desk: +251 91 900 7225\n• Email: ${COMPANY_INFO.email}`,
       actions: [
-        { label: 'Call Procurement', type: 'tel', value: '+251913421883' },
+        { label: 'Call Executive Desk', type: 'tel', value: '+251913421883' },
         { label: 'Send Email', type: 'mailto', value: COMPANY_INFO.email },
       ],
     };

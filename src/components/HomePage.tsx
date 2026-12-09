@@ -87,7 +87,7 @@ export function HomePage({
                 </a>
                 <a
                   href="tel:+251913421883"
-                  aria-label="Call Nile Horizon Procurement Desk"
+                  aria-label="Call Nile Horizon Executive & Tender Desk"
                   className="h-[48px] w-[48px] shrink-0 rounded-md border border-white/45 bg-asher-navy/30 hover:border-asher-gold hover:text-asher-gold text-asher-gold inline-flex items-center justify-center transition-colors backdrop-blur-[2px]"
                 >
                   <Phone className="h-4.5 w-4.5" strokeWidth={2.2} aria-hidden="true" />
