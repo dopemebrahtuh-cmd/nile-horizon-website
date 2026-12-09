@@ -61,7 +61,7 @@ export function downloadCapabilitiesBrochure() {
       .join('')}
   </div>
 
-  <h2>HSE Governance &amp; Quality Standards (Executed to ISO 9001 &amp; ISO 45001)</h2>
+  <h2>HSE Governance &amp; Quality Standards (Aligned with ISO 9001 &amp; ISO 45001)</h2>
   <p>${GOLDEN_TRIAD_CONTENT.intro}</p>
   <p><strong>${GOLDEN_TRIAD_CONTENT.campaign.goalTitle}</strong> ${GOLDEN_TRIAD_CONTENT.campaign.goalBody}</p>
   <p>${GOLDEN_TRIAD_CONTENT.synthesis.body}</p>

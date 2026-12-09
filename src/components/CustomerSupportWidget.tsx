@@ -100,7 +100,7 @@ function generateSupportReply(rawInput: string): {
 
   if (/(safety|iso|hse|quality|injury|standard|incident|vigilant)/.test(q)) {
     return {
-      text: 'Safety is our core value under the Golden Triad (Safety, Quality & Productivity). Works are executed to ISO 9001 & ISO 45001 standards with strict HSE compliance, daily pre-task hazard analysis (PTHA), and a zero lost-time injury target.',
+      text: 'Safety is our core value under the Golden Triad (Safety, Quality & Productivity). Operations are managed in strict alignment with ISO 9001 quality and ISO 45001 occupational health & safety frameworks with daily pre-task hazard analysis (PTHA), Permit-to-Work (PTW) controls, and a zero-LTI site culture.',
       actions: [{ label: 'Safety & Quality', type: 'navigate', value: 'safety' }],
     };
   }
@@ -410,10 +410,10 @@ export function CustomerSupportWidget({
         type="button"
         onClick={handleToggle}
         aria-label={open ? 'Close Customer Support chat' : 'Open Customer Support chat'}
-        className={`relative h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-asher-gold/95 hover:bg-asher-gold-light text-asher-navy-deep shadow-[0_6px_18px_rgba(3,10,20,0.45)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
+        className={`relative h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep border-2 border-asher-navy-deep ring-1 ring-white/35 shadow-[0_10px_28px_rgba(2,8,18,0.75)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
           !open && (scrolling || nearFooter)
             ? 'opacity-0 pointer-events-none translate-y-4 scale-90'
-            : 'opacity-85 hover:opacity-100 translate-y-0 scale-100'
+            : 'opacity-95 hover:opacity-100 translate-y-0 scale-100'
         }`}
       >
         {open ? (

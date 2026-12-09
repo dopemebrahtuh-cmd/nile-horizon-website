@@ -3,7 +3,7 @@ import { ABOUT_CONTENT, COMPANY_INFO } from '../data/nileHorizonData';
 import { ResilientImage } from './ResilientImage';
 
 interface AboutSectionProps {
-  onStartConversation: () => void;
+  onStartConversation: (discipline?: string, note?: string) => void;
 }
 
 const VERIFIED_CREDENTIALS = [
@@ -11,25 +11,29 @@ const VERIFIED_CREDENTIALS = [
     icon: Award,
     label: 'CLASSIFICATION',
     value: 'Grade 5 EPC',
-    detail: 'Licensed Engineering, Procurement & Construction contractor in Ethiopia.',
+    detail:
+      'Licensed Ethiopian Grade 5 construction & electromechanical contractor executing works within statutory contract thresholds.',
   },
   {
     icon: ShieldCheck,
     label: 'MANAGEMENT SYSTEMS',
     value: 'ISO 9001 & 45001',
-    detail: 'Executed to ISO 9001 quality and ISO 45001 occupational safety standards.',
+    detail:
+      'Operations managed in strict alignment with ISO 9001 quality and ISO 45001 occupational health & safety frameworks.',
   },
   {
     icon: FileCheck2,
     label: 'SAFETY GOVERNANCE',
     value: 'Strict HSE & PTHA',
-    detail: 'Daily pre-task hazard analysis, permit-to-work, and zero lost-time injury target.',
+    detail:
+      'Mandatory PTHA / JSA, Permit-to-Work (PTW) controls, PPE compliance, and a zero-LTI safety culture across all sites.',
   },
   {
     icon: Building2,
     label: 'KEY DELIVERABLES',
-    value: 'Civil & Power Works',
-    detail: 'Buildings, roads, bridges, telecom towers, plus substation & MV/HV power works.',
+    value: 'Civil, Telecom & EM',
+    detail:
+      'Commercial structures, tower foundations, roadworks, substation civil/EM works, distribution networks, and authorised installations.',
   },
 ] as const;
 
@@ -86,9 +90,9 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
                 ))}
               </div>
 
-              {/* Refined left-bordered motto callout */}
-              <blockquote className="mt-8 pl-5 border-l-4 border-asher-gold py-1">
-                <p className="font-display text-xl sm:text-2xl font-extrabold text-white leading-tight">
+              {/* Clean typographic motto block with hairline top/bottom framing */}
+              <blockquote className="mt-8 py-3.5 border-y border-asher-gold/30">
+                <p className="font-display text-xl sm:text-2xl font-extrabold text-asher-gold leading-tight">
                   {COMPANY_INFO.mottoQuoted}
                 </p>
               </blockquote>
@@ -96,7 +100,7 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
-                  onClick={onStartConversation}
+                  onClick={() => onStartConversation(undefined, 'Executive Inquiry — About Us')}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md shadow-md transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-asher-gold"
                 >
                   <span>{ABOUT_CONTENT.cta}</span>
@@ -128,7 +132,12 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
             </div>
             <button
               type="button"
-              onClick={onStartConversation}
+              onClick={() =>
+                onStartConversation(
+                  undefined,
+                  'Official Licences, TIN & Company Profile Request'
+                )
+              }
               className="self-start md:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-asher-gold border border-asher-gold/55 hover:bg-asher-gold hover:text-asher-navy-deep rounded-md transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Request Official Licences &amp; Profile</span>
@@ -165,7 +174,7 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
         </div>
       </section>
 
-      {/* Core Pillars */}
+      {/* Core Pillars — interactive cards routing straight into scoped tender consultation */}
       <section id="pillars" className="bg-asher-navy-deep py-16 lg:py-24">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="max-w-3xl">
@@ -182,22 +191,24 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
             {ABOUT_CONTENT.pillars.map((pillar) => (
-              <article
+              <button
                 key={pillar.id}
-                className="bg-asher-card hover:bg-asher-card-hover border border-white/10 rounded-lg p-6 sm:p-7 flex flex-col justify-between transition-colors shadow-lg"
+                type="button"
+                onClick={() => onStartConversation(pillar.disciplineOption, pillar.title)}
+                className="group text-left bg-asher-card hover:bg-asher-card-hover border border-white/10 hover:border-asher-gold/55 rounded-lg p-6 sm:p-7 flex flex-col justify-between transition-colors shadow-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-asher-gold"
               >
-                <div>
+                <div className="w-full">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <span className="font-mono text-xs font-bold text-slate-400 tabular-nums">
                         {pillar.number}.
                       </span>
-                      <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-asher-gold leading-snug">
+                      <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-asher-gold group-hover:text-asher-gold-light leading-snug transition-colors">
                         {pillar.title}
                       </h3>
                     </div>
                     <ArrowUpRight
-                      className="h-5 w-5 text-asher-gold shrink-0 mt-1"
+                      className="h-5 w-5 text-asher-gold shrink-0 mt-1 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.9}
                       aria-hidden="true"
                     />
@@ -207,7 +218,10 @@ export function AboutSection({ onStartConversation }: AboutSectionProps) {
                     {pillar.description}
                   </p>
                 </div>
-              </article>
+                <span className="mt-5 pt-3 border-t border-white/8 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-asher-gold/90 group-hover:text-asher-gold">
+                  <span>Inquire on this scope</span>
+                </span>
+              </button>
             ))}
           </div>
         </div>

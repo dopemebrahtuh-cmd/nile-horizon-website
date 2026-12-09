@@ -78,7 +78,7 @@ const PAGE_SEO: Record<PageId, { title: string; description: string }> = {
   safety: {
     title: 'Safety & Quality | Nile Horizon General Trading PLC',
     description:
-      'Discover our Zero-Harm Site Standard HSE programme, works executed to ISO 9001 & ISO 45001 standards, daily PTHA, and strict site safety compliance.',
+      'Discover our Zero-Harm Site Standard HSE programme aligned with ISO 9001 & ISO 45001 frameworks, mandatory daily PTHA, and Permit-to-Work controls.',
   },
   values: {
     title: 'Values & Impact | Nile Horizon General Trading PLC',
@@ -283,7 +283,9 @@ export default function App() {
                 secondaryCtaLabel="VIEW PROJECTS"
                 onBackHome={() => handleNavigate('home')}
               />
-              <AboutSection onStartConversation={() => scrollToTenders()} />
+              <AboutSection
+                onStartConversation={(discipline, note) => scrollToTenders(discipline, note)}
+              />
             </>
           )}
 

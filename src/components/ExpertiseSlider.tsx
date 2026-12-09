@@ -62,7 +62,7 @@ const SLIDES: ExpertiseSlide[] = [
     group: 'FLAGSHIP WORKS & HSE',
     title: 'Telecom Towers, Flagship Sites & Quality',
     description:
-      'Field-proven subcontracting and civil delivery executed to ISO 9001 & ISO 45001 standards, with completion documentation available for tender review.',
+      'Field-proven subcontracting and civil delivery aligned with ISO 9001 & ISO 45001 frameworks, with completion documentation available for tender review.',
     bullets: [
       'Sebeta 2 Substation Subcontracting',
       'HV Corridor Support (up to 400kV)',

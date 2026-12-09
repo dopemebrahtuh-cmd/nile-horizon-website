@@ -42,7 +42,7 @@ export const COMPANY_INFO = {
     { number: '+251 91 900 7225', href: 'tel:+251919007225', desk: 'PROJECTS & PROCUREMENT DESK' },
   ],
   complianceTitle: 'ZERO LOST-TIME INJURY TARGET',
-  complianceSub: 'Executed to ISO 9001 & ISO 45001 Standards',
+  complianceSub: 'Aligned with ISO 9001 & ISO 45001 Management Frameworks',
   credentials: ['GRADE 5 LICENSED CONTRACTOR', 'COMMERCIAL & TIN REGISTERED'],
   sovereignReliability: {
     title: 'SOVEREIGN RELIABILITY',
@@ -89,38 +89,40 @@ export const ABOUT_CONTENT = {
   headlineLead: 'Building Ethiopia’s Future with',
   headlineAccent: 'Precision and Strength.',
   paragraphs: [
-    'Nile Horizon General Trading PLC is a trusted partner in modern construction, structural steelwork, and industrial development. Backed by a dedicated team of engineers, project managers, and industry specialists, we bridge the gap between high-grade material supply and world-class project execution. Whether developing commercial complexes or heavy industrial facilities, we are committed to delivering projects on time, within budget, and to the highest standards of safety and quality.',
-    'At Nile Horizon General Trading PLC, we deliver end-to-end construction, industrial infrastructure, and general trading solutions. Combining modern engineering, strict safety standards, and reliable supply chains, we turn ambitious blueprints into lasting landmarks.',
+    'Nile Horizon General Trading PLC is an Ethiopian Grade 5 civil construction and electromechanical contractor partnering with commercial developers, telecom operators, and public utility programmes. Backed by dedicated civil, structural, electrical, and mechanical engineers alongside vetted material supply chains, we execute building works, tower foundations, substation civil/EM packages, and authorised distribution installations safely, on schedule, and to spec.',
   ],
   cta: 'START A CONVERSATION',
   pillarsKicker: 'WHY CHOOSE US',
   pillarsHeadingLead: 'Core',
   pillarsHeadingAccent: 'Pillars',
   pillarsIntro:
-    'Six disciplines that every Nile Horizon contract draws on — from the first site investigation through to final handover.',
+    'Six engineering and governance disciplines that every Nile Horizon contract draws on — from initial site investigation through final handover.',
   pillars: [
     {
       number: '01',
-      id: 'modern-construction',
-      title: 'Modern Construction',
+      id: 'civil-telecom-infrastructure',
+      title: 'Civil & Telecom Infrastructure',
       description:
-        'Commercial complexes and mixed-use developments delivered end-to-end — site establishment, substructure, superstructure and handover under one accountable contract.',
+        'Commercial structures, tower foundations, equipment shelters, and site civil works delivered from site establishment through handover under one accountable contract.',
+      disciplineOption: 'Modern Construction & Structural Steelwork',
       accent: 'blue' as const,
     },
     {
       number: '02',
-      id: 'structural-steelwork',
-      title: 'Structural Steelwork',
+      id: 'structural-steelwork-roads',
+      title: 'Structural Steelwork & Roads',
       description:
-        'Heavy structural steel fabrication, erection and bolted/welded connection for industrial plants, warehouses and multi-storey frames.',
+        'Heavy structural steel fabrication, lattice frame erection, civil grading, and reinforced industrial foundations executed to strict engineering tolerances.',
+      disciplineOption: 'Modern Construction & Structural Steelwork',
       accent: 'gold' as const,
     },
     {
       number: '03',
-      id: 'industrial-development',
-      title: 'Industrial Development',
+      id: 'power-electromechanical-works',
+      title: 'Power & Electromechanical Works',
       description:
-        'Heavy industrial facilities, utility buildings and process infrastructure engineered for demanding duty and built to the highest safety standard.',
+        'Substation civil and EM works, distribution networks, backup power, switchgear rooms, HVAC, and SCADA integration delivered within our licensed scope.',
+      disciplineOption: 'Power Line & Substation Civil / EM Works',
       accent: 'blue' as const,
     },
     {
@@ -128,7 +130,8 @@ export const ABOUT_CONTENT = {
       id: 'high-grade-material-supply',
       title: 'High-Grade Material Supply',
       description:
-        'Verified steel, cement, mechanical and finishing material supply chains that bridge the gap between procurement and site delivery.',
+        'Verified structural steel, cement, electrical, mechanical, and finishing supply chains bridging procurement directly to active project sites.',
+      disciplineOption: 'High-Grade Material Supply & General Trading',
       accent: 'green' as const,
     },
     {
@@ -136,7 +139,8 @@ export const ABOUT_CONTENT = {
       id: 'engineering-project-management',
       title: 'Engineering & Project Management',
       description:
-        'A dedicated team of engineers, project managers and industry specialists planning, coordinating and controlling every phase of the build.',
+        'Dedicated civil, electrical, and mechanical engineers coordinating schedules, QA/QC hold points, and site interfaces across every phase of execution.',
+      disciplineOption: 'Multi-Disciplinary / Turnkey Project',
       accent: 'gold' as const,
     },
     {
@@ -144,7 +148,8 @@ export const ABOUT_CONTENT = {
       id: 'safety-quality-schedule',
       title: 'Safety, Quality & Schedule',
       description:
-        'Zero-injury programmes, open-book quality control and schedules completed on time and within budget — the standard every project is measured against.',
+        'Mandatory PTHA / JSA briefings, Permit-to-Work (PTW) controls, documented inspection logs, and zero-LTI site discipline keeping programmes on schedule.',
+      disciplineOption: 'Multi-Disciplinary / Turnkey Project',
       accent: 'green' as const,
     },
   ],
@@ -331,7 +336,7 @@ export const GOLDEN_TRIAD_CONTENT = {
     metricLabel: 'DAILY PRE-TASK HAZARD ANALYSIS (PTHA)',
     metric: '100%',
     caption: 'Strict HSE Compliance & Mandatory Stop-Work Authority',
-    badge: 'GRADE 5 CONTRACTOR · EXECUTED TO ISO 9001 & ISO 45001 STANDARDS',
+    badge: 'GRADE 5 CONTRACTOR · ALIGNED WITH ISO 9001 & ISO 45001 FRAMEWORKS',
   },
   campaign: {
     label: 'HSE GOVERNANCE & FIELD PROTOCOLS',
@@ -349,7 +354,7 @@ export const GOLDEN_TRIAD_CONTENT = {
       id: 'safety-first',
       title: '1. SAFETY FIRST',
       protocolName: 'Zero-Harm Site Standard',
-      standardTag: 'Executed to ISO 45001 · Field HSE',
+      standardTag: 'Aligned with ISO 45001 · Field HSE',
       body: 'Structured field controls eliminate inherent site risks before work begins. Every crew operates under our internal Zero-Harm Site Standard with daily hazard briefings, mandatory PPE enforcement, and full stop-work authority.',
       cta: 'VIEW SAFETY PROTOCOL',
       checklist: [
@@ -364,7 +369,7 @@ export const GOLDEN_TRIAD_CONTENT = {
       id: 'quality-control',
       title: '2. QUALITY CONTROL',
       protocolName: 'Nile Horizon Quality Assurance Protocol',
-      standardTag: 'Executed to ISO 9001 · QA/QC',
+      standardTag: 'Aligned with ISO 9001 · QA/QC',
       body: 'Standardised inspection and test plans govern every civil pour, road layer, and electrical termination. Our Nile Horizon Quality Assurance Protocol verifies materials, supplier certifications, and commissioning records prior to client handover.',
       cta: 'VIEW QA/QC PROTOCOL',
       checklist: [
@@ -510,7 +515,7 @@ export const FOOTER_NAV = {
       id: 'legal',
       label: 'Legal & Compliance',
       title: 'Legal & Compliance',
-      body: 'Nile Horizon General Trading PLC is a commercially registered and TIN-verified Ethiopian Grade 5 contractor. All commercial contracts, utility subcontracting works, and material logistics adhere strictly to applicable Ethiopian statutory regulations and are executed to ISO 9001 and ISO 45001 standards.',
+      body: 'Nile Horizon General Trading PLC is a commercially registered and TIN-verified Ethiopian Grade 5 contractor. All commercial contracts, utility subcontracting works, and material logistics adhere strictly to applicable Ethiopian statutory regulations and operate in alignment with ISO 9001 and ISO 45001 frameworks.',
     },
     {
       id: 'anti-bribery',

@@ -45,7 +45,7 @@ export function SafetyProgramShowcase({
             ·
           </span>{' '}
           <span className="text-slate-300 tracking-[0.12em]">
-            Executed to ISO 9001 &amp; ISO 45001 Standards
+            Aligned with ISO 9001 &amp; ISO 45001 Frameworks
           </span>
         </div>
 
@@ -118,7 +118,7 @@ export function SafetyProgramShowcase({
         <div className="mt-7 pt-6 border-t border-white/12 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           {[
             { num: '01', label: 'SAFETY GOVERNANCE', sub: 'Daily PTHA & permit-to-work controls' },
-            { num: '02', label: 'QUALITY ASSURANCE', sub: 'Executed to ISO 9001 QA/QC audits' },
+            { num: '02', label: 'QUALITY ASSURANCE', sub: 'ISO 9001-aligned QA/QC hold-point audits' },
             { num: '03', label: 'SCHEDULE INTEGRITY', sub: 'Disciplined execution & on-time handover' },
           ].map((pillar) => (
             <button

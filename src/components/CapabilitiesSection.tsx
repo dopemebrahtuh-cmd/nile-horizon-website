@@ -28,7 +28,7 @@ const VERIFIED_CREDENTIALS = [
     icon: ShieldCheck,
     label: 'MANAGEMENT SYSTEMS',
     value: 'ISO 9001 & 45001',
-    detail: 'Executed to ISO 9001 & ISO 45001 Standards',
+    detail: 'Aligned with ISO 9001 & ISO 45001 Frameworks',
   },
   {
     icon: CheckCircle2,

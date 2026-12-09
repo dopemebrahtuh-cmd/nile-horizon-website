@@ -40,7 +40,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'safety-quality',
     question: 'How does Nile Horizon maintain its safety and quality record?',
     answer:
-      'Every site operates under our zero-harm HSE programme, integrating Quality, Safety, and Schedule Accountability. Works are executed to ISO 9001 and ISO 45001 standards—combining daily pre-task hazard analyses (PTHA), permit-to-work controls, and active engineering supervision across all active sites.',
+      'Every site operates under our zero-harm HSE programme, integrating Quality, Safety, and Schedule Accountability. Operations are managed in alignment with ISO 9001 and ISO 45001 frameworks—combining daily PTHA / JSA, Permit-to-Work (PTW) controls, PPE compliance, and active engineering supervision across all sites.',
     actionLabel: 'Safety & Quality Standards',
     actionPage: 'safety',
   },

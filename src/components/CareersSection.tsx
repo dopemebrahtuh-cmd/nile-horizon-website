@@ -67,7 +67,7 @@ const JOB_DEPARTMENTS = [
 const COMPLIANCE_SIGNALS = [
   'Grade 5 EPC Licensed',
   'Ethiopian Labour Law Compliant',
-  'Executed to ISO 9001 & 45001',
+  'ISO 9001 & 45001 Aligned',
   'Zero LTI Safety Commitment',
 ] as const;
 
