@@ -8,7 +8,7 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/((?!assets/|robots\\.txt|sitemap\\.xml|signature\\.html|favicon\\.ico).*)",
+      "source": "/((?!assets/|src/|robots\\.txt|sitemap\\.xml|signature\\.html|site\\.webmanifest|favicon\\.ico|favicon-48x48\\.png|favicon-96x96\\.png|favicon-192x192\\.png|favicon-512x512\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]
