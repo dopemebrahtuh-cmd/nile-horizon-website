@@ -40,10 +40,10 @@ export function SafetyProgramShowcase({
           <span className="inline-flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>HSE Governance &amp; Compliance</span>
-          </span>
+          </span>{' '}
           <span aria-hidden="true" className="text-white/30">
             ·
-          </span>
+          </span>{' '}
           <span className="text-slate-300 tracking-[0.12em]">
             Executed to ISO 9001 &amp; ISO 45001 Standards
           </span>
@@ -53,7 +53,7 @@ export function SafetyProgramShowcase({
           id="safety-program-heading"
           className="font-display font-extrabold tracking-tight leading-[1.08] text-[clamp(1.75rem,3.8vw,2.9rem)] text-balance max-w-3xl"
         >
-          <span className="block text-asher-gold">Engineered for Zero Harm.</span>
+          <span className="block text-asher-gold">Engineered for Zero Harm.</span>{' '}
           <span className="block text-white mt-1">
             Disciplined Safety Across Every Site.
           </span>

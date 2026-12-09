@@ -50,10 +50,10 @@ export function HeroSection({ onOpenSafetyChart, onOpenProjects }: HeroSectionPr
             <h1 className="font-display font-extrabold tracking-tight leading-[1.06]">
               <span className="block text-asher-gold text-[clamp(1.65rem,3vw,2.5rem)] uppercase">
                 {HERO_CONTENT.headlineLead}
-              </span>
+              </span>{' '}
               <span className="block text-white text-[clamp(2.55rem,5.4vw,4.35rem)] uppercase my-1 leading-[1.02]">
                 {HERO_CONTENT.headlineAccent}
-              </span>
+              </span>{' '}
               <span className="block text-asher-gold text-[clamp(1.65rem,3vw,2.5rem)] uppercase">
                 {HERO_CONTENT.headlineTail}
               </span>

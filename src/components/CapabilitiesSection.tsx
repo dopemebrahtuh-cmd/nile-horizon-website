@@ -219,10 +219,10 @@ export function CapabilitiesSection({ onSelectDiscipline }: CapabilitiesSectionP
           <figcaption className="mt-4 flex flex-col items-center gap-1">
             <span className="font-display text-sm font-bold tracking-wide text-white">
               — {CAPABILITIES_CONTENT.quoteAuthor}
-            </span>
+            </span>{' '}
             <span className="font-mono text-[10.5px] sm:text-[11px] tracking-[0.13em] uppercase text-slate-300 leading-snug">
               {CAPABILITIES_CONTENT.quoteRole}
-            </span>
+            </span>{' '}
             <span className="mt-0.5 inline-flex items-center font-mono text-[9.5px] sm:text-[10px] tracking-[0.16em] uppercase text-asher-gold/90 bg-asher-gold/10 border border-asher-gold/25 rounded-sm px-2.5 py-0.5">
               {CAPABILITIES_CONTENT.quoteBadge}
             </span>

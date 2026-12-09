@@ -6,6 +6,7 @@ import {
 } from '../data/nileHorizonData';
 import { ExpertiseSlider } from './ExpertiseSlider';
 import { SafetyProgramShowcase } from './SafetyProgramShowcase';
+import { FlagshipCaseStudiesSection } from './FlagshipCaseStudiesSection';
 import { ClientReviewsSection } from './ClientReviewsSection';
 import { FaqSection } from './FaqSection';
 import { ResilientImage } from './ResilientImage';
@@ -14,7 +15,7 @@ import type { PageId } from './Header';
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
   onOpenSafetyChart: () => void;
-  onRequestProposal: () => void;
+  onRequestProposal: (discipline?: string, note?: string) => void;
   adminMode?: boolean;
   onExitAdmin?: () => void;
 }
@@ -70,7 +71,7 @@ export function HomePage({
             <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:items-center gap-3 max-w-[290px] sm:max-w-none">
               <button
                 type="button"
-                onClick={onRequestProposal}
+                onClick={() => onRequestProposal()}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[14.5px] font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors cursor-pointer shadow-[0_10px_24px_rgba(3,12,24,0.35)] whitespace-nowrap"
               >
                 <span>Request a Tender / Proposal</span>
@@ -101,8 +102,8 @@ export function HomePage({
               <span className="inline-flex items-center gap-2">
                 <Award className="h-3.5 w-3.5 text-asher-gold shrink-0" strokeWidth={2.2} aria-hidden="true" />
                 <span>GRADE 5 · EPC</span>
-              </span>
-              <span aria-hidden="true" className="h-3 w-px bg-white/30" />
+              </span>{' '}
+              <span aria-hidden="true" className="h-3 w-px bg-white/30" />{' '}
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="h-3.5 w-3.5 text-asher-gold shrink-0" strokeWidth={2.2} aria-hidden="true" />
                 <span>Safety First</span>
@@ -146,10 +147,10 @@ export function HomePage({
             <figcaption className="mt-3.5 flex flex-col items-center gap-1">
               <span className="font-display text-sm font-bold tracking-wide text-white">
                 — {CAPABILITIES_CONTENT.quoteAuthor}
-              </span>
+              </span>{' '}
               <span className="font-mono text-[10.5px] sm:text-[11px] tracking-[0.12em] uppercase text-slate-300 leading-snug">
                 {CAPABILITIES_CONTENT.quoteRole}
-              </span>
+              </span>{' '}
               <span className="mt-0.5 inline-flex items-center font-mono text-[9.5px] sm:text-[10px] tracking-[0.16em] uppercase text-asher-gold/90 bg-asher-gold/10 border border-asher-gold/25 rounded-sm px-2.5 py-0.5">
                 {CAPABILITIES_CONTENT.quoteBadge}
               </span>
@@ -164,14 +165,21 @@ export function HomePage({
         onOpenSafetyChart={onOpenSafetyChart}
       />
 
-      {/* 5. VERIFIED CLIENT REVIEWS & RATINGS */}
-      <ClientReviewsSection adminMode={adminMode} onExitAdmin={onExitAdmin} />
+      {/* 5. FLAGSHIP PROJECT CASE STUDIES (public) OR ADMIN MODERATION (/admin) */}
+      {adminMode ? (
+        <ClientReviewsSection adminMode onExitAdmin={onExitAdmin} />
+      ) : (
+        <FlagshipCaseStudiesSection
+          onOpenProjects={() => onNavigate('projects')}
+          onRequestProposal={(discipline, note) => onRequestProposal(discipline, note)}
+        />
+      )}
 
       {/* 6. STACKED NAVY FAQ SECTION */}
       <FaqSection
         limit={5}
         onNavigate={onNavigate}
-        onRequestQuote={onRequestProposal}
+        onRequestQuote={() => onRequestProposal()}
       />
     </div>
   );

@@ -688,7 +688,7 @@ export function ContactFooter({
             <span className="flex flex-col text-left leading-none">
               <span className="font-display text-sm font-extrabold tracking-wide text-white">
                 {COMPANY_INFO.brandShort}
-              </span>
+              </span>{' '}
               <span className="mt-0.5 font-display text-[8px] font-semibold tracking-[0.2em] text-white/75 uppercase">
                 GENERAL TRADING PLC
               </span>
@@ -704,14 +704,14 @@ export function ContactFooter({
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Grade 5 Licensed Contractor</span>
-            </span>
+            </span>{' '}
             <span aria-hidden="true" className="text-white/30">
               ·
-            </span>
-            <span className="text-slate-300">Commercial &amp; Tax / TIN Registered</span>
+            </span>{' '}
+            <span className="text-slate-300">Commercial &amp; Tax / TIN Registered</span>{' '}
             <span aria-hidden="true" className="text-white/30">
               ·
-            </span>
+            </span>{' '}
             <a
               href={COMPANY_INFO.googleReviewUrl}
               target="_blank"

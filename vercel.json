@@ -2,6 +2,46 @@
   "installCommand": "npm install --legacy-peer-deps",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p"
+        }
+      ],
+      "destination": "https://www.nilehorizongeneraltrading.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id"
+        }
+      ],
+      "destination": "https://www.nilehorizongeneraltrading.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "s"
+        }
+      ],
+      "destination": "https://www.nilehorizongeneraltrading.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/((?!api/|assets/|src/|robots\\.txt|sitemap\\.xml|signature\\.html|site\\.webmanifest|favicon\\.ico|favicon-48x48\\.png|favicon-96x96\\.png|favicon-192x192\\.png|favicon-512x512\\.png|apple-touch-icon\\.png|about/?$|about-us/?$|capabilities/?$|services/?$|products-and-services/?$|projects/?$|vacancy/?$|vacancies/?$|careers/?$|jobs/?$|contact/?$|contact-us/?$|safety/?$|values/?$|impact/?$|faq/?$|admin/?$).+)",
+      "destination": "https://www.nilehorizongeneraltrading.com/",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

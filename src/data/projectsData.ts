@@ -838,6 +838,147 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
   },
 ];
 
+export interface ProjectEvaluationSpec {
+  authorityOrClient: string;
+  technicalCapacity: string;
+  standardsCompliance: string;
+  completionRecord: string;
+}
+
+const PROJECT_EVALUATION_DETAILS: Record<string, ProjectEvaluationSpec> = {
+  'sebeta-2-substation': {
+    authorityOrClient: 'National Utility Programme',
+    technicalCapacity: 'HV Substation Civil & EM Bay',
+    standardsCompliance: 'Utility Grid Spec · ISO 45001',
+    completionRecord: 'Pre-Commissioning Signed · Zero LTI',
+  },
+  '400kv-transmission-corridor': {
+    authorityOrClient: 'National Transmission Spine',
+    technicalCapacity: 'Up to 400 kV Lattice Corridor',
+    standardsCompliance: 'IEC & IEEE · Full Fall-Arrest PTW',
+    completionRecord: 'Span Continuity & Torque Logged',
+  },
+  'grid-substation-build': {
+    authorityOrClient: 'Regional Utility Grid',
+    technicalCapacity: 'Step-Up HV Transformer Bay',
+    standardsCompliance: 'IEC Power Standards · FAT / SAT',
+    completionRecord: 'Oil Dielectric & Load-Bank Verified',
+  },
+  'distribution-transformer': {
+    authorityOrClient: 'Industrial Power Client',
+    technicalCapacity: '400 kVA Ground-Mounted Unit',
+    standardsCompliance: 'IEC · Megger & Earth Grid',
+    completionRecord: 'Energised on First Test · Dossier Issued',
+  },
+  'hv-pylon-erection': {
+    authorityOrClient: 'National Utility Grid',
+    technicalCapacity: 'HV Steel Lattice Pylon Line',
+    standardsCompliance: 'Utility Design Tolerance & Survey',
+    completionRecord: 'Line Geometry Cleared for Energisation',
+  },
+  'insulator-string-assembly': {
+    authorityOrClient: 'National Utility Grid',
+    technicalCapacity: 'HV Suspension & Dead-End Strings',
+    standardsCompliance: 'Mechanical Proof & Tension Spec',
+    completionRecord: 'Zero Flashover Defects Recorded',
+  },
+  'live-line-maintenance': {
+    authorityOrClient: 'Utility O&M Programme',
+    technicalCapacity: 'Energised Feeder Servicing',
+    standardsCompliance: 'Dielectric Boom & Hot-Stick Spec',
+    completionRecord: 'Zero Unplanned Network Outages',
+  },
+  'high-rise-commercial-tower': {
+    authorityOrClient: 'Commercial Development',
+    technicalCapacity: 'Multi-Storey RC & Curtain Wall',
+    standardsCompliance: 'EBCS Structural · ISO 9001 QA/QC',
+    completionRecord: 'Cube Crushing Verified · Zero LTI',
+  },
+  'heavy-rc-foundations': {
+    authorityOrClient: 'Industrial Facility',
+    technicalCapacity: 'Heavy Rebar & Industrial Slab',
+    standardsCompliance: 'Bar Bending & Pre-Pour Cover Spec',
+    completionRecord: 'All Pour Cycles Audited & Handed Over',
+  },
+  'site-supervision-qaqc': {
+    authorityOrClient: 'Commercial & Civil Programme',
+    technicalCapacity: 'Resident QA/QC Hold Points',
+    standardsCompliance: 'ISO 9001 · Approved Drawings',
+    completionRecord: 'Full Handover Dossiers Signed Off',
+  },
+  'highway-corridor-earthworks': {
+    authorityOrClient: 'Road Authority Corridor',
+    technicalCapacity: 'Mass Cut/Fill & Subgrade Grading',
+    standardsCompliance: 'Density & Moisture Conditioning Spec',
+    completionRecord: 'Cleared for Granular Pavement Layers',
+  },
+  'asphalt-paving-base-course': {
+    authorityOrClient: 'Road Authority Corridor',
+    technicalCapacity: 'Granular Base & HMA Surfacing',
+    standardsCompliance: 'Field Density & Mix Temp Logging',
+    completionRecord: 'Handed Over With Core Test Verification',
+  },
+  'box-culvert-drainage': {
+    authorityOrClient: 'Public Works Infrastructure',
+    technicalCapacity: 'Reinforced Storm Box Culverts',
+    standardsCompliance: 'Invert Level & Watertight Joint Spec',
+    completionRecord: 'Completed Under Full Trench Safety',
+  },
+  'borrow-pit-aggregate': {
+    authorityOrClient: 'Regional Civil Supply',
+    technicalCapacity: 'Bulk Screened Road Aggregate',
+    standardsCompliance: 'Gradation & Compaction Suitability',
+    completionRecord: 'Continuous Supply Across Paving Fronts',
+  },
+  'lattice-telecom-tower': {
+    authorityOrClient: 'Telecom Network Operator',
+    technicalCapacity: 'Greenfield Galvanised Lattice Mast',
+    standardsCompliance: 'Verticality Plumb & Earth Ring Continuity',
+    completionRecord: 'RF-Ready Handover · Zero Punch Items',
+  },
+  'guyed-mast-microwave-backhaul': {
+    authorityOrClient: 'Telecom Network Operator',
+    technicalCapacity: 'Guyed Mast & RF Backhaul',
+    standardsCompliance: 'Anchor Tension & Line-of-Sight Spec',
+    completionRecord: 'Backhaul Links Accepted & Documented',
+  },
+  'lv-distribution-board': {
+    authorityOrClient: 'Commercial Facility',
+    technicalCapacity: 'MCB / RCBO & Surge LV Panel',
+    standardsCompliance: 'IEC · Earth-Loop Impedance Tested',
+    completionRecord: 'Full Panel Schedules Re-Certified',
+  },
+  'renewable-grid-tie': {
+    authorityOrClient: 'Clean Energy Generation',
+    technicalCapacity: 'Collector & Step-Up Tie-In Bay',
+    standardsCompliance: 'National Grid Synchronising Code',
+    completionRecord: 'Cleared for Parallel Dispatch',
+  },
+  'rooftop-mechanical-plant': {
+    authorityOrClient: 'Commercial Building Plant',
+    technicalCapacity: 'Rooftop AHU & Duct Fabrication',
+    standardsCompliance: 'ASHRAE · Airflow & Seal Testing',
+    completionRecord: 'Balanced to Design Cooling Loads',
+  },
+  'split-system-hvac': {
+    authorityOrClient: 'Multi-Site Commercial Facilities',
+    technicalCapacity: 'Commercial Split-System Roll-Out',
+    standardsCompliance: 'Pressure Leak & Delta-T Tested',
+    completionRecord: 'Individual Unit Commissioning Logged',
+  },
+};
+
+export function getProjectEvaluationSpecs(project: ProjectItem): ProjectEvaluationSpec {
+  return (
+    PROJECT_EVALUATION_DETAILS[project.id] ?? {
+      authorityOrClient: project.clientSector,
+      technicalCapacity: project.scale,
+      standardsCompliance: 'ISO 9001 & ISO 45001 Standards',
+      completionRecord: project.statusLabel,
+    }
+  );
+}
+
 export const EV_CAPABILITY_BRIEF = {
   badge: 'FLEET & EV CHARGING',
   title: 'National EV Roll-Out & Charging Infrastructure',

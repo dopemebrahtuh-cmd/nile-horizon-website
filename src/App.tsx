@@ -264,7 +264,7 @@ export default function App() {
             <HomePage
               onNavigate={handleNavigate}
               onOpenSafetyChart={() => setSafetyChartOpen(true)}
-              onRequestProposal={() => scrollToTenders()}
+              onRequestProposal={(discipline, note) => scrollToTenders(discipline, note)}
               adminMode={adminMode}
               onExitAdmin={handleExitAdmin}
             />

@@ -19,7 +19,7 @@ export const COMPANY_INFO = {
   brandShort: 'NILE HORIZON',
   brandFull: 'NILE HORIZON GENERAL TRADING PLC',
   brandTitleCase: 'Nile Horizon General Trading PLC',
-  taglineBanner: 'YOUR VISION, OUR HORIZON. . SAFETY FIRST.',
+  taglineBanner: 'YOUR VISION, OUR HORIZON · SAFETY FIRST.',
   safetyPrefix: 'SAFETY FIRST:',
   mottoQuoted: '"Your Vision, Our Horizon"',
   copyrightLine: '"Your Vision, Our Horizon" – Nile Horizon General Trading PLC © 2026.',

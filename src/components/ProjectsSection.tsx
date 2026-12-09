@@ -28,6 +28,7 @@ import {
   EV_CAPABILITY_BRIEF,
   PROJECTS_PAGE_CONTENT,
   PROJECT_SECTORS,
+  getProjectEvaluationSpecs,
   type ProjectItem,
   type ProjectSectorId,
 } from '../data/projectsData';
@@ -84,6 +85,7 @@ function ProjectCaseStudyCard({
   const touchStartX = useRef<number | null>(null);
   const totalPhotos = project.photos.length;
   const activePhoto = project.photos[photoIdx] ?? project.photos[0];
+  const evalSpecs = getProjectEvaluationSpecs(project);
 
   const prevPhoto = () => setPhotoIdx((i) => (i - 1 + totalPhotos) % totalPhotos);
   const nextPhoto = () => setPhotoIdx((i) => (i + 1) % totalPhotos);
@@ -229,9 +231,9 @@ function ProjectCaseStudyCard({
             {project.title}
           </h3>
 
-          {/* 3-Column Engineering Spec Strip: Location | Scale | Client Sector */}
-          <div className="mt-3.5 grid grid-cols-3 divide-x divide-white/10 rounded-md bg-asher-navy-deep/90 border border-white/10 text-left">
-            <div className="px-2.5 py-2 min-w-0">
+          {/* 2x2 Engineering Spec & Evaluation Strip */}
+          <div className="mt-3.5 grid grid-cols-2 rounded-md bg-asher-navy-deep/90 border border-white/10 text-left overflow-hidden">
+            <div className="px-2.5 py-2 border-r border-b border-white/10 min-w-0">
               <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
                 Location
               </div>
@@ -239,20 +241,28 @@ function ProjectCaseStudyCard({
                 {project.location}
               </div>
             </div>
-            <div className="px-2.5 py-2 min-w-0">
+            <div className="px-2.5 py-2 border-b border-white/10 min-w-0">
               <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
-                Scale
+                Capacity / Spec
               </div>
               <div className="mt-0.5 text-[11px] font-semibold text-asher-gold truncate">
-                {project.scale}
+                {evalSpecs.technicalCapacity}
+              </div>
+            </div>
+            <div className="px-2.5 py-2 border-r border-white/10 min-w-0">
+              <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
+                Client Sector
+              </div>
+              <div className="mt-0.5 text-[11px] font-semibold text-slate-100 truncate">
+                {evalSpecs.authorityOrClient}
               </div>
             </div>
             <div className="px-2.5 py-2 min-w-0">
               <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
-                Sector
+                QA &amp; Safety Record
               </div>
-              <div className="mt-0.5 text-[11px] font-semibold text-slate-100 truncate">
-                {project.clientSector}
+              <div className="mt-0.5 text-[11px] font-semibold text-emerald-300 truncate">
+                {evalSpecs.completionRecord}
               </div>
             </div>
           </div>
