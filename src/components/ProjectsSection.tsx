@@ -184,42 +184,41 @@ function ProjectCaseStudyCard({
             </>
           )}
 
-          {/* Bottom bar: Verified badge (Sebeta 2) or slide dots */}
-          {(project.verifiedBadge || totalPhotos > 1) && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#091524]/95 via-[#091524]/70 to-transparent px-3 pt-5 pb-2 flex items-center justify-between gap-2">
-              {project.verifiedBadge ? (
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-wider uppercase text-asher-gold truncate">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{project.verifiedBadge}</span>
-                </span>
-              ) : (
-                <span className="text-[10.5px] font-medium text-slate-200/95 truncate">
-                  {activePhoto.caption}
-                </span>
-              )}
+          {/* Bottom bar: Photo provenance clarity (Verified Field Photo vs Representative Visual) & slide dots */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#091524]/95 via-[#091524]/75 to-transparent px-3 pt-6 pb-2 flex items-center justify-between gap-2">
+            {project.verifiedBadge ? (
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-wider uppercase text-emerald-300 truncate">
+                <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0" aria-hidden="true" />
+                <span className="truncate">{project.verifiedBadge}</span>
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] font-medium tracking-wider uppercase text-slate-300/95 truncate">
+                <Camera className="h-3 w-3 text-asher-gold/80 shrink-0" aria-hidden="true" />
+                <span className="truncate">{project.photoProvenance}</span>
+              </span>
+            )}
 
-              {totalPhotos > 1 && (
-                <div className="pointer-events-auto flex items-center gap-1 shrink-0">
-                  {project.photos.map((photo, idx) => (
-                    <button
-                      key={photo.src + idx}
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setPhotoIdx(idx);
-                      }}
-                      aria-label={`Show photo ${idx + 1}: ${photo.caption}`}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === photoIdx
-                          ? 'w-4 bg-asher-gold'
-                          : 'w-1.5 bg-white/45 hover:bg-white/80'
-                      }`}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+            {totalPhotos > 1 && (
+              <div className="pointer-events-auto flex items-center gap-1 shrink-0">
+                {project.photos.map((photo, idx) => (
+                  <button
+                    key={photo.src + idx}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPhotoIdx(idx);
+                    }}
+                    aria-label={`Show photo ${idx + 1}: ${photo.caption}`}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      idx === photoIdx
+                        ? 'w-4 bg-asher-gold'
+                        : 'w-1.5 bg-white/45 hover:bg-white/80'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Card Body */}
@@ -251,10 +250,10 @@ function ProjectCaseStudyCard({
             </div>
             <div className="px-2.5 py-2 border-r border-white/10 min-w-0">
               <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
-                Client Sector
+                Delivery Role
               </div>
               <div className="mt-0.5 text-[11px] font-semibold text-slate-100 leading-snug break-words">
-                {evalSpecs.authorityOrClient}
+                {evalSpecs.executionRole}
               </div>
             </div>
             <div className="px-2.5 py-2 min-w-0">
@@ -601,13 +600,13 @@ export function ProjectsSection({
                   sectors: PROJECT_SECTORS.filter((s) => s.id === 'all'),
                 },
                 {
-                  groupLabel: 'Construction Works',
+                  groupLabel: 'Division 1 · Construction Works (3)',
                   sectors: PROJECT_SECTORS.filter((s) =>
                     constructionSectorIds.includes(s.id)
                   ),
                 },
                 {
-                  groupLabel: 'Electromechanical Works',
+                  groupLabel: 'Division 2 · Electromechanical Works (6)',
                   sectors: PROJECT_SECTORS.filter(
                     (s) => s.id !== 'all' && !constructionSectorIds.includes(s.id)
                   ),

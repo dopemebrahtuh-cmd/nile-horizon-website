@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
+  Camera,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -51,7 +52,7 @@ const FLAGSHIP_SPECS: readonly FlagshipSpec[] = [
   {
     id: 'lattice-telecom-tower',
     category: 'telecom-mep',
-    discipline: 'Distribution & MV/HV Power Works',
+    discipline: 'Telecom Infrastructure & Tower Works',
   },
   {
     id: 'lv-distribution-board',
@@ -325,6 +326,19 @@ export function FlagshipCaseStudiesSection({
                       <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                       <span>{project.statusLabel}</span>
                     </span>
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#091524]/95 via-[#091524]/70 to-transparent px-3 pt-5 pb-2 flex items-center gap-2">
+                      {project.verifiedBadge ? (
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] font-bold tracking-wider uppercase text-emerald-300 truncate">
+                          <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0" aria-hidden="true" />
+                          <span className="truncate">{project.verifiedBadge}</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-medium tracking-wider uppercase text-slate-300/95 truncate">
+                          <Camera className="h-3 w-3 text-asher-gold/80 shrink-0" aria-hidden="true" />
+                          <span className="truncate">{project.photoProvenance}</span>
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <div className="p-5 flex flex-col flex-1">
@@ -354,10 +368,10 @@ export function FlagshipCaseStudiesSection({
                       </div>
                       <div className="px-2.5 py-2 border-r border-white/10 min-w-0">
                         <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
-                          Standards
+                          Delivery Role
                         </div>
                         <div className="mt-0.5 text-[11px] font-semibold text-slate-100 leading-snug break-words">
-                          {specs.standardsCompliance}
+                          {specs.executionRole}
                         </div>
                       </div>
                       <div className="px-2.5 py-2 min-w-0">

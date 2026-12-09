@@ -7,59 +7,87 @@ interface CareersSectionProps {
 
 const JOB_DEPARTMENTS = [
   {
-    id: 'civil-site-engineer',
-    department: 'Construction Works',
-    title: 'Site & Civil Engineers',
-    location: 'Sheger City / Regional Sites, Ethiopia',
-    type: 'Full-Time · Project-Based',
-    summary:
-      'Lead structural concrete, commercial building, road, bridge, and steelwork execution with strict adherence to technical drawings and schedule.',
-    requirements: [
-      'B.Sc. in Civil Engineering or Construction Technology & Management',
-      'Hands-on field supervision experience on building, road, or civil sites',
-      'Strong AutoCAD, quantity surveying, and site HSE documentation skills',
-    ],
-  },
-  {
-    id: 'electrical-hv-engineer',
-    department: 'Electromechanical Works',
-    title: 'Electrical & HV Project Engineers',
+    id: 'critical-power-telecom-electrical',
+    department: 'CRITICAL POWER & GRID',
+    title: 'Critical Power & Telecom Electrical Engineers',
     location: 'Addis Ababa / National Corridors',
     type: 'Full-Time · Project-Based',
     summary:
-      'Execute distribution networks, MV/HV power corridors, substations, transformer installation, testing, and commissioning across utility sites.',
+      'Engineer and commission MV/LV substations, automatic transfer switches (ATS), earthing grids, standby generators, and telecom hybrid solar/Lithium BESS & rectifier power systems.',
     requirements: [
       'B.Sc. in Electrical Power Engineering or Electromechanical Engineering',
-      'Experience with MV/HV lines, switchgear, protection relays, or substations',
-      'Commitment to lockout/tagout and arc-flash safety procedures',
+      'Hands-on MV/LV substation, ATS, rectifier, Lithium BESS, and earthing experience',
+      'Strict adherence to Lockout/Tagout (LOTO) and arc-flash safety procedures',
     ],
   },
   {
-    id: 'mechanical-hvac-tech',
-    department: 'Electromechanical Works',
-    title: 'Mechanical, HVAC & Automation Technicians',
+    id: 'civil-telecom-infrastructure',
+    department: 'CIVIL & PASSIVE INFRASTRUCTURE',
+    title: 'Civil & Telecom Infrastructure Engineers',
+    location: 'Sheger City / Regional Telecom Rings',
+    type: 'Full-Time · Project-Based',
+    summary:
+      'Deliver greenfield telecom tower foundations, rooftop steel reinforcement, technical equipment shelters, site access grading, and fibre-optic trenching & HDPE ducting.',
+    requirements: [
+      'B.Sc. in Civil Engineering or Construction Technology & Management',
+      'Field supervision experience across tower pads, shelters, fibre ducting & RC structures',
+      'Strong AutoCAD, bar bending verification, quantity surveying, and site HSE control',
+    ],
+  },
+  {
+    id: 'certified-tower-riggers',
+    department: 'TELECOM ROLLOUT & RIGGING',
+    title: 'Certified Tower Riggers & Working-at-Height Technicians',
+    location: 'Addis Ababa / Regional Roll-Out Sites',
+    type: 'Full-Time · Certified Crew',
+    summary:
+      'Execute galvanised lattice & guyed mast assembly, sector/microwave dish mounting, feeder routing, and RF passive handover under zero-tolerance climbing safety rules.',
+    requirements: [
+      'Valid Working-at-Height & Tower Rescue Training certification (mandatory)',
+      'Proven experience in lattice/guyed mast erection, dish alignment & torque logs',
+      'Double-lanyard fall-arrest, gin-pole rigging, and rescue kit inspection competence',
+    ],
+  },
+  {
+    id: 'precision-cooling-hvac-bms',
+    department: 'THERMAL & BUILDING SYSTEMS',
+    title: 'Precision Cooling, HVAC & BMS Technicians',
     location: 'Addis Ababa / Sheger City',
     type: 'Full-Time · Contract',
     summary:
-      'Install, wire, maintain, and troubleshoot commercial HVAC chillers, control panels, SCADA/PLC systems, and solar grid-tie equipment.',
+      'Install and maintain data centre precision cooling (CRAC/CRAH), telecom shelter thermal units, chilled-water plants, and SCADA/PLC & ATS/BMS remote telemetry.',
     requirements: [
-      'Diploma / TVET Level IV+ in Mechanical, Electrical, or Industrial Automation',
-      'Proven field experience in plant installation, testing, and maintenance',
-      'Ability to read electrical/mechanical schematics and follow HSE rules',
+      'Diploma / TVET Level IV+ in Refrigeration, HVAC, or Industrial Automation',
+      'Field experience in server room precision cooling, chillers, and BMS/SCADA telemetry',
+      'Proficiency in refrigerant recovery, airflow balancing, and control wiring schematics',
     ],
   },
   {
-    id: 'hse-officer',
-    department: 'Safety & Quality',
-    title: 'HSE & Quality Assurance Officers',
+    id: 'hse-wah-qaqc-officer',
+    department: 'HSE & QUALITY ASSURANCE',
+    title: 'HSE, Working-at-Height & QA/QC Officers',
     location: 'Nationwide Field Projects',
     type: 'Full-Time',
     summary:
-      'Champion our zero-injury HSE programme, conduct daily pre-task hazard analyses (PTHA), harness inspections, and ISO-aligned quality audits.',
+      'Enforce telecom and EPC site safety, Permit-to-Work (PTW) governance, Working-at-Height rescue readiness, arc-flash compliance, and ISO 9001/45001 aligned quality audits.',
     requirements: [
-      'Degree or certified qualification in Occupational Health & Safety / Engineering',
-      'Familiarity with ISO 9001 & ISO 45001 construction safety frameworks',
-      'Strong leadership and stop-work authority communication skills',
+      'Degree or accredited certification in Occupational Health & Safety / Engineering',
+      'Working-at-Height audit, PTW system, PTHA, and arc-flash inspection experience',
+      'ISO 9001 & ISO 45001 framework auditing and non-negotiable stop-work leadership',
+    ],
+  },
+  {
+    id: 'project-controls-tender-engineer',
+    department: 'PROJECT CONTROLS & TENDERING',
+    title: 'Project Controls, QA/QC & Tender Engineers',
+    location: 'Sheger City HQ / Addis Ababa',
+    type: 'Full-Time',
+    summary:
+      'Lead enterprise BOQ take-offs, commercial bid pricing, baseline schedule tracking, RFI logs, and auditable handover dossiers to keep utility and telecom contracts on track.',
+    requirements: [
+      'B.Sc. in Civil, Electrical, or Construction Management with tendering background',
+      'Strong MS Project / Primavera P6 scheduling, BOQ estimation & FIDIC contract skills',
+      'Experience compiling ISO-aligned QA/QC hold-point logs and client handover packs',
     ],
   },
 ] as const;
@@ -90,9 +118,9 @@ export function CareersSection({ onApplyRole }: CareersSectionProps) {
           </h2>
           <div className="mt-4 h-[3px] w-24 bg-asher-gold" aria-hidden="true" />
           <p className="mt-5 text-base text-slate-200 leading-relaxed max-w-[64ch]">
-            We continuously welcome applications from qualified civil engineers, electrical &amp;
-            mechanical engineers, certified technicians, foremen, and HSE professionals for active
-            and upcoming Grade 5 EPC projects across Ethiopia.
+            We continuously welcome applications from telecom civil &amp; critical power engineers,
+            certified tower riggers, precision cooling specialists, project controls &amp; tender
+            engineers, and Working-at-Height HSE officers for active Grade 5 EPC programmes.
           </p>
         </div>
 
@@ -143,7 +171,7 @@ export function CareersSection({ onApplyRole }: CareersSectionProps) {
 
               <div className="mt-6 pt-4 border-t border-white/10 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end gap-2.5">
                 <a
-                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+                  href={`mailto:${COMPANY_INFO.careersEmail}?subject=${encodeURIComponent(
                     `Job Application — ${role.title}`
                   )}`}
                   className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-bold tracking-wide uppercase text-asher-gold border border-asher-gold/55 hover:bg-asher-gold/12 rounded-md transition-colors whitespace-nowrap"
@@ -181,13 +209,13 @@ export function CareersSection({ onApplyRole }: CareersSectionProps) {
               </p>
               <div className="mt-3">
                 <a
-                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+                  href={`mailto:${COMPANY_INFO.careersEmail}?subject=${encodeURIComponent(
                     'General Job Application — Nile Horizon'
                   )}`}
                   className="inline-flex items-center gap-1.5 sm:gap-2 max-w-full px-2.5 sm:px-3.5 py-2 rounded-md bg-asher-navy-deep border border-asher-gold/40 text-asher-gold hover:text-white hover:border-asher-gold transition-colors text-[10.5px] min-[380px]:text-[11.5px] sm:text-sm font-semibold whitespace-nowrap"
                 >
                   <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{COMPANY_INFO.email}</span>
+                  <span>{COMPANY_INFO.careersEmail}</span>
                 </a>
               </div>
             </div>

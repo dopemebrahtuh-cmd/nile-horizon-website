@@ -11,10 +11,10 @@ interface CapabilitiesSectionProps {
 }
 
 const FILTER_TABS: { id: CapabilityFilter; label: string }[] = [
-  { id: 'all', label: 'All Services' },
-  { id: 'power', label: 'HV & Substations' },
-  { id: 'clean', label: 'Clean Energy & EV' },
-  { id: 'systems', label: 'Automation & HVAC' },
+  { id: 'all', label: 'All 9 Disciplines' },
+  { id: 'construction', label: 'Construction Works (3)' },
+  { id: 'power', label: 'Power & Solar BESS (3)' },
+  { id: 'systems', label: 'Automation, Cooling & EV (3)' },
 ];
 
 const VERIFIED_CREDENTIALS = [
@@ -38,9 +38,9 @@ const VERIFIED_CREDENTIALS = [
   },
   {
     icon: Zap,
-    label: 'UTILITY SCOPE',
-    value: 'MV/HV Power Works',
-    detail: 'Power Line & Substation Works (incl. Sebeta 2)',
+    label: 'TELECOM & UTILITY SCOPE',
+    value: 'Civil, Telecom & Power',
+    detail: 'Tower Civil & Hybrid Power, Substations (incl. Sebeta 2) & Distribution',
   },
 ] as const;
 

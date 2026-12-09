@@ -125,7 +125,7 @@ function generateSupportReply(rawInput: string): {
     )
   ) {
     return {
-      text: 'Our Electromechanical Works division covers:\n• Distribution & MV/HV Power Works\n• Power Line & Substation Civil / EM Works\n• Solar & Renewable Energy Grid Tie\n• Street Lighting & Distribution\n• Automation, Low-Current & SCADA\n• EV Charging & Commercial HVAC Plant',
+      text: 'Our Electromechanical Works division covers:\n• Grid Connections & HV/MV Lines\n• Substations & Critical Power Systems (incl. Sebeta 2)\n• Telecom Hybrid Solar & BESS\n• SCADA, Switchgear & Site Telemetry\n• Data Centre Cooling & Industrial HVAC\n• DC Fast-Charging & Fleet Energy Hubs',
       actions: [
         { label: 'Explore Capabilities', type: 'navigate', value: 'capabilities' },
         { label: 'Request a Quote', type: 'quote', value: 'tenders' },
@@ -135,7 +135,7 @@ function generateSupportReply(rawInput: string): {
 
   if (/(project|portfolio|work|experience|delivered|past|sebeta|400kv|client)/.test(q)) {
     return {
-      text: 'We have delivered numerous projects across all construction and electromechanical categories — starting with Construction & Steelwork, Road & Civil Works, and Telecom Towers, followed by HV Transmission, Substations (including Sebeta 2), Automation, Renewable Energy, HVAC, and EV Charging.',
+      text: 'We deliver projects across all 9 Construction & Electromechanical disciplines — Commercial & Technical Facilities, Site Access & Civil Works, Telecom Towers & Passive Infrastructure, Grid Connections & HV/MV Lines, Substations & Critical Power Systems (including Sebeta 2), SCADA & Telemetry, Telecom Hybrid Solar & BESS, Data Centre Cooling & HVAC, and DC Fast-Charging Hubs.',
       actions: [{ label: 'View Our Projects', type: 'navigate', value: 'projects' }],
     };
   }

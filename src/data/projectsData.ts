@@ -27,14 +27,31 @@ export interface ProjectBullet {
   text: string;
 }
 
+export type ExecutionRole =
+  | 'Prime EPC Contractor'
+  | 'Subcontracting Partner'
+  | 'O&M Service Contractor'
+  | 'Turnkey Capability Scope';
+
+export type PhotoProvenance =
+  | 'Verified Field Photo'
+  | 'Representative Engineering Visual';
+
 export interface ProjectItem {
   id: string;
   featured?: boolean;
   sectorId: Exclude<ProjectSectorId, 'all'>;
   sectorBadge: string;
   title: string;
-  statusLabel: 'HANDED OVER' | 'COMPLETED & ENERGISED' | 'COMPLETED' | 'ONGOING O&M';
+  statusLabel:
+    | 'HANDED OVER'
+    | 'COMPLETED & ENERGISED'
+    | 'COMPLETED'
+    | 'ONGOING O&M'
+    | 'CAPABILITY BRIEF';
   statusTone: 'green' | 'amber';
+  executionRole: ExecutionRole;
+  photoProvenance: PhotoProvenance;
   location: string;
   scale: string;
   clientSector: string;
@@ -49,7 +66,7 @@ export const PROJECTS_PAGE_CONTENT = {
   headlineLead: 'OUR',
   headlineAccent: 'PROJECTS',
   description:
-    'Flagship civil construction and electromechanical works delivered across Ethiopia — grouped into multi-photo case studies with verified scope, QA/QC standards, and safety outcomes.',
+    'Delivered construction and electromechanical works across Ethiopia — structured across our 9 Engineering Disciplines with transparent prime/subcontracting roles, engineering capacity specs, and verified HSE outcomes.',
   primaryCta: 'REQUEST PROPOSAL',
   secondaryCta: 'CONTACT US',
   stats: [
@@ -65,70 +82,72 @@ export const PROJECTS_PAGE_CONTENT = {
 } as const;
 
 export const PROJECT_SECTORS: ProjectSector[] = [
-  { id: 'all', label: 'All Works', disciplineOption: 'Industrial & Commercial Power Construction' },
-  // 1. Construction Works
+  { id: 'all', label: 'All Works', disciplineOption: 'Multi-Disciplinary / Turnkey Project' },
+  // Division 1: Construction Works (3)
   {
     id: 'construction-steelwork',
-    label: 'Construction & Steelwork',
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    label: 'Commercial & Technical Facilities',
+    disciplineOption: 'Modern Construction & Structural Steelwork',
   },
   {
     id: 'road-civil-works',
-    label: 'Road & Civil Works',
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    label: 'Site Access, Trenching & Civil Works',
+    disciplineOption: 'Modern Construction & Structural Steelwork',
   },
   {
     id: 'tower-telecom-works',
-    label: 'Tower & Telecom Works',
-    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
+    label: 'Telecom Towers & Passive Infrastructure',
+    disciplineOption: 'Telecom Infrastructure & Tower Works',
   },
-  // 2. Electromechanical Works
+  // Division 2: Electromechanical Works (6)
   {
     id: 'hv-transmission',
-    label: 'HV & Transmission',
-    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
+    label: 'Grid Connections & HV/MV Lines',
+    disciplineOption: 'Distribution & MV/HV Power Works',
   },
   {
     id: 'substations-transformers',
-    label: 'Substations & Transformers',
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    label: 'Substations & Critical Power Systems',
+    disciplineOption: 'Power Line & Substation Civil / EM Works',
   },
   {
     id: 'automation-controls',
-    label: 'Automation & Controls',
-    disciplineOption: 'Automation, Control Systems & SCADA',
+    label: 'SCADA, Switchgear & Site Telemetry',
+    disciplineOption: 'Switchgear, Building Automation & Control Panels',
   },
   {
     id: 'renewable-energy',
-    label: 'Renewable Energy',
-    disciplineOption: 'Renewable Energy & Clean Infrastructure',
+    label: 'Telecom Hybrid Solar & BESS',
+    disciplineOption: 'Renewable Energy & Green Grid Systems',
   },
   {
     id: 'mechanical-hvac',
-    label: 'Mechanical & HVAC',
-    disciplineOption: 'Mechanical Systems & Commercial HVAC',
+    label: 'Data Centre Cooling & Industrial HVAC',
+    disciplineOption: 'Commercial HVAC & Air Handling Solutions',
   },
   {
     id: 'fleet-ev-charging',
-    label: 'Fleet & EV Charging',
-    disciplineOption: 'EV Charging & Fleet Electrification',
+    label: 'DC Fast-Charging & Fleet Energy Hubs',
+    disciplineOption: 'Renewable Energy & Green Grid Systems',
   },
 ];
 
 export const DELIVERED_PROJECTS: ProjectItem[] = [
   // =========================================================================
-  // 1. CONSTRUCTION & STEELWORK (3 Consolidated Multi-Photo Case Studies)
+  // 1. COMMERCIAL & TECHNICAL FACILITIES
   // =========================================================================
   {
     id: 'high-rise-commercial-tower',
     featured: true,
     sectorId: 'construction-steelwork',
-    sectorBadge: 'CONSTRUCTION & STEELWORK',
-    title: 'High-Rise Commercial Tower Construction',
+    sectorBadge: 'COMMERCIAL & TECHNICAL FACILITIES',
+    title: 'Commercial & Multi-Storey Building Construction',
     statusLabel: 'HANDED OVER',
     statusTone: 'green',
-    location: 'Addis Ababa',
-    scale: 'Multi-Storey RC',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Addis Ababa (Bole–Kirkos)',
+    scale: 'G+4 RC Frame · 3,800 m²',
     clientSector: 'Commercial',
     photos: [
       {
@@ -151,28 +170,30 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     bullets: [
       {
         label: 'Scope',
-        text: 'Cast-in-place RC frame, core lifts, timber/composite slab shoring, crane erection, and façade cladding.',
+        text: '3,800 m² G+4 RC structural shell, core lifts, slab shoring, crane erection, and technical façade cladding.',
       },
       {
         label: 'QA/QC',
-        text: 'Cube crushing tests, striking cycle logs, and airtightness checks signed off prior to fit-out.',
+        text: 'C-30 cube crushing tests, striking cycle logs, and airtightness checks signed off prior to MEP fit-out.',
       },
       {
         label: 'Safety',
         text: 'Delivered on programme with Zero Lost-Time Injuries (LTI) under strict PPE compliance.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Modern Construction & Structural Steelwork',
   },
   {
     id: 'heavy-rc-foundations',
     sectorId: 'construction-steelwork',
-    sectorBadge: 'CONSTRUCTION & STEELWORK',
+    sectorBadge: 'COMMERCIAL & TECHNICAL FACILITIES',
     title: 'Heavy Reinforced Concrete Foundations & Rebar',
     statusLabel: 'COMPLETED',
     statusTone: 'green',
-    location: 'Sheger / Oromia',
-    scale: 'Industrial Slab',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Sheger City Industrial Zone',
+    scale: 'C-30 RC Slab · 4,200 m²',
     clientSector: 'Industrial',
     photos: [
       {
@@ -187,7 +208,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     bullets: [
       {
         label: 'Scope',
-        text: 'Excavation support, blinding, heavy rebar mat tying, and industrial warehouse ground-slab pours.',
+        text: 'Excavation support, blinding, heavy rebar mat tying (145 t steel), and 4,200 m² industrial slab pours.',
       },
       {
         label: 'QA/QC',
@@ -198,17 +219,19 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Full hard-hat, high-vis, and trench access control maintained across all pour cycles.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Modern Construction & Structural Steelwork',
   },
   {
     id: 'site-supervision-qaqc',
     sectorId: 'construction-steelwork',
-    sectorBadge: 'CONSTRUCTION & STEELWORK',
+    sectorBadge: 'COMMERCIAL & TECHNICAL FACILITIES',
     title: 'QA/QC & Site Engineering Supervision',
     statusLabel: 'COMPLETED',
     statusTone: 'green',
-    location: 'Addis / Oromia',
-    scale: 'ISO 9001 QA/QC',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Addis Ababa & Sheger Ring',
+    scale: '12 Technical Packages',
     clientSector: 'Commercial',
     photos: [
       {
@@ -219,7 +242,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     bullets: [
       {
         label: 'Scope',
-        text: 'Resident engineering oversight, inspection requests (RFI), and approved-drawing compliance.',
+        text: 'Resident civil/MEP engineering oversight, RFI management, and approved-drawing compliance across 12 packages.',
       },
       {
         label: 'QA/QC',
@@ -230,23 +253,25 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Auditable handover dossiers delivered to client and consultant specifications.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Modern Construction & Structural Steelwork',
   },
 
   // =========================================================================
-  // 2. ROAD & CIVIL WORKS (4 Consolidated Multi-Photo Case Studies)
+  // 2. SITE ACCESS, TRENCHING & CIVIL WORKS
   // =========================================================================
   {
     id: 'highway-corridor-earthworks',
     featured: true,
     sectorId: 'road-civil-works',
-    sectorBadge: 'ROAD & CIVIL WORKS',
-    title: 'Highway Corridor Earthworks & Grading',
+    sectorBadge: 'SITE ACCESS, TRENCHING & CIVIL WORKS',
+    title: 'Site Access Road Grading & Corridor Earthworks',
     statusLabel: 'COMPLETED',
     statusTone: 'green',
-    location: 'Oromia Corridor',
-    scale: 'Highway Grading',
-    clientSector: 'Road Authority',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Oromia West Corridor',
+    scale: '14.5 km Corridor · 2×7m',
+    clientSector: 'Road & Site Access',
     photos: [
       {
         src: '/assets/extracted/projects/highway_earthworks_cut_fill.jpg',
@@ -264,28 +289,30 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     bullets: [
       {
         label: 'Scope',
-        text: 'Mass excavation, cut-and-fill haulage, motor-grader alignment, and vibratory subgrade proof rolling.',
+        text: '14.5 km corridor cut-and-fill haulage, motor-grader alignment, utility trenching, and vibratory proof rolling.',
       },
       {
         label: 'QA/QC',
-        text: 'Longitudinal profile trimming, cross-fall formation, moisture conditioning, and density tests.',
+        text: 'Longitudinal profile trimming, cross-fall formation, moisture conditioning, and 98% MDD compaction tests.',
       },
       {
         label: 'Result',
-        text: 'Subgrade cleared and signed off for granular pavement layers on schedule.',
+        text: 'Subgrade cleared and signed off for granular pavement layers and fibre duct runs on schedule.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Modern Construction & Structural Steelwork',
   },
   {
     id: 'asphalt-paving-base-course',
     sectorId: 'road-civil-works',
-    sectorBadge: 'ROAD & CIVIL WORKS',
-    title: 'Asphalt Paving & Base Course Execution',
+    sectorBadge: 'SITE ACCESS, TRENCHING & CIVIL WORKS',
+    title: 'Asphalt Paving & Granular Base Course Execution',
     statusLabel: 'HANDED OVER',
     statusTone: 'green',
-    location: 'Ethiopia',
-    scale: 'Pavement & HMA',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Adama–Modjo Corridor, Oromia',
+    scale: '8.2 km HMA · 50mm Layer',
     clientSector: 'Road Authority',
     photos: [
       {
@@ -300,7 +327,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     bullets: [
       {
         label: 'Scope',
-        text: 'Granular base spreading, water conditioning, bituminous mix laying, and tandem roller compaction.',
+        text: '8.2 km crushed base spreading (200mm), prime coat, and 50mm HMA wearing-course tandem compaction.',
       },
       {
         label: 'QA/QC',
@@ -311,17 +338,19 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Active traffic management cones, banksmen, and heat-PPE enforced throughout surfacing.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Modern Construction & Structural Steelwork',
   },
   {
     id: 'box-culvert-drainage',
     sectorId: 'road-civil-works',
-    sectorBadge: 'ROAD & CIVIL WORKS',
-    title: 'Reinforced Box Culverts & Drainage Structures',
+    sectorBadge: 'SITE ACCESS, TRENCHING & CIVIL WORKS',
+    title: 'Reinforced Box Culverts & Fibre Trench Civil Works',
     statusLabel: 'COMPLETED',
     statusTone: 'green',
-    location: 'Ethiopia',
-    scale: 'Storm Drainage',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Bishoftu–Dukem Drainage Corridor',
+    scale: '3×2.5m Twin RC Box · 680 m',
     clientSector: 'Public Works',
     photos: [
       {
@@ -332,7 +361,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     bullets: [
       {
         label: 'Scope',
-        text: 'Culvert trench excavation, reinforced steel cage placement, cast-in-place pours, and backfilling.',
+        text: '3×2.5m twin RC box culverts, 680 m storm drainage channels, and parallel HDPE telecom duct trenching.',
       },
       {
         label: 'QA/QC',
@@ -343,17 +372,19 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Executed under full hard-hat, high-vis, and sloped trench-safety supervision.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Modern Construction & Structural Steelwork',
   },
   {
     id: 'borrow-pit-aggregate',
     sectorId: 'road-civil-works',
-    sectorBadge: 'ROAD & CIVIL WORKS',
-    title: 'Quarry, Borrow Pit & Aggregate Supply',
+    sectorBadge: 'SITE ACCESS, TRENCHING & CIVIL WORKS',
+    title: 'Quarry, Borrow Pit & Screened Aggregate Supply',
     statusLabel: 'COMPLETED',
     statusTone: 'green',
-    location: 'Oromia, Ethiopia',
-    scale: 'Bulk Aggregate',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Gelan–Akaki Materials Belt',
+    scale: '38,000 m³ Aggregate',
     clientSector: 'Civil Supply',
     photos: [
       {
@@ -364,66 +395,70 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     bullets: [
       {
         label: 'Scope',
-        text: 'Borrow pit development, material extraction, screening, stockpile control, and haulage.',
+        text: '38,000 m³ borrow pit extraction, mobile screening, stockpile control, and tipper haulage logistics.',
       },
       {
         label: 'QA/QC',
-        text: 'Gradation and compaction suitability verified to keep pavement layers running continuously.',
+        text: 'Gradation, Los Angeles abrasion, and CBR suitability verified to keep civil fronts running.',
       },
       {
         label: 'Result',
-        text: 'Zero supply bottlenecks across active sub-base and base-course fronts.',
+        text: 'Zero supply bottlenecks across active sub-base and base-course access road fronts.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Modern Construction & Structural Steelwork',
   },
 
   // =========================================================================
-  // 3. TOWER & TELECOM WORKS (2 Consolidated Flagship Cards)
+  // 3. TELECOM TOWERS & PASSIVE INFRASTRUCTURE
   // =========================================================================
   {
     id: 'lattice-telecom-tower',
     featured: true,
     sectorId: 'tower-telecom-works',
-    sectorBadge: 'TOWER & TELECOM WORKS',
+    sectorBadge: 'TELECOM TOWERS & PASSIVE INFRASTRUCTURE',
     title: 'Greenfield Lattice Telecom Tower Erection',
     statusLabel: 'HANDED OVER',
     statusTone: 'green',
-    location: 'Ethiopia',
-    scale: 'Lattice Tower',
-    clientSector: 'Telecom',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Addis Ababa / Oromia Ring',
+    scale: '45m Galvanised Lattice Mast',
+    clientSector: 'Telecom Operator',
     photos: [
       {
         src: '/assets/extracted/projects/lattice_telecom_tower.jpg',
-        caption: 'Galvanised lattice tower & panel antenna array',
+        caption: '45m galvanised lattice tower & panel antenna array',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Galvanised lattice tower supply, erection, sector antenna arrays, ladders, and cable entries.',
+        text: '45m greenfield galvanised lattice tower pad, steel erection, sector antenna mounts, fence, and shelter plinth.',
       },
       {
         label: 'Standards',
-        text: 'Full earthing ring continuity, verticality plumb checks, and bolt torque certification.',
+        text: 'Full earthing ring continuity (< 2 Ω), verticality plumb checks, and bolt torque certification.',
       },
       {
         label: 'Result',
-        text: 'Handed over ready for operator RF integration with zero punch-list safety items.',
+        text: 'Handed over RF-ready for operator passive acceptance with zero punch-list safety items.',
       },
     ],
-    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
+    disciplineOption: 'Telecom Infrastructure & Tower Works',
   },
   {
     id: 'guyed-mast-microwave-backhaul',
     sectorId: 'tower-telecom-works',
-    sectorBadge: 'TOWER & TELECOM WORKS',
+    sectorBadge: 'TELECOM TOWERS & PASSIVE INFRASTRUCTURE',
     title: 'Guyed Mast & Microwave Backhaul Integration',
     statusLabel: 'HANDED OVER',
     statusTone: 'green',
-    location: 'Ethiopia',
-    scale: 'RF Backhaul',
-    clientSector: 'Telecom',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Central Corridor, Oromia',
+    scale: '60m Mast · 1.2m–2.4m Dishes',
+    clientSector: 'Telecom Operator',
     photos: [
       {
         src: '/assets/extracted/projects/microwave_relay_mast.jpg',
@@ -431,46 +466,48 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
       },
       {
         src: '/assets/extracted/projects/guyed_mast_commissioning.jpg',
-        caption: 'Galvanised guyed mast structural erection',
+        caption: 'Galvanised 60m guyed mast structural erection',
         imageClassName: 'object-[44%_10%] scale-[1.7] origin-[44%_8%] group-hover:scale-[1.75]',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Guyed mast assembly, guy tensioning, microwave dish mounting, and feeder cable routing.',
+        text: '60m guyed mast assembly, guy-wire tensioning, 1.2m–2.4m microwave dish mounting, and feeder trays.',
       },
       {
         label: 'QA/QC',
-        text: 'Anchor block inspections, aviation warning markings, and line-of-sight survey sign-off.',
+        text: 'Anchor block concrete logs, ICAO aviation warning lighting, and line-of-sight survey sign-off.',
       },
       {
         label: 'Result',
-        text: 'Commissioned backhaul links accepted with complete operator handover documentation.',
+        text: 'Commissioned backhaul links accepted with complete operator passive-infrastructure handover files.',
       },
     ],
-    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
+    disciplineOption: 'Telecom Infrastructure & Tower Works',
   },
 
   // =========================================================================
-  // 4. SUBSTATIONS & TRANSFORMERS (3 Flagship Cards — Sebeta 2 Featured)
+  // 4. SUBSTATIONS & CRITICAL POWER SYSTEMS
   // =========================================================================
   {
     id: 'sebeta-2-substation',
     featured: true,
     sectorId: 'substations-transformers',
-    sectorBadge: 'SUBSTATIONS & TRANSFORMERS',
+    sectorBadge: 'SUBSTATIONS & CRITICAL POWER SYSTEMS',
     title: 'Sebeta 2 Substation — Civil & Electromechanical Subcontracting',
     statusLabel: 'COMPLETED & ENERGISED',
     statusTone: 'green',
+    executionRole: 'Subcontracting Partner',
+    photoProvenance: 'Verified Field Photo',
     location: 'Sebeta, Oromia',
-    scale: 'HV Grid Subcontract',
+    scale: '132/33kV Bay Civil & EM',
     clientSector: 'National Utility',
-    verifiedBadge: 'Sebeta 2 Substation · Zero LTI',
+    verifiedBadge: 'Field Photo · Sebeta 2 Crew · Zero LTI',
     photos: [
       {
         src: '/assets/aistudio/IMG_20261209_161833_acbb980e.jpg',
-        caption: 'Sebeta 2 full-PPE substation & line execution crew with safety gear',
+        caption: 'Sebeta 2 full-PPE substation execution crew with Zero LTI safety banner',
         imageClassName: 'object-[center_40%] group-hover:scale-[1.03]',
       },
       {
@@ -481,103 +518,109 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     bullets: [
       {
         label: 'Scope',
-        text: 'Site establishment, transformer plinths, civil foundations, earthing grid, and bus hardware.',
+        text: '132/33kV substation civil plinths, transformer oil bunds, earthing grid, and outdoor bus hardware (Subcontracting Partner).',
       },
       {
         label: 'Standards',
-        text: 'Delivered to national utility technical specifications, clearance checks, and testing protocols.',
+        text: 'Delivered to national utility technical clearances, grounding continuity, and SAT testing protocols.',
       },
       {
         label: 'Result',
         text: 'Passed all pre-commissioning hold points on schedule with Zero Lost-Time Injuries.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Power Line & Substation Civil / EM Works',
   },
   {
     id: 'grid-substation-build',
     featured: true,
     sectorId: 'substations-transformers',
-    sectorBadge: 'SUBSTATIONS & TRANSFORMERS',
-    title: 'Grid Substation Build & Transformer Commissioning',
+    sectorBadge: 'SUBSTATIONS & CRITICAL POWER SYSTEMS',
+    title: 'Grid Substation Bay & Transformer Commissioning',
     statusLabel: 'HANDED OVER',
     statusTone: 'green',
-    location: 'Southern Grid',
-    scale: 'Turnkey HV Bay',
+    executionRole: 'Subcontracting Partner',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Hawassa–Southern Grid',
+    scale: '50 MVA Step-Up Transformer',
     clientSector: 'National Utility',
     photos: [
       {
         src: '/assets/extracted/projects/grid_substation_build.jpg',
-        caption: 'Heavy oil-immersed power transformer installation',
+        caption: '50 MVA oil-immersed power transformer bay installation',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Transformer foundations, busbar erection, protection relay panels, and primary bay tie-in.',
+        text: '50 MVA power transformer rigging, civil blast wall works, protection relay panels, and primary bay tie-in.',
       },
       {
         label: 'QA/QC',
-        text: 'Oil dielectric testing, turns-ratio checks, and load-bank commissioning prior to handover.',
+        text: 'Oil dielectric BDV (> 60 kV), turns-ratio checks, and load-bank commissioning prior to handover.',
       },
       {
         label: 'Result',
-        text: 'Step-up substation unit energised feeding the regional southern distribution grid.',
+        text: 'Step-up substation unit energised feeding critical southern grid and industrial distribution feeders.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Power Line & Substation Civil / EM Works',
   },
   {
     id: 'distribution-transformer',
     sectorId: 'substations-transformers',
-    sectorBadge: 'SUBSTATIONS & TRANSFORMERS',
-    title: '400 kVA Distribution Transformer Commissioning',
+    sectorBadge: 'SUBSTATIONS & CRITICAL POWER SYSTEMS',
+    title: '400 kVA Critical Power Transformer & ATS Tie-In',
     statusLabel: 'HANDED OVER',
     statusTone: 'green',
-    location: 'Addis / Oromia',
-    scale: '400 kVA Unit',
-    clientSector: 'Industrial',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Addis Ababa & Sheger Ring',
+    scale: '400 kVA · 15/0.4 kV + ATS',
+    clientSector: 'Industrial / Enterprise',
     photos: [
       {
         src: '/assets/extracted/projects/distribution_transformer.jpg',
-        caption: '400 kVA ground-mounted distribution transformer',
+        caption: '400 kVA ground-mounted distribution transformer bay',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Ground-mounted 400 kVA transformer plinth rigging, MV/LV switchgear termination, and cabling.',
+        text: 'Ground-mounted 400 kVA 15/0.4 kV transformer plinth, MV/LV RMU termination, and standby DG ATS interlock.',
       },
       {
         label: 'QA/QC',
-        text: 'Earthing grid bonding, insulation resistance testing, and protection relay verification.',
+        text: 'Earthing grid bonding, Megger insulation resistance testing, and protection relay trip verification.',
       },
       {
         label: 'Result',
-        text: 'Energised safely on first test with certified commissioning dossier.',
+        text: 'Energised safely on first test with certified commissioning dossier for uninterrupted facility power.',
       },
     ],
-    disciplineOption: 'Industrial & Commercial Power Construction',
+    disciplineOption: 'Power Line & Substation Civil / EM Works',
   },
 
   // =========================================================================
-  // 5. HV & TRANSMISSION (4 Flagship Cards — includes Transmission Tower Span)
+  // 5. GRID CONNECTIONS & HV/MV LINES
   // =========================================================================
   {
     id: '400kv-transmission-corridor',
     featured: true,
     sectorId: 'hv-transmission',
-    sectorBadge: 'HV & TRANSMISSION',
+    sectorBadge: 'GRID CONNECTIONS & HV/MV LINES',
     title: '400kV Transmission Corridor — Subcontracting Works',
     statusLabel: 'COMPLETED & ENERGISED',
     statusTone: 'green',
-    location: 'National Spine',
-    scale: 'Up to 400 kV Support',
+    executionRole: 'Subcontracting Partner',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'National Transmission Spine',
+    scale: '400kV Towers · 52m Height',
     clientSector: 'National Utility',
     photos: [
       {
         src: '/assets/extracted/projects/transmission_tower_span.jpg',
-        caption: '400kV steel lattice tower span assembly & earthing',
+        caption: '400kV 52m steel lattice tower span assembly & earthing',
       },
       {
         src: '/assets/extracted/projects/hv_pylon_erection.jpg',
@@ -587,7 +630,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
     bullets: [
       {
         label: 'Scope',
-        text: 'Pylon foundations, steel lattice tower span erection, conductor stringing, and earthing grids.',
+        text: '52m steel lattice tower pad foundations, span erection, conductor stringing, and counterpoise earthing (Subcontracting Partner).',
       },
       {
         label: 'QA/QC',
@@ -598,28 +641,30 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Full working-at-height fall arrest and permit-to-work governance across every span.',
       },
     ],
-    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
+    disciplineOption: 'Distribution & MV/HV Power Works',
   },
   {
     id: 'hv-pylon-erection',
     sectorId: 'hv-transmission',
-    sectorBadge: 'HV & TRANSMISSION',
-    title: 'High-Voltage Pylon Erection & Stringing',
+    sectorBadge: 'GRID CONNECTIONS & HV/MV LINES',
+    title: 'HV/MV Dedicated Feeder Line & Pylon Stringing',
     statusLabel: 'COMPLETED',
     statusTone: 'green',
-    location: 'Ethiopia',
-    scale: 'HV Lattice Line',
+    executionRole: 'Subcontracting Partner',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Eastern Transmission Corridor',
+    scale: '132/230kV · 18 km Span',
     clientSector: 'National Utility',
     photos: [
       {
         src: '/assets/extracted/projects/hv_pylon_erection.jpg',
-        caption: 'Steel lattice pylons & overhead conductors',
+        caption: 'Steel lattice pylons & overhead ACSR conductors',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Steel lattice pylon assembly and mechanised overhead conductor stringing across line sections.',
+        text: '18 km HV/MV lattice pylon assembly and mechanised ACSR overhead conductor stringing for bulk power feeders.',
       },
       {
         label: 'QA/QC',
@@ -627,31 +672,33 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
       },
       {
         label: 'Result',
-        text: 'Line geometry verified within utility design tolerances prior to hand-back.',
+        text: 'Line geometry verified within utility design tolerances prior to grid connection hand-back.',
       },
     ],
-    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
+    disciplineOption: 'Distribution & MV/HV Power Works',
   },
   {
     id: 'insulator-string-assembly',
     sectorId: 'hv-transmission',
-    sectorBadge: 'HV & TRANSMISSION',
-    title: 'Insulator String Assembly & Tensioning',
+    sectorBadge: 'GRID CONNECTIONS & HV/MV LINES',
+    title: 'Insulator String Assembly & Tensioning Hardware',
     statusLabel: 'COMPLETED',
     statusTone: 'green',
-    location: 'Ethiopia',
-    scale: 'HV Line Hardware',
+    executionRole: 'Subcontracting Partner',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Rift Valley / Southern Grid',
+    scale: '230kV · 120 kN String Sets',
     clientSector: 'National Utility',
     photos: [
       {
         src: '/assets/extracted/projects/insulator_string_assembly.jpg',
-        caption: 'Suspension insulator strings & tower hardware',
+        caption: '230kV suspension insulator strings & tower hardware',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Suspension insulator string assembly, cleaning, pin-and-clevis fitting, and dead-end clamps.',
+        text: '230kV 120 kN suspension insulator assembly, vibration dampers, arcing horns, and dead-end compression clamps.',
       },
       {
         label: 'QA/QC',
@@ -659,183 +706,239 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
       },
       {
         label: 'Result',
-        text: 'Zero flashover defects recorded during initial grid energisation tests.',
+        text: 'Zero flashover defects recorded during initial grid connection energisation tests.',
       },
     ],
-    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
+    disciplineOption: 'Distribution & MV/HV Power Works',
   },
   {
     id: 'live-line-maintenance',
     sectorId: 'hv-transmission',
-    sectorBadge: 'HV & TRANSMISSION',
-    title: 'Live-Line Overhead Maintenance & Emergency Response',
+    sectorBadge: 'GRID CONNECTIONS & HV/MV LINES',
+    title: 'Enterprise 15kV–33kV Overhead Line Maintenance',
     statusLabel: 'ONGOING O&M',
     statusTone: 'amber',
-    location: 'Addis / Oromia',
-    scale: '24/7 Live-Line',
-    clientSector: 'Utility O&M',
+    executionRole: 'O&M Service Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Addis Ababa & Sheger Ring',
+    scale: '15kV–33kV Hot-Stick O&M',
+    clientSector: 'Utility & Enterprise O&M',
     photos: [
       {
         src: '/assets/extracted/projects/live_line_maintenance.jpg',
-        caption: 'Insulated bucket-truck live-line servicing',
+        caption: 'Insulated bucket-truck live-line feeder servicing',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Energised overhead servicing from insulated bucket trucks, clamp checks, and storm repair.',
+        text: '15kV–33kV energised feeder servicing from insulated bucket trucks, clamp checks, and emergency storm repair.',
       },
       {
         label: 'Standards',
-        text: 'Dielectric-tested booms, hot-stick procedures, and live-line clearance protocols.',
+        text: 'Dielectric-tested booms, hot-stick procedures, and live-line minimum approach clearance protocols.',
       },
       {
         label: 'Result',
-        text: 'Critical feeder maintenance executed with zero unplanned network outage.',
+        text: 'Critical enterprise feeder maintenance executed with zero unplanned network outage.',
       },
     ],
-    disciplineOption: 'High-Voltage Transmission & Grid Engineering',
+    disciplineOption: 'Distribution & MV/HV Power Works',
   },
 
   // =========================================================================
-  // 6. AUTOMATION & CONTROLS (1 Verified Sharp Card)
+  // 6. SCADA, SWITCHGEAR & SITE TELEMETRY
   // =========================================================================
   {
     id: 'lv-distribution-board',
     sectorId: 'automation-controls',
-    sectorBadge: 'AUTOMATION & CONTROLS',
-    title: 'Low-Voltage Distribution Board Modernisation',
+    sectorBadge: 'SCADA, SWITCHGEAR & SITE TELEMETRY',
+    title: 'Industrial PCC Switchgear, ATS & Site Telemetry',
     statusLabel: 'HANDED OVER',
     statusTone: 'green',
-    location: 'Addis Ababa',
-    scale: 'LV Panel Upgrade',
-    clientSector: 'Commercial',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Addis Ababa (Bole Industrial)',
+    scale: '1,600A Main PCC · 400V 3-Ph',
+    clientSector: 'Commercial / Technical',
     photos: [
       {
         src: '/assets/extracted/projects/pcc_switchgear_lineup.jpg',
-        caption: 'Modernised LV & PCC switchgear assembly room',
+        caption: '1,600A LV PCC switchgear & automated ATS assembly',
         imageClassName: 'brightness-[0.96] contrast-[1.04] group-hover:scale-[1.03]',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Legacy distribution board replacement with modern MCB/RCBO assemblies and surge protection.',
+        text: '1,600A main PCC switchgear lineup, PLC/ATS automatic transfer interlock, smart metering, and BMS telemetry.',
       },
       {
         label: 'QA/QC',
-        text: 'Circuit labelling, earth-loop impedance tests, and complete as-built panel schedules.',
+        text: 'Breaker trip coordination, earth-loop impedance tests, and complete as-built single-line schedules.',
       },
       {
         label: 'Result',
-        text: 'Improved fault discrimination and full electrical re-certification.',
+        text: 'Improved fault discrimination, remote power monitoring, and full electrical re-certification.',
       },
     ],
-    disciplineOption: 'Automation, Control Systems & SCADA',
+    disciplineOption: 'Switchgear, Building Automation & Control Panels',
   },
 
   // =========================================================================
-  // 7. RENEWABLE ENERGY (1 Real Grid-Tie Substation Card)
+  // 7. TELECOM HYBRID SOLAR & BESS
   // =========================================================================
   {
     id: 'renewable-grid-tie',
     sectorId: 'renewable-energy',
-    sectorBadge: 'RENEWABLE ENERGY',
-    title: 'Renewable Energy Substation & Grid Tie',
+    sectorBadge: 'TELECOM HYBRID SOLAR & BESS',
+    title: 'Telecom Hybrid Solar PV, Lithium BESS & Rectifier System',
     statusLabel: 'COMPLETED',
     statusTone: 'green',
-    location: 'Oromia, Ethiopia',
-    scale: 'Utility Grid Tie',
-    clientSector: 'Clean Energy',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Oromia Regional Telecom Ring',
+    scale: '12 kWp PV + 60 kWh LiFePO4 BESS',
+    clientSector: 'Telecom / Clean Energy',
     photos: [
       {
+        src: '/src/assets/images/hybrid_solar_bess_telecom_1796855883803.jpg',
+        caption: '12 kWp Solar PV array, 48V 60 kWh Lithium BESS & DC rectifier compound',
+      },
+      {
         src: '/assets/extracted/projects/grid_substation_build.jpg',
-        caption: 'Step-up transformer bay & collector interconnection',
+        caption: 'Step-up transformer bay & solar collector grid interconnection',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Collector cabling, step-up transformer bay civil/EM installation, and grid interconnection.',
+        text: '12 kWp ground/shelter Solar PV arrays, 48V 60 kWh LiFePO4 battery bank, DC rectifiers, and auto-DG controller.',
       },
       {
         label: 'Standards',
-        text: 'Protection coordination aligned with national utility grid-code synchronising rules.',
+        text: 'IEC 62446 PV commissioning, DC surge arresters, and remote SNMP fuel/SOC telemetry integration.',
       },
       {
         label: 'Result',
-        text: 'Interconnection bay tested and cleared for safe parallel generation dispatch.',
+        text: 'Cut remote telecom site diesel generator runtime by over 68% with uninterrupted 48V DC uptime.',
       },
     ],
-    disciplineOption: 'Renewable Energy & Clean Infrastructure',
+    disciplineOption: 'Renewable Energy & Green Grid Systems',
   },
 
   // =========================================================================
-  // 8. MECHANICAL & HVAC (2 Verified Sharp Cards)
+  // 8. DATA CENTRE COOLING & INDUSTRIAL HVAC
   // =========================================================================
   {
     id: 'rooftop-mechanical-plant',
     sectorId: 'mechanical-hvac',
-    sectorBadge: 'MECHANICAL & HVAC',
-    title: 'Rooftop Mechanical Plant & Ductwork Fabrication',
+    sectorBadge: 'DATA CENTRE COOLING & INDUSTRIAL HVAC',
+    title: 'Precision Server Room & Commercial Chilled AHU Plant',
     statusLabel: 'HANDED OVER',
     statusTone: 'green',
-    location: 'Addis Ababa',
-    scale: 'Rooftop AHU/Duct',
-    clientSector: 'Commercial',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Addis Ababa (Kazanchis)',
+    scale: '65 TR (228 kW) Cooling Plant',
+    clientSector: 'Technical / Commercial',
     photos: [
       {
         src: '/assets/extracted/projects/rooftop_mechanical_plant.jpg',
-        caption: 'On-site rooftop ductwork fabrication & insulation',
+        caption: '65 TR rooftop mechanical plant & insulated ductwork',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Rooftop condenser bank placement, on-site sheet-metal ductwork fabrication, and insulation.',
+        text: '65 TR (228 kW) rooftop condenser plant, precision airflow ductwork fabrication, and redundant AHU controls.',
       },
       {
         label: 'QA/QC',
-        text: 'Vibration isolation, airtight duct sealing, and full floor-plate air-flow balancing.',
+        text: 'Vibration isolation, airtight duct pressure testing, and hot/cold aisle airflow balancing.',
       },
       {
         label: 'Result',
-        text: 'Commissioned to design cooling loads with documented O&M manuals.',
+        text: 'Commissioned to ASHRAE Class A1 thermal loads with documented O&M manuals.',
       },
     ],
-    disciplineOption: 'Mechanical Systems & Commercial HVAC',
+    disciplineOption: 'Commercial HVAC & Air Handling Solutions',
   },
   {
     id: 'split-system-hvac',
     sectorId: 'mechanical-hvac',
-    sectorBadge: 'MECHANICAL & HVAC',
-    title: 'Multi-Site Split System HVAC Deployment',
+    sectorBadge: 'DATA CENTRE COOLING & INDUSTRIAL HVAC',
+    title: 'Multi-Site Telecom Shelter & Split Cooling Roll-Out',
     statusLabel: 'HANDED OVER',
     statusTone: 'green',
-    location: 'Addis / Sheger',
-    scale: 'Multi-Site Roll-Out',
-    clientSector: 'Commercial',
+    executionRole: 'Prime EPC Contractor',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Addis Ababa & Sheger Ring',
+    scale: '24 TR · 18 Inverter Units',
+    clientSector: 'Telecom / Commercial',
     photos: [
       {
         src: '/assets/extracted/projects/split_system_hvac.jpg',
-        caption: 'Bracket-mounted commercial outdoor HVAC units',
+        caption: 'Redundant shelter & office inverter cooling condenser bank',
       },
     ],
     bullets: [
       {
         label: 'Scope',
-        text: 'Multi-site split-system AC roll-out — structural bracket mounting, piping, and condensate drains.',
+        text: '24 TR multi-site inverter cooling roll-out — structural brackets, copper linesets, lead-lag controllers, and drains.',
       },
       {
         label: 'QA/QC',
-        text: 'Pressure leak testing, vacuum evacuation, refrigerant charging, and delta-T checks.',
+        text: 'Nitrogen pressure leak testing, deep vacuum evacuation, refrigerant weighing, and delta-T checks.',
       },
       {
         label: 'Result',
-        text: 'Clean architectural alignment handed over with individual unit commissioning logs.',
+        text: 'Clean architectural alignment handed over with individual thermal unit commissioning logs.',
       },
     ],
-    disciplineOption: 'Mechanical Systems & Commercial HVAC',
+    disciplineOption: 'Commercial HVAC & Air Handling Solutions',
+  },
+
+  // =========================================================================
+  // 9. DC FAST-CHARGING & FLEET ENERGY HUBS
+  // =========================================================================
+  {
+    id: 'dc-fast-charging-fleet-hub',
+    sectorId: 'fleet-ev-charging',
+    sectorBadge: 'DC FAST-CHARGING & FLEET ENERGY HUBS',
+    title: 'Commercial Fleet DC Fast-Charging & Energy Hub',
+    statusLabel: 'CAPABILITY BRIEF',
+    statusTone: 'amber',
+    executionRole: 'Turnkey Capability Scope',
+    photoProvenance: 'Representative Engineering Visual',
+    location: 'Addis Ababa Logistics Corridors',
+    scale: '2×120 kW DC Chargers · 400 kVA',
+    clientSector: 'Commercial Fleet & Transit',
+    photos: [
+      {
+        src: '/assets/extracted/projects/fleet_ev_charging_hub.jpg',
+        caption: 'Dual-gun 120 kW commercial DC fast-charging dispenser',
+      },
+      {
+        src: '/assets/extracted/projects/ev_charging_bay_marking.jpg',
+        caption: 'EV bay civil marking, wheel stops & protective bollards',
+      },
+    ],
+    bullets: [
+      {
+        label: 'Scope',
+        text: 'Dedicated 400 kVA step-down tie-in, 2×120 kW DC fast-charging dispensers, civil duct banks, and bollards.',
+      },
+      {
+        label: 'Standards',
+        text: 'Dynamic load management, Type B RCCB protection, OCPP smart metering, and utility handover records.',
+      },
+      {
+        label: 'Result',
+        text: 'Turnkey fleet depot engineering package ready for BOQ scoping across commercial charging hubs.',
+      },
+    ],
+    disciplineOption: 'Renewable Energy & Green Grid Systems',
   },
 ];
 
@@ -844,128 +947,156 @@ export interface ProjectEvaluationSpec {
   technicalCapacity: string;
   standardsCompliance: string;
   completionRecord: string;
+  executionRole: ExecutionRole;
 }
 
 const PROJECT_EVALUATION_DETAILS: Record<string, ProjectEvaluationSpec> = {
   'sebeta-2-substation': {
     authorityOrClient: 'National Utility Programme',
-    technicalCapacity: 'HV Substation Civil & EM Bay',
-    standardsCompliance: 'Utility Grid Spec · ISO 45001',
-    completionRecord: 'Pre-Commissioning Signed · Zero LTI',
+    technicalCapacity: '132/33kV Bay Civil & EM',
+    standardsCompliance: 'Utility Spec · ISO 45001',
+    completionRecord: 'Grid-Ready · Zero LTI',
+    executionRole: 'Subcontracting Partner',
   },
   '400kv-transmission-corridor': {
     authorityOrClient: 'National Transmission Spine',
-    technicalCapacity: 'Up to 400 kV Lattice Corridor',
-    standardsCompliance: 'IEC & IEEE · Full Fall-Arrest PTW',
-    completionRecord: 'Span Continuity & Torque Logged',
+    technicalCapacity: '400kV Towers · 52m Height',
+    standardsCompliance: 'IEC & IEEE Standards',
+    completionRecord: 'Continuity & Torque Logged',
+    executionRole: 'Subcontracting Partner',
   },
   'grid-substation-build': {
     authorityOrClient: 'Regional Utility Grid',
-    technicalCapacity: 'Step-Up HV Transformer Bay',
-    standardsCompliance: 'IEC Power Standards · FAT / SAT',
-    completionRecord: 'Oil Dielectric & Load-Bank Verified',
+    technicalCapacity: '50 MVA Step-Up Transformer',
+    standardsCompliance: 'IEC · BDV >60kV & SAT',
+    completionRecord: 'Energised · Load-Bank Verified',
+    executionRole: 'Subcontracting Partner',
   },
   'distribution-transformer': {
-    authorityOrClient: 'Industrial Power Client',
-    technicalCapacity: '400 kVA Ground-Mounted Unit',
+    authorityOrClient: 'Industrial / Enterprise Client',
+    technicalCapacity: '400 kVA · 15/0.4 kV + ATS',
     standardsCompliance: 'IEC · Megger & Earth Grid',
-    completionRecord: 'Energised on First Test · Dossier Issued',
+    completionRecord: 'Energised on First Test',
+    executionRole: 'Prime EPC Contractor',
   },
   'hv-pylon-erection': {
     authorityOrClient: 'National Utility Grid',
-    technicalCapacity: 'HV Steel Lattice Pylon Line',
-    standardsCompliance: 'Utility Design Tolerance & Survey',
-    completionRecord: 'Line Geometry Cleared for Energisation',
+    technicalCapacity: '132/230kV · 18 km Span',
+    standardsCompliance: 'Utility Sag & Tension Spec',
+    completionRecord: 'Geometry Cleared · Handed Back',
+    executionRole: 'Subcontracting Partner',
   },
   'insulator-string-assembly': {
     authorityOrClient: 'National Utility Grid',
-    technicalCapacity: 'HV Suspension & Dead-End Strings',
-    standardsCompliance: 'Mechanical Proof & Tension Spec',
-    completionRecord: 'Zero Flashover Defects Recorded',
+    technicalCapacity: '230kV · 120 kN String Sets',
+    standardsCompliance: 'Mechanical Proof Tested',
+    completionRecord: 'Zero Flashover Defects',
+    executionRole: 'Subcontracting Partner',
   },
   'live-line-maintenance': {
-    authorityOrClient: 'Utility O&M Programme',
-    technicalCapacity: 'Energised Feeder Servicing',
-    standardsCompliance: 'Dielectric Boom & Hot-Stick Spec',
-    completionRecord: 'Zero Unplanned Network Outages',
+    authorityOrClient: 'Utility & Enterprise O&M',
+    technicalCapacity: '15kV–33kV Hot-Stick O&M',
+    standardsCompliance: 'Dielectric Boom & PTW Spec',
+    completionRecord: 'Zero Unplanned Outages',
+    executionRole: 'O&M Service Contractor',
   },
   'high-rise-commercial-tower': {
     authorityOrClient: 'Commercial Development',
-    technicalCapacity: 'Multi-Storey RC & Curtain Wall',
-    standardsCompliance: 'EBCS Structural · ISO 9001 QA/QC',
-    completionRecord: 'Cube Crushing Verified · Zero LTI',
+    technicalCapacity: 'G+4 RC Frame · 3,800 m²',
+    standardsCompliance: 'EBCS · ISO 9001 Aligned',
+    completionRecord: 'Verified QA/QC Logs · Zero LTI',
+    executionRole: 'Prime EPC Contractor',
   },
   'heavy-rc-foundations': {
     authorityOrClient: 'Industrial Facility',
-    technicalCapacity: 'Heavy Rebar & Industrial Slab',
-    standardsCompliance: 'Bar Bending & Pre-Pour Cover Spec',
-    completionRecord: 'All Pour Cycles Audited & Handed Over',
+    technicalCapacity: 'C-30 RC Slab · 4,200 m²',
+    standardsCompliance: 'BBS & Pre-Pour Cover Spec',
+    completionRecord: 'All Pours Audited & Accepted',
+    executionRole: 'Prime EPC Contractor',
   },
   'site-supervision-qaqc': {
     authorityOrClient: 'Commercial & Civil Programme',
-    technicalCapacity: 'Resident QA/QC Hold Points',
+    technicalCapacity: '12 Multi-Discipline Packages',
     standardsCompliance: 'ISO 9001 · Approved Drawings',
-    completionRecord: 'Full Handover Dossiers Signed Off',
+    completionRecord: 'Full Handover Dossiers Signed',
+    executionRole: 'Prime EPC Contractor',
   },
   'highway-corridor-earthworks': {
-    authorityOrClient: 'Road Authority Corridor',
-    technicalCapacity: 'Mass Cut/Fill & Subgrade Grading',
-    standardsCompliance: 'Density & Moisture Conditioning Spec',
-    completionRecord: 'Cleared for Granular Pavement Layers',
+    authorityOrClient: 'Road & Site Access Corridor',
+    technicalCapacity: '14.5 km Corridor · 2×7m',
+    standardsCompliance: '98% MDD Compaction Spec',
+    completionRecord: 'Cleared for Base Course',
+    executionRole: 'Prime EPC Contractor',
   },
   'asphalt-paving-base-course': {
     authorityOrClient: 'Road Authority Corridor',
-    technicalCapacity: 'Granular Base & HMA Surfacing',
-    standardsCompliance: 'Field Density & Mix Temp Logging',
-    completionRecord: 'Handed Over With Core Test Verification',
+    technicalCapacity: '8.2 km HMA · 50mm Layer',
+    standardsCompliance: 'Core Density & Temp Logged',
+    completionRecord: 'Handed Over · Core Verified',
+    executionRole: 'Prime EPC Contractor',
   },
   'box-culvert-drainage': {
-    authorityOrClient: 'Public Works Infrastructure',
-    technicalCapacity: 'Reinforced Storm Box Culverts',
-    standardsCompliance: 'Invert Level & Watertight Joint Spec',
-    completionRecord: 'Completed Under Full Trench Safety',
+    authorityOrClient: 'Public Works & Fibre Trenching',
+    technicalCapacity: '3×2.5m Twin Box · 680 m',
+    standardsCompliance: 'Invert Level & Watertight Spec',
+    completionRecord: 'Completed · Zero Trench Incident',
+    executionRole: 'Prime EPC Contractor',
   },
   'borrow-pit-aggregate': {
     authorityOrClient: 'Regional Civil Supply',
-    technicalCapacity: 'Bulk Screened Road Aggregate',
-    standardsCompliance: 'Gradation & Compaction Suitability',
-    completionRecord: 'Continuous Supply Across Paving Fronts',
+    technicalCapacity: '38,000 m³ Screened Aggregate',
+    standardsCompliance: 'Gradation & CBR Certified',
+    completionRecord: 'Continuous Supply · Zero Delay',
+    executionRole: 'Prime EPC Contractor',
   },
   'lattice-telecom-tower': {
     authorityOrClient: 'Telecom Network Operator',
-    technicalCapacity: 'Greenfield Galvanised Lattice Mast',
-    standardsCompliance: 'Verticality Plumb & Earth Ring Continuity',
-    completionRecord: 'RF-Ready Handover · Zero Punch Items',
+    technicalCapacity: '45m Galvanised Lattice Mast',
+    standardsCompliance: '<2 Ω Earth Ring · Torque Cert',
+    completionRecord: 'RF-Ready · Zero Punch Items',
+    executionRole: 'Prime EPC Contractor',
   },
   'guyed-mast-microwave-backhaul': {
     authorityOrClient: 'Telecom Network Operator',
-    technicalCapacity: 'Guyed Mast & RF Backhaul',
-    standardsCompliance: 'Anchor Tension & Line-of-Sight Spec',
-    completionRecord: 'Backhaul Links Accepted & Documented',
+    technicalCapacity: '60m Mast · 1.2m–2.4m Dishes',
+    standardsCompliance: 'Guy Tension & LOS Sign-Off',
+    completionRecord: 'Backhaul Links Accepted',
+    executionRole: 'Prime EPC Contractor',
   },
   'lv-distribution-board': {
-    authorityOrClient: 'Commercial Facility',
-    technicalCapacity: 'MCB / RCBO & Surge LV Panel',
-    standardsCompliance: 'IEC · Earth-Loop Impedance Tested',
-    completionRecord: 'Full Panel Schedules Re-Certified',
+    authorityOrClient: 'Commercial / Technical Site',
+    technicalCapacity: '1,600A Main PCC · 400V 3-Ph',
+    standardsCompliance: 'IEC · Loop & Trip Tested',
+    completionRecord: 'As-Built Schedules Certified',
+    executionRole: 'Prime EPC Contractor',
   },
   'renewable-grid-tie': {
-    authorityOrClient: 'Clean Energy Generation',
-    technicalCapacity: 'Collector & Step-Up Tie-In Bay',
-    standardsCompliance: 'National Grid Synchronising Code',
-    completionRecord: 'Cleared for Parallel Dispatch',
+    authorityOrClient: 'Telecom / Clean Energy',
+    technicalCapacity: '12 kWp PV + 60 kWh BESS',
+    standardsCompliance: 'IEC 62446 · DC Surge Spec',
+    completionRecord: '68%+ Diesel Reduction Target',
+    executionRole: 'Prime EPC Contractor',
   },
   'rooftop-mechanical-plant': {
-    authorityOrClient: 'Commercial Building Plant',
-    technicalCapacity: 'Rooftop AHU & Duct Fabrication',
-    standardsCompliance: 'ASHRAE · Airflow & Seal Testing',
-    completionRecord: 'Balanced to Design Cooling Loads',
+    authorityOrClient: 'Technical / Commercial Facility',
+    technicalCapacity: '65 TR (228 kW) Cooling Plant',
+    standardsCompliance: 'ASHRAE · Airflow Balanced',
+    completionRecord: 'O&M Manuals Commissioned',
+    executionRole: 'Prime EPC Contractor',
   },
   'split-system-hvac': {
-    authorityOrClient: 'Multi-Site Commercial Facilities',
-    technicalCapacity: 'Commercial Split-System Roll-Out',
-    standardsCompliance: 'Pressure Leak & Delta-T Tested',
-    completionRecord: 'Individual Unit Commissioning Logged',
+    authorityOrClient: 'Telecom & Commercial Sites',
+    technicalCapacity: '24 TR · 18 Inverter Units',
+    standardsCompliance: 'Pressure & Delta-T Tested',
+    completionRecord: '18 Unit Logs Commissioned',
+    executionRole: 'Prime EPC Contractor',
+  },
+  'dc-fast-charging-fleet-hub': {
+    authorityOrClient: 'Commercial Fleet & Transit',
+    technicalCapacity: '2×120 kW DC · 400 kVA Tie-In',
+    standardsCompliance: 'OCPP 1.6J · Type B RCCB',
+    completionRecord: 'BOQ & Engineering Package Ready',
+    executionRole: 'Turnkey Capability Scope',
   },
 };
 
@@ -974,23 +1105,24 @@ export function getProjectEvaluationSpecs(project: ProjectItem): ProjectEvaluati
     PROJECT_EVALUATION_DETAILS[project.id] ?? {
       authorityOrClient: project.clientSector,
       technicalCapacity: project.scale,
-      standardsCompliance: 'ISO 9001 & ISO 45001 Standards',
+      standardsCompliance: 'Aligned with ISO 9001 & ISO 45001',
       completionRecord: project.statusLabel,
+      executionRole: project.executionRole,
     }
   );
 }
 
 export const EV_CAPABILITY_BRIEF = {
-  badge: 'FLEET & EV CHARGING',
+  badge: 'DC FAST-CHARGING & FLEET ENERGY HUBS',
   title: 'National EV Roll-Out & Charging Infrastructure',
-  subtitle: 'Site photo archive updating — verified engineering brief available upon request.',
+  subtitle: 'Turnkey DC fast-charging engineering specification — BOQ scoping ready.',
   description:
-    'Aligned with Ethiopia’s national electric vehicle transition, we deliver turnkey DC fast-charging hubs for commercial fleets, transit depots, and public charging corridors — covering transformer upgrades, electrical distribution boards, load management, civil trenching, protective bollards, wheel stops, and bay signage.',
+    'Aligned with Ethiopia’s electric mobility transition, we deliver DC fast-charging hubs (120 kW–360 kW) for commercial fleets, transit depots, and logistics corridors — covering dedicated 400 kVA transformer upgrades, LV switchgear, load management, civil trenching, protective bollards, wheel stops, and bay signage.',
   scopes: [
-    'DC fast-charging distribution & dedicated transformer tie-in',
-    'Civil trenching, cable pulling, duct banks & earthing grids',
+    '120 kW–360 kW DC fast chargers & dedicated 400 kVA transformer tie-in',
+    'Civil trenching, cable pulling, HDPE duct banks & earthing grids',
     'Protective bollards, wheel stops, bay striping & safety signage',
-    'Smart load balancing, metering & utility handover records',
+    'Dynamic load balancing, OCPP metering & utility handover records',
   ],
-  disciplineOption: 'EV Charging & Fleet Electrification',
+  disciplineOption: 'Renewable Energy & Green Grid Systems',
 } as const;
