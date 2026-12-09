@@ -795,17 +795,7 @@ export function ContactFooter({
             </a>
           </p>
 
-          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11.5px] text-slate-200">
-            <a
-              href={COMPANY_INFO.phones[0].href}
-              className="inline-flex items-center gap-1 font-mono hover:text-asher-gold underline underline-offset-2 decoration-asher-gold/45 transition-colors whitespace-nowrap"
-            >
-              <Phone className="h-3 w-3 text-asher-gold shrink-0" aria-hidden="true" />
-              <span>{COMPANY_INFO.phones[0].number}</span>
-            </a>
-            <span aria-hidden="true" className="text-white/30">
-              ·
-            </span>
+          <p className="mt-2 flex items-center justify-center text-[11.5px] text-slate-200">
             <a
               href={`mailto:${COMPANY_INFO.email}`}
               className="inline-flex items-center gap-1 hover:text-asher-gold underline underline-offset-2 decoration-asher-gold/45 transition-colors break-all"
