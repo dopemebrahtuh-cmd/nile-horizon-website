@@ -73,7 +73,7 @@ function generateSupportReply(rawInput: string): {
 
   if (/(phone|call|number|email|mail|contact|reach|desk|whatsapp|telegram)/.test(q)) {
     return {
-      text: `You can reach our team directly:\n• Executive & Tender Desk: +251 91 342 1883\n• Operations Desk: +251 91 380 0644\n• Projects & Procurement Desk: +251 91 900 7225\n• Email: ${COMPANY_INFO.email}`,
+      text: `You can reach our desks directly:\n• Executive & Tender Desk: ${COMPANY_INFO.tendersEmail} | +251 91 342 1883\n• Operations Desk: ${COMPANY_INFO.infoEmail} | +251 91 380 0644\n• Projects & Procurement Desk: ${COMPANY_INFO.procurementEmail} | +251 91 900 7225\n• Corporate Email: ${COMPANY_INFO.email}`,
       actions: [
         { label: 'Call Executive Desk', type: 'tel', value: '+251913421883' },
         { label: 'Send Email', type: 'mailto', value: COMPANY_INFO.email },

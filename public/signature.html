@@ -4,43 +4,118 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Email Signature — Leul Mebrahtu | Nile Horizon General Trading PLC</title>
+    <title>Email Signature — Nile Horizon General Trading PLC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
+      * {
+        box-sizing: border-box;
+      }
       body {
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-        background: #0d1b2e;
+        background: #091c34;
         color: #f8fafc;
         margin: 0;
-        padding: 24px 16px 48px;
+        padding: 24px 16px 56px;
       }
       .wrap {
-        max-width: 680px;
+        max-width: 700px;
         margin: 0 auto;
       }
       h1 {
-        font-size: 20px;
+        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        font-size: 21px;
+        font-weight: 800;
         margin: 0 0 6px;
         color: #e3a734;
       }
       .sub {
         font-size: 13px;
         color: #cbd5e1;
-        margin: 0 0 20px;
+        margin: 0 0 18px;
         line-height: 1.5;
+      }
+      .controls {
+        background: #0f2542;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 18px;
+      }
+      .controls-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .field label {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #e3a734;
+        margin-bottom: 4px;
+      }
+      .field input {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: #09182c;
+        color: #ffffff;
+        font-size: 12.5px;
+      }
+      .field input:focus {
+        outline: none;
+        border-color: #e3a734;
+      }
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .pill-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #94a3b8;
+        margin-right: 4px;
+      }
+      .tab-btn {
+        border: 1px solid rgba(227, 167, 52, 0.35);
+        background: rgba(9, 24, 44, 0.7);
+        color: #e2e8f0;
+        border-radius: 6px;
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tab-btn.active {
+        background: #e3a734;
+        border-color: #e3a734;
+        color: #091c34;
       }
       .card {
         background: #ffffff;
         color: #112136;
         border-radius: 12px;
-        padding: 24px 20px;
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        padding: 24px 22px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
         overflow-x: auto;
       }
       .banner-preview-box {
-        margin-top: 18px;
+        margin-top: 12px;
         background: #ffffff;
         border-radius: 10px;
-        padding: 12px;
+        padding: 10px;
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
       }
       .banner-label {
@@ -55,6 +130,7 @@
         width: 100%;
         height: auto;
         display: block;
+        border-radius: 4px;
       }
       .actions {
         display: flex;
@@ -62,26 +138,25 @@
         gap: 10px;
         margin-top: 16px;
       }
-      button {
+      button.action-btn {
         border: none;
         border-radius: 8px;
-        padding: 12px 16px;
-        font-size: 13.5px;
+        padding: 11px 16px;
+        font-size: 13px;
         font-weight: 700;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-sizing: border-box;
       }
       .btn-gold {
         background: #e3a734;
-        color: #112136;
+        color: #091c34;
       }
       .btn-outline {
         background: transparent;
         color: #e3a734;
-        border: 1.5px solid #e3a734;
+        border: 1.5px solid #e3a734 !important;
       }
       .status {
         margin-top: 12px;
@@ -91,8 +166,8 @@
         font-weight: 600;
       }
       .guide {
-        margin-top: 24px;
-        background: #142740;
+        margin-top: 22px;
+        background: #10243f;
         border: 1px solid rgba(227, 167, 52, 0.3);
         border-radius: 10px;
         padding: 18px;
@@ -116,261 +191,286 @@
     <div class="wrap">
       <h1>Corporate Email Signature</h1>
       <p class="sub">
-        Single modern font, perfectly aligned logo + company name banner (Safaricom style). Works
-        cleanly in BlueMail, Roundcube, Outlook, and Gmail.
+        Upgraded with the crisp Nile Horizon emblem and uniformly aligned subtitle. Copy directly for
+        Outlook/Gmail/Roundcube or export the aligned PNG banner for BlueMail mobile.
       </p>
 
-      <!-- Full Signature Preview -->
+      <div class="controls">
+        <div class="pill-row" style="justify-content: space-between; gap: 12px;">
+          <div class="pill-row">
+            <span class="pill-label">Preset:</span>
+            <button type="button" class="tab-btn active" data-preset="ceo" onclick="applyPreset('ceo', this)">
+              CEO
+            </button>
+            <button type="button" class="tab-btn" data-preset="tenders" onclick="applyPreset('tenders', this)">
+              Tenders Desk
+            </button>
+            <button type="button" class="tab-btn" data-preset="operations" onclick="applyPreset('operations', this)">
+              Operations Desk
+            </button>
+            <button type="button" class="tab-btn" data-preset="procurement" onclick="applyPreset('procurement', this)">
+              Procurement Desk
+            </button>
+          </div>
+          <div class="pill-row">
+            <span class="pill-label">Banner:</span>
+            <button type="button" class="tab-btn active" data-theme="light" onclick="setBannerTheme('light', this)">
+              Classic Light
+            </button>
+            <button type="button" class="tab-btn" data-theme="navy" onclick="setBannerTheme('navy', this)">
+              Dark Navy Bar
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field">
+            <label for="sig-name">Full Name / Desk Title</label>
+            <input id="sig-name" type="text" value="Leul Mebrahtu" oninput="syncSignature()" />
+          </div>
+          <div class="field">
+            <label for="sig-role">Role / Department</label>
+            <input id="sig-role" type="text" value="Chief Executive Officer" oninput="syncSignature()" />
+          </div>
+          <div class="field">
+            <label for="sig-phone">Contact &amp; WhatsApp</label>
+            <input id="sig-phone" type="text" value="+251 913 421 883" oninput="syncSignature()" />
+          </div>
+          <div class="field">
+            <label for="sig-email">Email Address</label>
+            <input
+              id="sig-email"
+              type="email"
+              value="contact@nilehorizongeneraltrading.com"
+              oninput="syncSignature()"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Live Email Signature Block -->
       <div class="card">
-        <div id="signature-block">
-          <table
-            cellpadding="0"
-            cellspacing="0"
-            border="0"
-            style="width: 100%; max-width: 540px; font-family: Arial, Helvetica, sans-serif; color: #112136; border-collapse: collapse;"
-          >
-            <tr>
-              <td style="padding: 0 0 10px 0; font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; color: #334155;">
-                Kind Regards,
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 0 0 2px 0; font-family: Arial, Helvetica, sans-serif; font-size: 17px; font-weight: 700; color: #112136; letter-spacing: 0.01em;">
-                Leul Mebrahtu
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 0 0 8px 0; font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; font-weight: 700; color: #b8821c;">
-                Chief Executive Officer
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 1px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #334155; line-height: 1.55;">
-                Contact &amp; WhatsApp:
-                <a
-                  href="tel:+251913421883"
-                  style="color: #112136; text-decoration: none; font-weight: 700;"
-                  >+251 913 421 883</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 1px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #334155; line-height: 1.55;">
-                Email:
-                <a
-                  href="mailto:contact@nilehorizongeneraltrading.com"
-                  style="color: #0e5a8d; text-decoration: none;"
-                  >contact@nilehorizongeneraltrading.com</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 1px 0 12px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #334155; line-height: 1.55;">
-                Web:
-                <a
-                  href="https://www.nilehorizongeneraltrading.com"
-                  style="color: #0e5a8d; text-decoration: none;"
-                  >nilehorizongeneraltrading.com</a
-                >
-              </td>
-            </tr>
-            <!-- Branded horizontal gold accent bar with perfectly aligned Nile Horizon logo -->
-            <tr>
-              <td style="padding: 4px 0 4px 0;">
-                <table
-                  cellpadding="0"
-                  cellspacing="0"
-                  border="0"
-                  style="width: 100%; border-collapse: collapse;"
-                >
-                  <tr>
-                    <td style="vertical-align: middle; width: 100%; padding-right: 14px;">
-                      <div style="height: 2px; background-color: #e3a734; width: 100%;"></div>
-                      <div
-                        style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; letter-spacing: 0.11em; text-transform: uppercase; color: #64748b; padding-top: 5px; line-height: 1.35;"
-                      >
-                        GRADE 5 EPC &middot; CONSTRUCTION &amp; ELECTROMECHANICAL WORKS
-                      </div>
-                    </td>
-                    <td style="vertical-align: middle; width: 46px; min-width: 46px; padding-right: 8px;">
-                      <img
-                        src="https://www.nilehorizongeneraltrading.com/assets/extracted/logo.png"
-                        alt="Nile Horizon"
-                        width="38"
-                        height="38"
-                        style="display: block; width: 38px; min-width: 38px; height: auto; border: 0;"
-                      />
-                    </td>
-                    <td style="vertical-align: middle; white-space: nowrap; text-align: left; font-family: Arial, Helvetica, sans-serif;">
-                      <div style="font-size: 13px; font-weight: 800; color: #112136; line-height: 1.1; letter-spacing: 0.04em;">
-                        NILE HORIZON
-                      </div>
-                      <div style="font-size: 7.5px; font-weight: 700; color: #b8821c; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 2px;">
-                        GENERAL TRADING PLC
-                      </div>
-                    </td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-            <!-- Thick bottom navy anchor bar -->
-            <tr>
-              <td style="padding: 5px 0 7px 0;">
-                <div style="height: 4px; background-color: #112136; width: 100%;"></div>
-              </td>
-            </tr>
-            <tr>
-              <td
-                style="padding: 2px 0 3px 0; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #112136;"
-              >
-                Sheger City, Ethiopia
-              </td>
-            </tr>
-            <tr>
-              <td
-                style="padding: 0; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; color: #64748b; line-height: 1.45;"
-              >
-                <strong>IMPORTANT:</strong> This email and any accompanying attachments are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you received this message in error, please notify
-                contact@nilehorizongeneraltrading.com immediately and delete it.
-              </td>
-            </tr>
-          </table>
-        </div>
+        <div id="signature-block"></div>
       </div>
 
-      <!-- Hidden source blocks for 2-tap BlueMail paste (top text + bottom disclaimer around the single crisp banner PNG) -->
-      <div id="bluemail-top" style="position: absolute; left: -9999px; top: -9999px;">
-        <div style="font-family: Arial, Helvetica, sans-serif; color: #112136; line-height: 1.5;">
-          <div style="font-size: 13.5px; color: #334155; margin-bottom: 10px;">Kind Regards,</div>
-          <div style="font-size: 17px; font-weight: 700; color: #112136;">Leul Mebrahtu</div>
-          <div style="font-size: 13.5px; font-weight: 700; color: #b8821c; margin-bottom: 8px;">Chief Executive Officer</div>
-          <div style="font-size: 12.5px; color: #334155;">Contact &amp; WhatsApp: <a href="tel:+251913421883" style="color: #112136; text-decoration: none; font-weight: 700;">+251 913 421 883</a></div>
-          <div style="font-size: 12.5px; color: #334155;">Email: <a href="mailto:contact@nilehorizongeneraltrading.com" style="color: #0e5a8d; text-decoration: none;">contact@nilehorizongeneraltrading.com</a></div>
-          <div style="font-size: 12.5px; color: #334155;">Web: <a href="https://www.nilehorizongeneraltrading.com" style="color: #0e5a8d; text-decoration: none;">nilehorizongeneraltrading.com</a></div>
-        </div>
-      </div>
+      <!-- Hidden 2-piece copy blocks for BlueMail -->
+      <div id="bluemail-top" style="position: absolute; left: -9999px; top: -9999px;"></div>
+      <div id="bluemail-bottom" style="position: absolute; left: -9999px; top: -9999px;"></div>
 
-      <div id="bluemail-bottom" style="position: absolute; left: -9999px; top: -9999px;">
-        <div style="font-family: Arial, Helvetica, sans-serif; text-align: center; line-height: 1.45; margin-top: 4px;">
-          <div style="font-size: 11px; font-weight: 700; color: #112136; margin-bottom: 3px;">Sheger City, Ethiopia</div>
-          <div style="font-size: 9.5px; color: #64748b;"><strong>IMPORTANT:</strong> This email and any accompanying attachments are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you received this message in error, please notify contact@nilehorizongeneraltrading.com immediately and delete it.</div>
-        </div>
-      </div>
-
-      <!-- One-Piece High-Res Banner PNG (Safaricom Style — NEVER crooked or shrunk in BlueMail!) -->
-      <div class="banner-label">Best for BlueMail — One-Piece Aligned Banner Image</div>
+      <div class="banner-label">Aligned High-Res Banner PNG (For BlueMail &amp; Mobile Signatures)</div>
       <div class="banner-preview-box">
-        <canvas id="banner-canvas" width="1620" height="228" style="display: none;"></canvas>
+        <canvas id="banner-canvas" width="1620" height="236" style="display: none;"></canvas>
         <img id="banner-preview-img" alt="Nile Horizon signature banner preview" />
       </div>
 
       <div class="actions">
-        <button type="button" class="btn-gold" onclick="downloadBanner()">1. Download Banner PNG</button>
-        <button type="button" class="btn-gold" onclick="copyElement('bluemail-top', 'Copied top contact block! Paste it into BlueMail first.')">2. Copy Top Text</button>
-        <button type="button" class="btn-gold" onclick="copyElement('bluemail-bottom', 'Copied footer disclaimer! Paste it below the banner.')">3. Copy Bottom Text</button>
+        <button type="button" class="action-btn btn-gold" onclick="downloadBanner()">
+          1. Download Banner PNG
+        </button>
+        <button
+          type="button"
+          class="action-btn btn-gold"
+          onclick="copyElement('bluemail-top', 'Copied top contact block! Paste it into BlueMail first.')"
+        >
+          2. Copy Top Text
+        </button>
+        <button
+          type="button"
+          class="action-btn btn-gold"
+          onclick="copyElement('bluemail-bottom', 'Copied footer disclaimer! Paste it below the banner.')"
+        >
+          3. Copy Bottom Text
+        </button>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn-outline" onclick="copyHtml()">Copy Full HTML (Roundcube)</button>
-        <button type="button" class="btn-outline" onclick="copyElement('signature-block', 'Copied full signature!')">Copy Full Signature (Desktop)</button>
+        <button type="button" class="action-btn btn-outline" onclick="copyHtml()">
+          Copy Full HTML (Roundcube)
+        </button>
+        <button
+          type="button"
+          class="action-btn btn-outline"
+          onclick="copyElement('signature-block', 'Copied formatted signature!')"
+        >
+          Copy Full Signature (Gmail / Outlook)
+        </button>
       </div>
 
       <div id="status" class="status" role="status" aria-live="polite"></div>
 
       <div class="guide">
-        <strong>Perfect BlueMail Setup (30 seconds — logo stays 100% straight!):</strong>
+        <strong>Roundcube Webmail &amp; BlueMail Setup:</strong>
         <ol>
-          <li>Tap <strong>1. Download Banner PNG</strong> above (saves one crisp banner with the gold line, logo, <em>NILE HORIZON GENERAL TRADING PLC</em>, and navy bar perfectly aligned together).</li>
-          <li>Tap <strong>2. Copy Top Text</strong> → open BlueMail Signature → delete old signature → <strong>Paste</strong> → press <strong>Enter</strong>.</li>
-          <li>Hide keyboard (<strong>Back ◁</strong>) → tap the <strong>picture icon</strong> (🖼️) → select <strong>nile-horizon-banner.png</strong> → press <strong>Enter</strong>.</li>
-          <li>Tap <strong>3. Copy Bottom Text</strong> → <strong>Paste</strong> below the banner → tap <strong>Save</strong>!</li>
+          <li>
+            Select <strong>Tenders Desk</strong>, <strong>Procurement Desk</strong>, or
+            <strong>CEO</strong> above (or type custom details).
+          </li>
+          <li>
+            <strong>Banner + Text (Works with the picture icon in Roundcube &amp; BlueMail):</strong>
+            Tap <strong>1. Download Banner PNG</strong>, then tap <strong>2. Copy Top Text</strong>
+            → Paste in the Signature box → press <strong>Enter</strong> → tap the picture icon →
+            upload <em>nile-horizon-banner.png</em> → press <strong>Enter</strong> → tap
+            <strong>3. Copy Bottom Text</strong> → Paste below → tap <strong>Save</strong>.
+          </li>
+          <li>
+            <strong>HTML Code Mode (Roundcube Desktop View):</strong> In Chrome on your phone, tap
+            <strong>⋮ → Desktop site</strong> on Roundcube <em>Settings : Identities</em> to reveal
+            the <strong>&lt; &gt;</strong> Source Code icon, then paste
+            <strong>Copy Full HTML (Roundcube)</strong>.
+          </li>
         </ol>
       </div>
     </div>
 
     <script>
+      const PRESETS = {
+        ceo: {
+          name: 'Leul Mebrahtu',
+          role: 'Chief Executive Officer',
+          phone: '+251 913 421 883',
+          email: 'contact@nilehorizongeneraltrading.com',
+        },
+        tenders: {
+          name: 'Nile Horizon Tenders Desk',
+          role: 'Executive & Tender Division',
+          phone: '+251 91 342 1883',
+          email: 'tenders@nilehorizongeneraltrading.com',
+        },
+        operations: {
+          name: 'Nile Horizon Operations Desk',
+          role: 'Field & Technical Operations Division',
+          phone: '+251 91 380 0644',
+          email: 'info@nilehorizongeneraltrading.com',
+        },
+        procurement: {
+          name: 'Nile Horizon Procurement Desk',
+          role: 'Projects & Procurement Division',
+          phone: '+251 91 900 7225',
+          email: 'procurement@nilehorizongeneraltrading.com',
+        },
+      };
+
+      let bannerTheme = 'light';
       const statusEl = document.getElementById('status');
       const sigEl = document.getElementById('signature-block');
+      const topEl = document.getElementById('bluemail-top');
+      const bottomEl = document.getElementById('bluemail-bottom');
       const canvas = document.getElementById('banner-canvas');
       const previewImg = document.getElementById('banner-preview-img');
 
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
       function showStatus(msg) {
         statusEl.textContent = msg;
-        setTimeout(() => {
+        clearTimeout(window.__sigTimer);
+        window.__sigTimer = setTimeout(() => {
           statusEl.textContent = '';
         }, 4000);
       }
 
-      // Render ultra-crisp 3x high-res signature banner (exact Safaricom one-image approach)
+      function applyPreset(key, btn) {
+        const p = PRESETS[key];
+        if (!p) return;
+        document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('sig-name').value = p.name;
+        document.getElementById('sig-role').value = p.role;
+        document.getElementById('sig-phone').value = p.phone;
+        document.getElementById('sig-email').value = p.email;
+        syncSignature();
+      }
+
+      function setBannerTheme(theme, btn) {
+        bannerTheme = theme;
+        document.querySelectorAll('[data-theme]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        syncSignature();
+      }
+
+      function drawTrackedText(ctx, text, x, y, targetWidth) {
+        const chars = text.split('');
+        const widths = chars.map((ch) => ctx.measureText(ch).width);
+        const totalNatural = widths.reduce((sum, w) => sum + w, 0);
+        const spacing = chars.length > 1 ? Math.max(0, (targetWidth - totalNatural) / (chars.length - 1)) : 0;
+        let curX = x;
+        for (let i = 0; i < chars.length; i++) {
+          ctx.fillText(chars[i], curX, y);
+          curX += widths[i] + spacing;
+        }
+      }
+
       function renderBanner() {
         const ctx = canvas.getContext('2d');
         const W = canvas.width;
         const H = canvas.height;
+        const isNavy = bannerTheme === 'navy';
 
-        // Crisp white canvas background (keeps colors bright in both light & dark email modes)
-        ctx.fillStyle = '#ffffff';
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = isNavy ? '#091c34' : '#ffffff';
         ctx.fillRect(0, 0, W, H);
 
-        const padX = 28;
-        const barY = H - 22;
+        const padX = isNavy ? 48 : 28;
+        const barY = H - (isNavy ? 18 : 22);
 
-        // Right-side brand lockup measurements
-        const textBlockRight = W - padX;
         const brandTitle = 'NILE HORIZON';
         const brandSub = 'GENERAL TRADING PLC';
+        const titleFont = '800 48px "Plus Jakarta Sans", Arial, Helvetica, sans-serif';
+        const subFont = '700 20px "Plus Jakarta Sans", Arial, Helvetica, sans-serif';
 
-        ctx.font = '800 44px Arial, Helvetica, sans-serif';
+        ctx.font = titleFont;
         const titleW = ctx.measureText(brandTitle).width;
 
-        const logoSize = 112;
-        const logoGap = 22;
-        const lockupLeft = textBlockRight - titleW - logoGap - logoSize;
+        const logoH = 88;
+        const logoGap = 24;
+        const textBlockRight = W - padX;
+        const lockupLeft = textBlockRight - titleW - logoGap - 104;
 
-        // Gold accent horizontal rule (left edge right up to logo with clean margin)
-        const lineEnd = lockupLeft - 42;
-        const lineY = 78;
+        // Top gold line spanning cleanly from left margin toward right brand lockup
+        const lineEnd = lockupLeft - 46;
+        const lineY = 58;
         ctx.fillStyle = '#e3a734';
         ctx.fillRect(padX, lineY, lineEnd - padX, 7);
 
-        // Subtle crisp tagline under gold line
-        ctx.fillStyle = '#526277';
-        ctx.font = '700 22px Arial, Helvetica, sans-serif';
+        // Two-line descriptor below top gold bar
+        ctx.fillStyle = isNavy ? '#cbd5e1' : '#334155';
+        ctx.font = '700 21px "Plus Jakarta Sans", Arial, Helvetica, sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
-        ctx.fillText('GRADE 5 | EPC  ·  CONSTRUCTION &', padX, lineY + 24);
-        ctx.fillText('ELECTROMECHANICAL WORKS', padX, lineY + 54);
+        ctx.fillText('GRADE 5 | EPC  \u00b7  CONSTRUCTION &', padX, lineY + 26);
+        ctx.fillText('ELECTROMECHANICAL WORKS', padX, lineY + 56);
 
-        // Thick bottom navy anchor bar (matching Safaricom's thick black bar)
-        ctx.fillStyle = '#112136';
-        ctx.fillRect(padX, barY, W - padX * 2, 13);
+        // Bottom full-width anchor bar
+        ctx.fillStyle = isNavy ? '#e3a734' : '#112136';
+        ctx.fillRect(padX, barY, W - padX * 2, isNavy ? 8 : 13);
 
-        // Right-side bold company name vertically aligned with logo center
-        const centerY = 98;
+        // Right-side wordmark vertically centered beside emblem
+        const centerY = 104;
+        const textX = textBlockRight - titleW;
+
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        const textX = lockupLeft + logoSize + logoGap;
-
-        ctx.fillStyle = '#112136';
-        ctx.font = '800 44px Arial, Helvetica, sans-serif';
+        ctx.fillStyle = isNavy ? '#ffffff' : '#112136';
+        ctx.font = titleFont;
         ctx.fillText(brandTitle, textX, centerY - 2);
 
-        ctx.fillStyle = '#b8821c';
-        ctx.font = '700 21.5px Arial, Helvetica, sans-serif';
-        ctx.fillText(brandSub, textX + 2, centerY + 29);
+        ctx.fillStyle = isNavy ? '#e3a734' : '#b8821c';
+        ctx.font = subFont;
+        drawTrackedText(ctx, brandSub, textX + 1, centerY + 28, titleW - 2);
 
-        // Load real Nile Horizon logo PNG and center beside company name
         const logo = new Image();
         logo.crossOrigin = 'anonymous';
         logo.onload = () => {
           const aspect = logo.naturalWidth / (logo.naturalHeight || 1);
-          let drawW = logoSize;
-          let drawH = logoSize / aspect;
-          if (drawH > logoSize) {
-            drawH = logoSize;
-            drawW = logoSize * aspect;
-          }
-          const drawX = lockupLeft + (logoSize - drawW) / 2;
-          const drawY = centerY - drawH / 2 + 2;
+          const drawH = logoH;
+          const drawW = logoH * aspect;
+          const drawX = textX - logoGap - drawW;
+          const drawY = centerY - drawH / 2 - 4;
           ctx.drawImage(logo, drawX, drawY, drawW, drawH);
           previewImg.src = canvas.toDataURL('image/png');
         };
@@ -380,21 +480,151 @@
         logo.src = '/assets/extracted/logo.png';
       }
 
-      renderBanner();
+      function syncSignature() {
+        const name = document.getElementById('sig-name').value.trim() || 'Leul Mebrahtu';
+        const role = document.getElementById('sig-role').value.trim() || 'Chief Executive Officer';
+        const phone = document.getElementById('sig-phone').value.trim() || '+251 913 421 883';
+        const email =
+          document.getElementById('sig-email').value.trim() ||
+          'contact@nilehorizongeneraltrading.com';
+        const telHref = phone.replace(/(?!^\+)[^\d]/g, '');
+        const isNavy = bannerTheme === 'navy';
+
+        const bannerBg = isNavy ? '#091c34' : '#ffffff';
+        const bannerPad = isNavy ? '14px 16px 12px 16px' : '4px 0 6px 0';
+        const bannerRadius = isNavy ? 'border-radius: 6px;' : '';
+        const tagColor = isNavy ? '#cbd5e1' : '#334155';
+        const titleColor = isNavy ? '#ffffff' : '#112136';
+        const subColor = isNavy ? '#e3a734' : '#b8821c';
+        const bottomBarColor = isNavy ? '#e3a734' : '#112136';
+        const bottomBarHeight = isNavy ? '3px' : '4px';
+
+        sigEl.innerHTML = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 560px; font-family: Arial, Helvetica, sans-serif; color: #112136; border-collapse: collapse;">
+            <tr>
+              <td style="padding: 0 0 10px 0; font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; color: #334155;">
+                Kind Regards,
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0 0 2px 0; font-family: Arial, Helvetica, sans-serif; font-size: 17px; font-weight: 700; color: #112136; letter-spacing: 0.01em;">
+                ${esc(name)}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0 0 8px 0; font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; font-weight: 700; color: #b8821c;">
+                ${esc(role)}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 1px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #334155; line-height: 1.55;">
+                Contact &amp; WhatsApp: <a href="tel:${esc(telHref)}" style="color: #112136; text-decoration: none; font-weight: 700;">${esc(phone)}</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 1px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #334155; line-height: 1.55;">
+                Email: <a href="mailto:${esc(email)}" style="color: #0e5a8d; text-decoration: none;">${esc(email)}</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 1px 0 12px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #334155; line-height: 1.55;">
+                Web: <a href="https://www.nilehorizongeneraltrading.com" style="color: #0e5a8d; text-decoration: none;">nilehorizongeneraltrading.com</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: ${bannerPad}; background-color: ${bannerBg}; ${bannerRadius}">
+                <table cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;">
+                  <tr>
+                    <td style="vertical-align: middle; width: 100%; padding-right: 14px;">
+                      <div style="height: 2px; background-color: #e3a734; width: 100%;"></div>
+                      <div style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: ${tagColor}; padding-top: 6px; line-height: 1.35;">
+                        GRADE 5 | EPC &middot; CONSTRUCTION &amp;<br />ELECTROMECHANICAL WORKS
+                      </div>
+                    </td>
+                    <td style="vertical-align: middle; width: 40px; min-width: 40px; padding-right: 9px;">
+                      <img
+                        src="/assets/extracted/logo.png"
+                        alt="Nile Horizon"
+                        width="34"
+                        height="29"
+                        style="display: block; width: 34px; min-width: 34px; height: auto; border: 0;"
+                      />
+                    </td>
+                    <td style="vertical-align: middle; white-space: nowrap; text-align: left; font-family: Arial, Helvetica, sans-serif;">
+                      <div style="font-size: 15px; font-weight: 800; color: ${titleColor}; line-height: 1; letter-spacing: 0.04em;">
+                        NILE HORIZON
+                      </div>
+                      <div style="font-size: 7.6px; font-weight: 700; color: ${subColor}; letter-spacing: 0.16em; text-transform: uppercase; padding-top: 4px; line-height: 1;">
+                        GENERAL TRADING PLC
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" style="padding: 8px 0 0 0;">
+                      <div style="height: ${bottomBarHeight}; background-color: ${bottomBarColor}; width: 100%;"></div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0 3px 0; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #112136;">
+                Sheger City, Ethiopia
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; color: #64748b; line-height: 1.45;">
+                <strong>IMPORTANT:</strong> This email and any accompanying attachments are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you received this message in error, please notify
+                contact@nilehorizongeneraltrading.com immediately and delete it.
+              </td>
+            </tr>
+          </table>
+        `.trim();
+
+        topEl.innerHTML = `
+          <div style="font-family: Arial, Helvetica, sans-serif; color: #112136; line-height: 1.5;">
+            <div style="font-size: 13.5px; color: #334155; margin-bottom: 10px;">Kind Regards,</div>
+            <div style="font-size: 17px; font-weight: 700; color: #112136;">${esc(name)}</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #b8821c; margin-bottom: 8px;">${esc(role)}</div>
+            <div style="font-size: 12.5px; color: #334155;">Contact &amp; WhatsApp: <a href="tel:${esc(telHref)}" style="color: #112136; text-decoration: none; font-weight: 700;">${esc(phone)}</a></div>
+            <div style="font-size: 12.5px; color: #334155;">Email: <a href="mailto:${esc(email)}" style="color: #0e5a8d; text-decoration: none;">${esc(email)}</a></div>
+            <div style="font-size: 12.5px; color: #334155;">Web: <a href="https://www.nilehorizongeneraltrading.com" style="color: #0e5a8d; text-decoration: none;">nilehorizongeneraltrading.com</a></div>
+          </div>
+        `.trim();
+
+        bottomEl.innerHTML = `
+          <div style="font-family: Arial, Helvetica, sans-serif; text-align: center; line-height: 1.45; margin-top: 4px;">
+            <div style="font-size: 11px; font-weight: 700; color: #112136; margin-bottom: 3px;">Sheger City, Ethiopia</div>
+            <div style="font-size: 9.5px; color: #64748b;"><strong>IMPORTANT:</strong> This email and any accompanying attachments are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you received this message in error, please notify contact@nilehorizongeneraltrading.com immediately and delete it.</div>
+          </div>
+        `.trim();
+
+        renderBanner();
+      }
 
       function downloadBanner() {
         const link = document.createElement('a');
-        link.download = 'nile-horizon-banner.png';
+        link.download =
+          bannerTheme === 'navy'
+            ? 'nile-horizon-banner-navy.png'
+            : 'nile-horizon-banner.png';
         link.href = canvas.toDataURL('image/png');
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        showStatus('Downloaded nile-horizon-banner.png! Insert it in BlueMail with the picture icon.');
+        showStatus('Downloaded aligned banner PNG! Insert it in BlueMail with the picture icon.');
+      }
+
+      function toExternalEmailHtml(rawHtml) {
+        return rawHtml.replace(
+          /src="\/assets\/extracted\/logo\.png"/g,
+          'src="https://www.nilehorizongeneraltrading.com/assets/extracted/logo.png"'
+        );
       }
 
       async function copyElement(id, successMsg) {
         const el = document.getElementById(id);
-        const html = el.innerHTML.trim();
+        const html = toExternalEmailHtml(el.innerHTML.trim());
         const text = el.innerText.trim();
         try {
           if (navigator.clipboard && window.ClipboardItem) {
@@ -419,10 +649,15 @@
       }
 
       async function copyHtml() {
-        const html = sigEl.innerHTML.trim();
+        const html = toExternalEmailHtml(sigEl.innerHTML.trim());
         await navigator.clipboard.writeText(html);
         showStatus('Copied raw HTML code! Paste into Roundcube source view (< >).');
       }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncSignature);
+      }
+      syncSignature();
     </script>
   </body>
 </html>
