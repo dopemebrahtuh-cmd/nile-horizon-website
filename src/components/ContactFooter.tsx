@@ -716,19 +716,32 @@ export function ContactFooter({
             </div>
 
             <div className="mt-4 pt-4 border-t border-white/10 space-y-3">
-              <a
-                href={`mailto:${COMPANY_INFO.email}`}
-                aria-label={`Email Main Corporate Address: ${COMPANY_INFO.email}`}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 px-3.5 sm:px-4 py-2.5 rounded-lg bg-[#0d1d33]/75 border border-white/10 hover:border-asher-gold/55 transition-colors group text-left"
-              >
-                <span className="font-mono text-[9.5px] font-bold tracking-[0.12em] text-slate-400 uppercase shrink-0">
-                  CORPORATE &amp; GENERAL EMAIL
+              <div className="flex flex-col gap-1.5 px-3.5 sm:px-4 py-3 rounded-lg bg-[#0d1d33]/75 border border-white/10 hover:border-asher-gold/55 transition-colors text-left">
+                <span className="text-[10px] font-mono font-bold tracking-[0.14em] text-slate-400 uppercase">
+                  {COMPANY_INFO.ceoDeskLabel}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] min-[390px]:text-[12px] sm:text-[13px] font-medium text-asher-gold group-hover:text-white underline underline-offset-4 decoration-asher-gold/50 whitespace-nowrap">
-                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{COMPANY_INFO.email}</span>
-                </span>
-              </a>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3">
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    aria-label={`Email Main Corporate Address: ${COMPANY_INFO.email}`}
+                    className="inline-flex items-center gap-1.5 text-[11px] min-[390px]:text-[12px] sm:text-[13px] font-medium text-asher-gold hover:text-white underline underline-offset-4 decoration-asher-gold/50 whitespace-nowrap transition-colors"
+                  >
+                    <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{COMPANY_INFO.email}</span>
+                  </a>
+                  <span aria-hidden="true" className="hidden sm:inline text-white/25 select-none">
+                    |
+                  </span>
+                  <a
+                    href={COMPANY_INFO.ceoPhoneHref}
+                    aria-label={`Call Corporate Office: ${COMPANY_INFO.ceoPhone}`}
+                    className="inline-flex items-center gap-1.5 font-mono text-[12.5px] sm:text-[13px] font-semibold tabular-nums text-white hover:text-asher-gold whitespace-nowrap shrink-0 transition-colors"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-asher-gold shrink-0" aria-hidden="true" />
+                    <span>{COMPANY_INFO.ceoPhone}</span>
+                  </a>
+                </div>
+              </div>
 
               <div className="pt-1 flex flex-col items-center gap-1">
                 <p className="text-[11.5px] text-slate-300">{COMPANY_INFO.emailSubtext}</p>

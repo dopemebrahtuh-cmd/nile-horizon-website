@@ -63,19 +63,19 @@ function generateSupportReply(rawInput: string): {
 
   if (/(quote|price|pricing|cost|estimate|tender|bid|proposal|rfp|rfq|hire|callback)/.test(q)) {
     return {
-      text: `We prepare fast, tailored proposals for both civil construction and electromechanical tenders. Share your project scope, location, and timeline through our Request an Engineering Consultation form, email ${COMPANY_INFO.email}, or call our Executive & Tender Desk at +251 91 342 1883.`,
+      text: `We prepare fast, tailored proposals for both civil construction and electromechanical tenders. Share your project scope, location, and timeline through our Request an Engineering Consultation form, email ${COMPANY_INFO.tendersEmail}, or call our Tender & Bid Management Desk at +251 92 034 3596.`,
       actions: [
         { label: 'Request a Quote', type: 'quote', value: 'tenders' },
-        { label: 'Email Us', type: 'mailto', value: COMPANY_INFO.email },
+        { label: 'Email Tenders Desk', type: 'mailto', value: COMPANY_INFO.tendersEmail },
       ],
     };
   }
 
   if (/(phone|call|number|email|mail|contact|reach|desk|whatsapp|telegram)/.test(q)) {
     return {
-      text: `You can reach our desks directly:\n• Executive & Tender Desk: ${COMPANY_INFO.tendersEmail} | +251 91 342 1883\n• Operations Desk: ${COMPANY_INFO.infoEmail} | +251 91 380 0644\n• Projects & Procurement Desk: ${COMPANY_INFO.procurementEmail} | +251 91 900 7225\n• Corporate Email: ${COMPANY_INFO.email}`,
+      text: `You can reach our desks directly:\n• Tender & Bid Management Desk: ${COMPANY_INFO.tendersEmail} | +251 92 034 3596\n• Operations Desk: ${COMPANY_INFO.infoEmail} | +251 91 380 0644\n• Projects & Procurement Desk: ${COMPANY_INFO.procurementEmail} | +251 91 900 7225\n• Corporate & General: ${COMPANY_INFO.email} | +251 91 342 1883`,
       actions: [
-        { label: 'Call Executive Desk', type: 'tel', value: '+251913421883' },
+        { label: 'Call Tender Desk', type: 'tel', value: '+251920343596' },
         { label: 'Send Email', type: 'mailto', value: COMPANY_INFO.email },
       ],
     };
@@ -142,7 +142,7 @@ function generateSupportReply(rawInput: string): {
 
   if (/(hour|open|time|24\/7|emergency|dispatch|weekend)/.test(q)) {
     return {
-      text: 'Our Procurement and Operations desks respond during business hours with a 24-hour target on tender inquiries. Call +251 91 380 0644 for operations or +251 91 342 1883 for procurement.',
+      text: 'Our Procurement and Operations desks respond during business hours with a 24-hour target on tender inquiries. Call +251 91 380 0644 for operations or +251 91 900 7225 for procurement.',
       actions: [{ label: 'Call Operations', type: 'tel', value: '+251913800644' }],
     };
   }

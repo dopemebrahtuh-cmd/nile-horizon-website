@@ -46,9 +46,9 @@ export const COMPANY_INFO = {
   googleReviewUrl: 'https://g.page/r/CWD9QVFv9tmGEBI/review',
   phones: [
     {
-      number: '+251 91 342 1883',
-      href: 'tel:+251913421883',
-      desk: 'EXECUTIVE & TENDER DESK',
+      number: '+251 92 034 3596',
+      href: 'tel:+251920343596',
+      desk: 'TENDER & BID MANAGEMENT DESK',
       email: 'tenders@nilehorizongeneraltrading.com',
     },
     {
@@ -64,6 +64,9 @@ export const COMPANY_INFO = {
       email: 'procurement@nilehorizongeneraltrading.com',
     },
   ],
+  ceoDeskLabel: 'CORPORATE & GENERAL',
+  ceoPhone: '+251 91 342 1883',
+  ceoPhoneHref: 'tel:+251913421883',
   complianceTitle: 'ZERO LOST-TIME INJURY TARGET',
   complianceSub: 'Aligned with ISO 9001, ISO 45001 & ISO 14001 Management Frameworks',
   credentials: ['GRADE 5 LICENSED CONTRACTOR', 'COMMERCIAL, TIN & VAT REGISTERED'],

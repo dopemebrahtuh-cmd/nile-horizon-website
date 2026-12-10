@@ -247,7 +247,7 @@ export function Header({
           <div className="mt-6 flex items-center justify-start gap-3.5">
             <a
               href="tel:+251913421883"
-              aria-label="Call Nile Horizon Executive & Tender Desk"
+              aria-label="Call Nile Horizon Corporate Office"
               className="h-[50px] w-[50px] rounded-md bg-asher-gold hover:bg-asher-gold-light text-asher-navy inline-flex items-center justify-center transition-colors shrink-0"
             >
               <Phone className="h-5.5 w-5.5 fill-current" strokeWidth={1.6} aria-hidden="true" />

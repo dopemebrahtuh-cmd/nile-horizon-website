@@ -121,7 +121,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     featuredOnHome: true,
     question: 'How can I request a tender consultation or submit an RFP / BOQ package?',
     answer:
-      'Use the Request an Engineering Consultation form below, email RFP packages or BOQs directly to tenders@nilehorizongeneraltrading.com (or general inquiries to contact@nilehorizongeneraltrading.com), or call our Executive & Tender Desk at +251 91 342 1883.',
+      'Use the Request an Engineering Consultation form below, email RFP packages or BOQs directly to tenders@nilehorizongeneraltrading.com (or general inquiries to contact@nilehorizongeneraltrading.com), or call our Tender & Bid Management Desk at +251 92 034 3596.',
   },
 ];
 
@@ -227,7 +227,7 @@ export function FaqSection({
                               <p>
                                 Use the Request an Engineering Consultation form at the bottom of any
                                 page, submit RFP / BOQ packages directly to our Estimating Desk, or
-                                call our Executive &amp; Tender Desk.
+                                call our Tender &amp; Bid Management Desk.
                               </p>
                               <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
                                 <a
@@ -249,11 +249,11 @@ export function FaqSection({
                                   <span>{COMPANY_INFO.email}</span>
                                 </a>
                                 <a
-                                  href="tel:+251913421883"
+                                  href="tel:+251920343596"
                                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-asher-navy-deep border border-asher-gold/40 text-asher-gold hover:text-white hover:border-asher-gold transition-colors font-mono text-xs font-semibold whitespace-nowrap"
                                 >
                                   <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                                  <span>+251 91 342 1883</span>
+                                  <span>+251 92 034 3596</span>
                                 </a>
                               </div>
                             </div>
