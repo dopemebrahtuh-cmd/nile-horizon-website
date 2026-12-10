@@ -78,35 +78,37 @@ export function Header({
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-200 border-b ${
           scrolled
-            ? 'bg-[#0b1b2e]/97 backdrop-blur-xl border-white/12 shadow-[0_8px_24px_rgba(3,10,20,0.55)]'
-            : 'bg-[#0d3b62]/78 backdrop-blur-md border-white/10'
+            ? 'bg-[#07172b]/98 backdrop-blur-xl border-white/12 shadow-[0_8px_24px_rgba(3,10,20,0.55)]'
+            : 'bg-[#091c34]/95 backdrop-blur-md border-white/10'
         }`}
       >
-        <div className="mx-auto max-w-[1220px] h-[62px] sm:h-[66px] px-4 sm:px-7 flex items-center justify-between gap-4 sm:gap-6">
+        <div
+          className={`mx-auto max-w-[1220px] px-5 sm:px-8 flex items-center justify-between gap-4 sm:gap-6 transition-[height] duration-200 ${
+            scrolled ? 'h-[56px] sm:h-[60px]' : 'h-[62px] sm:h-[66px]'
+          }`}
+        >
           {/* Logo + Stacked Wordmark */}
           <button
             type="button"
             onClick={() => handleSelect('home')}
-            className="inline-flex items-center gap-2.5 sm:gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-asher-gold"
+            className="inline-flex items-center gap-3 sm:gap-3.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-asher-gold"
           >
-            <span className="inline-flex items-center justify-center h-10 w-11 sm:h-10 sm:w-12 rounded-lg bg-white/12 ring-1 ring-white/22 p-1 shadow-[0_0_12px_rgba(255,255,255,0.14)] shrink-0">
-              <img
-                src={SITE_ASSETS.logo}
-                alt="Nile Horizon logo"
-                className="h-full w-full object-contain brightness-110 contrast-105 drop-shadow-[0_0_4px_rgba(255,255,255,0.35)]"
-              />
-            </span>
-            <span className="flex flex-col justify-center gap-1 leading-none">
-              <span className="font-display text-[15.5px] sm:text-lg font-extrabold tracking-wide text-white leading-none">
+            <img
+              src={SITE_ASSETS.logo}
+              alt="Nile Horizon logo"
+              className="h-[28px] w-auto sm:h-[32px] object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+            />
+            <span className="inline-flex flex-col items-start justify-center leading-none">
+              <span className="font-display text-[15.5px] sm:text-[17px] font-extrabold tracking-[0.04em] text-white leading-none whitespace-nowrap">
                 {COMPANY_INFO.brandShort}
-              </span>{' '}
-              <span className="font-display text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.2em] text-white/80 uppercase leading-none">
+              </span>
+              <span className="mt-1 font-display text-[8px] sm:text-[8.5px] font-semibold tracking-[0.16em] sm:tracking-[0.18em] text-asher-gold uppercase leading-none whitespace-nowrap">
                 GENERAL TRADING PLC
               </span>
             </span>
           </button>
 
-          {/* Clean 5-link desktop category nav matching Asher Power */}
+          {/* Clean desktop category nav */}
           <nav
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-7 text-sm font-semibold text-white/92"
@@ -143,7 +145,7 @@ export function Header({
               onClick={() => onRequestProposal()}
               className="hidden lg:inline-flex items-center justify-center px-5 py-2 text-sm font-bold text-asher-gold border-2 border-asher-gold hover:bg-asher-gold hover:text-asher-navy rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Quick Quote
+              Submit Tender / Inquiry
             </button>
 
             <button
@@ -159,7 +161,7 @@ export function Header({
         </div>
       </header>
 
-      {/* EXACT Asher Power full-screen dark navy menu (matches screenshot 20-40-23) */}
+      {/* Full-screen dark navy menu */}
       {menuOpen && (
         <div
           role="dialog"
@@ -168,25 +170,23 @@ export function Header({
           className="fixed inset-0 z-[60] bg-asher-navy px-6 sm:px-10 pb-10 overflow-y-auto flex flex-col"
         >
           {/* Sticky top bar so the gold close X button never scrolls out of view on mobile */}
-          <div className="sticky top-0 z-10 -mx-6 sm:-mx-10 px-6 sm:px-10 py-3.5 bg-asher-navy/95 backdrop-blur-md border-b border-white/10 flex items-center justify-between gap-4">
+          <div className="sticky top-0 z-10 -mx-6 sm:-mx-10 px-6 sm:px-10 py-3.5 bg-[#091c34]/96 backdrop-blur-md border-b border-white/10 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={() => handleSelect('home')}
               aria-label="Return to Home page"
-              className="inline-flex items-center gap-2.5 cursor-pointer shrink-0"
+              className="inline-flex items-center gap-3 cursor-pointer shrink-0"
             >
-              <span className="inline-flex items-center justify-center rounded-lg bg-white/12 ring-1 ring-white/22 px-1.5 py-1 shadow-[0_0_12px_rgba(255,255,255,0.14)] shrink-0">
-                <img
-                  src={SITE_ASSETS.logo}
-                  alt="Nile Horizon logo"
-                  className="h-8 w-auto object-contain brightness-110 contrast-105 drop-shadow-[0_0_4px_rgba(255,255,255,0.35)]"
-                />
-              </span>
-              <span className="flex flex-col text-left leading-none">
-                <span className="font-display text-sm font-extrabold tracking-wide text-white">
+              <img
+                src={SITE_ASSETS.logo}
+                alt="Nile Horizon logo"
+                className="h-[28px] w-auto object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+              />
+              <span className="inline-flex flex-col items-start text-left leading-none">
+                <span className="font-display text-[15.5px] font-extrabold tracking-[0.04em] text-white leading-none whitespace-nowrap">
                   {COMPANY_INFO.brandShort}
-                </span>{' '}
-                <span className="mt-0.5 font-display text-[8px] font-semibold tracking-[0.2em] text-white/75 uppercase">
+                </span>
+                <span className="mt-1 font-display text-[8px] font-semibold tracking-[0.16em] text-asher-gold uppercase leading-none whitespace-nowrap">
                   GENERAL TRADING PLC
                 </span>
               </span>
@@ -258,9 +258,9 @@ export function Header({
                 setMenuOpen(false);
                 onRequestProposal();
               }}
-              className="h-[50px] px-7 text-base font-display font-bold text-asher-gold border-2 border-asher-gold hover:bg-asher-gold hover:text-asher-navy rounded-md transition-colors cursor-pointer whitespace-nowrap"
+              className="h-[50px] px-6 text-sm sm:text-base font-display font-bold text-asher-gold border-2 border-asher-gold hover:bg-asher-gold hover:text-asher-navy rounded-md transition-colors cursor-pointer whitespace-nowrap"
             >
-              Quick Quote
+              Submit Tender / Inquiry
             </button>
           </div>
         </div>

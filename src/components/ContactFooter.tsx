@@ -32,6 +32,7 @@ interface InquiryFormState {
   executiveEmail: string;
   countryCode: string;
   phone: string;
+  inquiryType: string;
   discipline: string;
   projectScope: string;
   website: string;
@@ -86,6 +87,7 @@ export function ContactFooter({
     executiveEmail: '',
     countryCode: '+251',
     phone: '',
+    inquiryType: TENDER_PORTAL_CONTENT.inquiryTypes[0],
     discipline: selectedDiscipline || TENDER_PORTAL_CONTENT.disciplines[0],
     projectScope: '',
     website: '',
@@ -94,18 +96,26 @@ export function ContactFooter({
   const [submitting, setSubmitting] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [inquiryTypeOpen, setInquiryTypeOpen] = useState(false);
   const [disciplineOpen, setDisciplineOpen] = useState(false);
+  const inquiryTypeRef = useRef<HTMLDivElement | null>(null);
   const disciplineRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!disciplineOpen) return;
+    if (!inquiryTypeOpen && !disciplineOpen) return;
     const handlePointerDown = (event: MouseEvent) => {
+      if (inquiryTypeRef.current && !inquiryTypeRef.current.contains(event.target as Node)) {
+        setInquiryTypeOpen(false);
+      }
       if (disciplineRef.current && !disciplineRef.current.contains(event.target as Node)) {
         setDisciplineOpen(false);
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDisciplineOpen(false);
+      if (event.key === 'Escape') {
+        setInquiryTypeOpen(false);
+        setDisciplineOpen(false);
+      }
     };
     document.addEventListener('mousedown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
@@ -113,7 +123,7 @@ export function ContactFooter({
       document.removeEventListener('mousedown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [disciplineOpen]);
+  }, [inquiryTypeOpen, disciplineOpen]);
 
   useEffect(() => {
     if (selectedDiscipline) {
@@ -173,6 +183,7 @@ export function ContactFooter({
           contactName: form.contactName.trim(),
           executiveEmail: form.executiveEmail.trim(),
           phone: fullPhone,
+          inquiryType: form.inquiryType,
           discipline: form.discipline,
           projectScope: form.projectScope.trim(),
           _website: form.website,
@@ -209,6 +220,7 @@ export function ContactFooter({
       executiveEmail: '',
       countryCode: '+251',
       phone: '',
+      inquiryType: TENDER_PORTAL_CONTENT.inquiryTypes[0],
       discipline: TENDER_PORTAL_CONTENT.disciplines[0],
       projectScope: '',
       website: '',
@@ -218,10 +230,10 @@ export function ContactFooter({
     setSubmitted(false);
   };
 
-  const mailtoHref = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
-    `Callback Request (${form.discipline}) — ${form.entityName}`
+  const mailtoHref = `mailto:${COMPANY_INFO.tendersEmail}?subject=${encodeURIComponent(
+    `${form.inquiryType} (${form.discipline}) — ${form.entityName}`
   )}&body=${encodeURIComponent(
-    `Company / Organisation: ${form.entityName}\nContact Name & Title: ${form.contactName || 'Not provided'}\nEmail: ${form.executiveEmail}\nPhone: ${fullPhone || 'Not provided'}\nInfrastructure Discipline: ${form.discipline}\n\nProject Scope / Technical Requirements:\n${form.projectScope}`
+    `Company / Organisation: ${form.entityName}\nContact Name & Title: ${form.contactName || 'Not provided'}\nEmail: ${form.executiveEmail}\nPhone: ${fullPhone || 'Not provided'}\nInquiry Classification: ${form.inquiryType}\nInfrastructure Discipline: ${form.discipline}\n\nProject Scope / Technical Requirements:\n${form.projectScope}`
   )}`;
 
   const fieldBoxBase =
@@ -416,6 +428,83 @@ export function ContactFooter({
                 )}
               </div>
 
+              <div ref={inquiryTypeRef} className="relative">
+                <label
+                  id="inquiry-type-label"
+                  htmlFor="inquiry-type-trigger"
+                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
+                >
+                  Inquiry Classification *
+                </label>
+                <input type="hidden" name="inquiryType" value={form.inquiryType} />
+                <button
+                  id="inquiry-type-trigger"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded={inquiryTypeOpen}
+                  aria-labelledby="inquiry-type-label inquiry-type-trigger"
+                  onClick={() => {
+                    setDisciplineOpen(false);
+                    setInquiryTypeOpen((prev) => !prev);
+                  }}
+                  className={`${fieldBoxBase} flex items-center justify-between gap-3 text-left cursor-pointer ${
+                    inquiryTypeOpen
+                      ? 'border-asher-gold ring-1 ring-asher-gold/40'
+                      : 'border-white/18 hover:border-white/30'
+                  }`}
+                >
+                  <span className="truncate">{form.inquiryType}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-asher-gold shrink-0 transition-transform duration-200 ${
+                      inquiryTypeOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {inquiryTypeOpen && (
+                  <ul
+                    role="listbox"
+                    aria-labelledby="inquiry-type-label"
+                    className="absolute left-0 right-0 z-40 mt-1.5 max-h-64 overflow-y-auto rounded-lg bg-[#0b192c] border border-asher-gold/45 shadow-[0_18px_42px_rgba(3,10,20,0.82)] divide-y divide-white/8 py-1"
+                  >
+                    {TENDER_PORTAL_CONTENT.inquiryTypes.map((opt) => {
+                      const isSelected = form.inquiryType === opt;
+                      return (
+                        <li key={opt} role="option" aria-selected={isSelected}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setForm((prev) => ({ ...prev, inquiryType: opt }));
+                              setInquiryTypeOpen(false);
+                            }}
+                            className={`w-full px-3.5 py-2.5 text-left text-[13.5px] sm:text-sm flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-asher-gold/15 text-asher-gold font-semibold'
+                                : 'text-slate-100 hover:bg-white/6 hover:text-white'
+                            }`}
+                          >
+                            <span className="leading-snug">{opt}</span>
+                            {isSelected ? (
+                              <Check
+                                className="h-4 w-4 text-asher-gold shrink-0"
+                                strokeWidth={2.5}
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <span
+                                className="h-3.5 w-3.5 rounded-full border border-white/25 shrink-0"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+
               <div ref={disciplineRef} className="relative">
                 <label
                   id="discipline-label"
@@ -431,7 +520,10 @@ export function ContactFooter({
                   aria-haspopup="listbox"
                   aria-expanded={disciplineOpen}
                   aria-labelledby="discipline-label discipline-trigger"
-                  onClick={() => setDisciplineOpen((prev) => !prev)}
+                  onClick={() => {
+                    setInquiryTypeOpen(false);
+                    setDisciplineOpen((prev) => !prev);
+                  }}
                   className={`${fieldBoxBase} flex items-center justify-between gap-3 text-left cursor-pointer ${
                     disciplineOpen
                       ? 'border-asher-gold ring-1 ring-asher-gold/40'
@@ -521,15 +613,15 @@ export function ContactFooter({
                 )}
               </div>
 
-              {/* Direct email link for heavy engineering tender files / BOQs */}
+              {/* Direct tender desk email link for heavy engineering packages / BOQs */}
               <p className="text-[11.5px] text-slate-300/90 leading-relaxed">
                 Sending tender packages, BOQs, or drawings (.PDF, .DWG, .XLSX, .ZIP)? Email files
-                directly to:
+                directly to our Tender &amp; Estimating Desk:
                 <a
-                  href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent('Tender Package / BOQ Submission')}`}
+                  href={`mailto:${COMPANY_INFO.tendersEmail}?subject=${encodeURIComponent('Tender Package / BOQ Submission')}`}
                   className="mt-1 block font-medium text-asher-gold hover:text-white underline underline-offset-4 break-words"
                 >
-                  {COMPANY_INFO.email}
+                  {COMPANY_INFO.tendersEmail}
                 </a>
               </p>
 
@@ -608,15 +700,52 @@ export function ContactFooter({
               ))}
             </div>
 
-            <div className="mt-4 pt-4 border-t border-white/10 flex flex-col items-center">
-              <a
-                href={`mailto:${COMPANY_INFO.email}`}
-                className="inline-flex items-center gap-1.5 text-[12px] sm:text-sm font-medium text-asher-gold underline underline-offset-4 decoration-asher-gold/60 hover:text-white hover:decoration-white transition-colors whitespace-nowrap"
-              >
-                <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{COMPANY_INFO.email}</span>
-              </a>
-              <p className="mt-1 text-[11.5px] text-slate-300">{COMPANY_INFO.emailSubtext}</p>
+            <div className="mt-4 pt-4 border-t border-white/10 space-y-3">
+              <div className="grid grid-cols-1 gap-2.5 text-left sm:text-center">
+                <a
+                  href={`mailto:${COMPANY_INFO.tendersEmail}`}
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 px-3.5 py-2.5 rounded-lg bg-[#0d1d33]/75 border border-white/10 hover:border-asher-gold/55 transition-colors group"
+                >
+                  <span className="font-mono text-[9.5px] font-bold tracking-[0.12em] text-slate-400 uppercase shrink-0">
+                    TENDER &amp; ESTIMATING DESK
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] min-[390px]:text-[12px] sm:text-[13px] font-medium text-asher-gold group-hover:text-white underline underline-offset-4 decoration-asher-gold/50 whitespace-nowrap">
+                    <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{COMPANY_INFO.tendersEmail}</span>
+                  </span>
+                </a>
+                <a
+                  href={`mailto:${COMPANY_INFO.procurementEmail}`}
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 px-3.5 py-2.5 rounded-lg bg-[#0d1d33]/75 border border-white/10 hover:border-asher-gold/55 transition-colors group"
+                >
+                  <span className="font-mono text-[9.5px] font-bold tracking-[0.12em] text-slate-400 uppercase shrink-0">
+                    SUPPLY &amp; PROCUREMENT DESK
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] min-[390px]:text-[12px] sm:text-[13px] font-medium text-asher-gold group-hover:text-white underline underline-offset-4 decoration-asher-gold/50 whitespace-nowrap">
+                    <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{COMPANY_INFO.procurementEmail}</span>
+                  </span>
+                </a>
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 px-3.5 py-2.5 rounded-lg bg-[#0d1d33]/75 border border-white/10 hover:border-asher-gold/55 transition-colors group"
+                >
+                  <span className="font-mono text-[9.5px] font-bold tracking-[0.12em] text-slate-400 uppercase shrink-0">
+                    CORPORATE &amp; GENERAL
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] min-[390px]:text-[12px] sm:text-[13px] font-medium text-asher-gold group-hover:text-white underline underline-offset-4 decoration-asher-gold/50 whitespace-nowrap">
+                    <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{COMPANY_INFO.email}</span>
+                  </span>
+                </a>
+              </div>
+
+              <div className="pt-1 flex flex-col items-center gap-1">
+                <p className="text-[11.5px] text-slate-300">{COMPANY_INFO.emailSubtext}</p>
+                <p className="text-[11px] font-medium text-asher-gold/90">
+                  {COMPANY_INFO.emergencySupportNote}
+                </p>
+              </div>
             </div>
 
             <div className="mt-5 pt-5 border-t border-white/12 flex flex-col items-center">
@@ -693,19 +822,17 @@ export function ContactFooter({
 
         {/* Corporate Identity, Summary & Registration Credentials */}
         <div className="mt-8 pt-7 border-t border-white/10 text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2.5">
-            <span className="inline-flex items-center justify-center rounded-lg bg-white/12 ring-1 ring-white/22 px-1.5 py-1 shrink-0">
-              <img
-                src={SITE_ASSETS.logo}
-                alt="Nile Horizon logo"
-                className="h-7 w-auto object-contain brightness-110 contrast-105"
-              />
-            </span>
-            <span className="flex flex-col text-left leading-none">
-              <span className="font-display text-sm font-extrabold tracking-wide text-white">
+          <div className="inline-flex items-center gap-3">
+            <img
+              src={SITE_ASSETS.logo}
+              alt="Nile Horizon logo"
+              className="h-[28px] w-auto object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+            />
+            <span className="inline-flex flex-col items-start text-left leading-none">
+              <span className="font-display text-[15.5px] font-extrabold tracking-[0.04em] text-white leading-none whitespace-nowrap">
                 {COMPANY_INFO.brandShort}
-              </span>{' '}
-              <span className="mt-0.5 font-display text-[8px] font-semibold tracking-[0.2em] text-white/75 uppercase">
+              </span>
+              <span className="mt-1 font-display text-[8px] font-semibold tracking-[0.16em] text-asher-gold uppercase leading-none whitespace-nowrap">
                 GENERAL TRADING PLC
               </span>
             </span>
@@ -728,7 +855,9 @@ export function ContactFooter({
             <span aria-hidden="true" className="hidden sm:inline text-white/30">
               ·
             </span>
-            <span className="text-slate-300">Commercial &amp; Tax / TIN Registered</span>
+            <span className="text-slate-300">
+              Commercial, TIN &amp; VAT Registered (Tax Clearance Available on Request)
+            </span>
           </div>
 
           <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-mono">

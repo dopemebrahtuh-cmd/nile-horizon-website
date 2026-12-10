@@ -30,10 +30,13 @@ export const COMPANY_INFO = {
     'Pioneering heavyweight logistics, structural civil engineering supply, and sovereign utility infrastructure across East Africa.',
   headquartersLabel: 'CORPORATE HEADQUARTERS',
   headquarters: 'New Ambo Rd, Melka Nono Sub City, Bero Woreda, Sheger City, 1000, Ethiopia',
-  tradeRegistration: 'Trade Registration No: ET-MTC-2026-948271',
   email: 'contact@nilehorizongeneraltrading.com',
+  tendersEmail: 'tenders@nilehorizongeneraltrading.com',
+  procurementEmail: 'procurement@nilehorizongeneraltrading.com',
   careersEmail: 'careers@nilehorizongeneraltrading.com',
   emailSubtext: 'Mon–Fri: 8:30 AM – 5:30 PM · Sat: 9:00 AM – 12:30 PM EAT',
+  emergencySupportNote:
+    '24/7 Emergency Field Escalation available for active SLA & utility clients.',
   googleMapsUrl: 'https://www.google.com/maps?cid=9717068628993637728',
   googleBusinessProfileUrl: 'https://g.page/r/CWD9QVFv9tmGEBI',
   googleMapsDirectionsUrl:
@@ -46,8 +49,8 @@ export const COMPANY_INFO = {
     { number: '+251 91 900 7225', href: 'tel:+251919007225', desk: 'PROJECTS & PROCUREMENT DESK' },
   ],
   complianceTitle: 'ZERO LOST-TIME INJURY TARGET',
-  complianceSub: 'Aligned with ISO 9001 & ISO 45001 Management Frameworks',
-  credentials: ['GRADE 5 LICENSED CONTRACTOR', 'COMMERCIAL & TIN REGISTERED'],
+  complianceSub: 'Aligned with ISO 9001, ISO 45001 & ISO 14001 Management Frameworks',
+  credentials: ['GRADE 5 LICENSED CONTRACTOR', 'COMMERCIAL, TIN & VAT REGISTERED'],
   sovereignReliability: {
     title: 'SOVEREIGN RELIABILITY',
     body: 'Fully licensed for pan-African cross-border strategic material transit and industrial equipment procurement.',
@@ -108,7 +111,7 @@ export const ABOUT_CONTENT = {
       title: 'Civil & Telecom Infrastructure',
       description:
         'Commercial structures, tower foundations, equipment shelters, and site civil works delivered from site establishment through handover under one accountable contract.',
-      disciplineOption: 'Modern Construction & Structural Steelwork',
+      disciplineOption: 'Commercial & Technical Facilities',
       accent: 'blue' as const,
     },
     {
@@ -117,7 +120,7 @@ export const ABOUT_CONTENT = {
       title: 'Structural Steelwork & Roads',
       description:
         'Heavy structural steel fabrication, lattice frame erection, civil grading, and reinforced industrial foundations executed to strict engineering tolerances.',
-      disciplineOption: 'Modern Construction & Structural Steelwork',
+      disciplineOption: 'Site Access, Trenching & Civil Works',
       accent: 'gold' as const,
     },
     {
@@ -126,7 +129,7 @@ export const ABOUT_CONTENT = {
       title: 'Power & Electromechanical Works',
       description:
         'Substation civil and EM works, distribution networks, backup power, switchgear rooms, HVAC, and SCADA integration delivered within our licensed scope.',
-      disciplineOption: 'Power Line & Substation Civil / EM Works',
+      disciplineOption: 'Substations & Critical Power Systems',
       accent: 'blue' as const,
     },
     {
@@ -199,7 +202,7 @@ export const CAPABILITIES_CONTENT = {
       description:
         'Data centre structural shells, switching centres, commercial multi-storey RC frames, heavy industrial slabs, and structural steelwork delivered within Grade 5 scope.',
       ctaLabel: 'Request Technical Scope / BOQ Review',
-      disciplineOption: 'Modern Construction & Structural Steelwork',
+      disciplineOption: 'Commercial & Technical Facilities',
       image: SITE_ASSETS.capFacilities,
       imageAlt: 'Commercial and technical building facade envelope and reinforced concrete frame',
     },
@@ -211,7 +214,7 @@ export const CAPABILITIES_CONTENT = {
       description:
         'Remote telecom site access roads, granular base and asphalt surfacing, reinforced storm drainage culverts, and fibre-optic trenching & HDPE duct banks.',
       ctaLabel: 'Request Technical Scope / BOQ Review',
-      disciplineOption: 'Modern Construction & Structural Steelwork',
+      disciplineOption: 'Site Access, Trenching & Civil Works',
       image: SITE_ASSETS.capSiteAccess,
       imageAlt: 'Corridor grading, earthworks, and site access civil road preparation',
     },
@@ -223,7 +226,7 @@ export const CAPABILITIES_CONTENT = {
       description:
         'Greenfield galvanised lattice towers, guyed masts, rooftop passive mounts, tower foundations, equipment shelters, earthing rings, and microwave RF integration.',
       ctaLabel: 'Submit Vendor Pre-Qualification Inquiry',
-      disciplineOption: 'Telecom Infrastructure & Tower Works',
+      disciplineOption: 'Telecom Towers & Passive Infrastructure',
       image: SITE_ASSETS.capTelecomCivil,
       imageAlt: 'Galvanised lattice telecommunications tower and RF antenna array',
     },
@@ -235,7 +238,7 @@ export const CAPABILITIES_CONTENT = {
       description:
         'Dedicated enterprise power feeders, ring main units (RMUs), HV/MV corridor subcontracting works, industrial earthing/grounding, and live-line O&M support.',
       ctaLabel: 'Request Technical Scope / BOQ Review',
-      disciplineOption: 'Distribution & MV/HV Power Works',
+      disciplineOption: 'Grid Connections & HV/MV Lines',
       image: SITE_ASSETS.capHvTower,
       imageAlt: 'High-voltage 400kV steel lattice transmission tower and overhead conductor span',
     },
@@ -247,7 +250,7 @@ export const CAPABILITIES_CONTENT = {
       description:
         'Substation civil plinths, step-up and distribution transformer bays (400 kVA–50 MVA), prime/standby diesel generator synchronisation, and Automatic Transfer Switches (ATS).',
       ctaLabel: 'Request Technical Scope / BOQ Review',
-      disciplineOption: 'Power Line & Substation Civil / EM Works',
+      disciplineOption: 'Substations & Critical Power Systems',
       image: SITE_ASSETS.capSubstation,
       imageAlt: 'Heavy oil-immersed power transformer bay inside a utility substation',
     },
@@ -259,7 +262,7 @@ export const CAPABILITIES_CONTENT = {
       description:
         'Off-grid telecom hybrid power systems (Solar PV + Lithium BESS + rectifiers) and collector grid-tie packages engineered to slash diesel runtime on remote tower sites.',
       ctaLabel: 'Request Technical Scope / BOQ Review',
-      disciplineOption: 'Renewable Energy & Green Grid Systems',
+      disciplineOption: 'Telecom Hybrid Solar & BESS',
       image: SITE_ASSETS.capRenewable,
       imageAlt: 'Commercial hybrid solar photovoltaic array and lithium BESS container beside a telecom tower site',
     },
@@ -271,7 +274,7 @@ export const CAPABILITIES_CONTENT = {
       description:
         'LV/MV PCC switchgear lineups, PLC automation, automated ATS/BMS power transfer, smart power metering, relay protection racks, and remote site telemetry.',
       ctaLabel: 'Request Technical Scope / BOQ Review',
-      disciplineOption: 'Switchgear, Building Automation & Control Panels',
+      disciplineOption: 'SCADA, Switchgear & Site Telemetry',
       image: SITE_ASSETS.capAutomation,
       imageAlt: 'Industrial medium- and low-voltage PCC switchgear lineup room',
     },
@@ -283,7 +286,7 @@ export const CAPABILITIES_CONTENT = {
       description:
         'Data centre precision CRAC/CRAH cooling, telecom equipment shelter thermal management, chilled-water plants, and commercial ductwork & AHU systems.',
       ctaLabel: 'Request Technical Scope / BOQ Review',
-      disciplineOption: 'Commercial HVAC & Air Handling Solutions',
+      disciplineOption: 'Data Centre Cooling & Industrial HVAC',
       image: SITE_ASSETS.capHvac,
       imageAlt: 'Commercial condenser units and precision cooling plant installation',
     },
@@ -295,7 +298,7 @@ export const CAPABILITIES_CONTENT = {
       description:
         'Turnkey DC fast-charging hubs (120 kW–360 kW), dedicated distribution transformer tie-ins, civil duct banks, protective bollards, and smart load management.',
       ctaLabel: 'Request Technical Scope / BOQ Review',
-      disciplineOption: 'Renewable Energy & Green Grid Systems',
+      disciplineOption: 'DC Fast-Charging & Fleet Energy Hubs',
       image: SITE_ASSETS.capEvCharging,
       imageAlt: 'Commercial electric fleet DC fast-charging hub installation',
     },
@@ -307,59 +310,59 @@ export const VALUES_CONTENT = {
   headlineLead: 'Our',
   headlineAccent: 'Values',
   intro:
-    'At Nile Horizon, our work is driven by clear engineering values. They serve as our benchmark and guideline to ensure every project we undertake upholds the standards we believe in. We bring our best to our organisation every day, and our values reflect that commitment.',
+    'At Nile Horizon, every contract is governed by institutional accountability, ethical procurement, and engineering rigour. Our six core values establish clear operating benchmarks across corporate governance, statutory labour compliance, HSE controls, and client delivery.',
   pillars: [
     {
       id: 'mission-first',
-      tag: 'OPERATIONAL DISCIPLINE',
-      title: 'MISSION FIRST',
+      tag: 'PILLAR 01 · GOVERNANCE & EXECUTION',
+      title: 'ETHICAL DELIVERY & AUDIT READINESS',
       subtitle:
-        'Every infrastructure contract demands execution fidelity, statutory compliance, and rigorous engineering stewardship.',
-      footerLabel: 'PILLAR 01 / NILE GOVERNANCE',
+        'Every infrastructure contract demands execution fidelity, statutory compliance, and transparent engineering stewardship.',
+      footerLabel: 'GOVERNANCE STANDARD',
       footerCta: 'ZERO DEVIATIONS',
       tone: 'blue' as const,
       items: [
         {
-          title: 'INTEGRITY',
+          title: '1. ETHICAL GOVERNANCE & ANTI-CORRUPTION',
           description:
-            'In everything we do, we hold ourselves to uncompromising ethical standards in tendering, materials sourcing, and contract delivery.',
+            'Zero tolerance for bribery, facilitation payments, kickbacks, or undisclosed conflicts of interest in tendering and procurement—aligned with Ethiopian statutory law and international anti-bribery frameworks.',
         },
         {
-          title: 'DISCIPLINE',
+          title: '2. ENGINEERING PRECISION & SLA ACCOUNTABILITY',
           description:
-            'Execution with precision, efficiency, competence, and professionalism. From high-voltage wire stringing to critical mechanical installations.',
+            'Strict adherence to BOQ technical specifications, telecom roll-out timelines, and zero-defect commissioning handover—from high-voltage substation works to fibre-optic trenching.',
         },
         {
-          title: 'TRANSPARENCY',
+          title: '3. OPEN-BOOK REPORTING & AUDIT READINESS',
           description:
-            'Sharing clear information to facilitate better communication. Open-book project milestones, documented site reporting, and transparent risk assessments.',
+            'Verifiable QA/QC hold-point logs, traceable OEM material test certificates, transparent milestone billing, and documented site risk assessments on every project.',
         },
       ],
     },
     {
       id: 'people-always',
-      tag: 'HUMAN CENTRICITY',
-      title: 'PEOPLE ALWAYS',
+      tag: 'PILLAR 02 · WORKFORCE & HSE STEWARDSHIP',
+      title: 'PEOPLE, SAFETY & COLLABORATION',
       subtitle:
-        "Our craftspeople, field engineers, and partner communities form the core of Nile Horizon's operational success.",
-      footerLabel: 'PILLAR 02 / NILE GOVERNANCE',
+        'Our field engineers, certified riggers, partner vendors, and host communities form the foundation of safe, reliable delivery.',
+      footerLabel: 'HSE & LABOUR STANDARD',
       footerCta: '100% PROTECTED WORKFORCE',
       tone: 'gold' as const,
       items: [
         {
-          title: 'MUTUAL RESPECT AND TRUST',
+          title: '4. ZERO-HARM HSE & STOP-WORK GOVERNANCE',
           description:
-            'Treating people with dignity and consideration and encouraging openness and cooperation across all organisational levels.',
+            'Zero injuries is always the goal—enforcing 100% daily PTHA, Permit-to-Work (PTW), Working-at-Height fall-arrest controls, and unconditional Stop-Work Authority granted to every worker.',
         },
         {
-          title: 'COMMITMENT TO SAFETY',
+          title: '5. LABOUR COMPLIANCE & WORKFORCE DIGNITY',
           description:
-            'Zero injuries is always the goal. Non-negotiable stop-work authority granted to every single individual on every active jobsite.',
+            'Full compliance with Ethiopian Labour Law—affirming fair wages, statutory welfare, certified PPE protection, and strict non-discrimination across all organisational levels and subcontractors.',
         },
         {
-          title: 'TEAMWORK',
+          title: '6. INTEGRATED CLIENT & OEM COLLABORATION',
           description:
-            'Working together to develop and apply our full potential to achieve exceptional results for our clients and partners.',
+            'Seamless multi-disciplinary coordination across client engineers, global OEM equipment vendors, and vetted local subcontractors to keep national programmes on schedule.',
         },
       ],
     },
@@ -376,7 +379,7 @@ export const GOLDEN_TRIAD_CONTENT = {
     metricLabel: 'DAILY PRE-TASK HAZARD ANALYSIS (PTHA)',
     metric: '100%',
     caption: 'Strict HSE Compliance & Mandatory Stop-Work Authority',
-    badge: 'GRADE 5 CONTRACTOR · ALIGNED WITH ISO 9001 & ISO 45001 FRAMEWORKS',
+    badge: 'GRADE 5 CONTRACTOR · ALIGNED WITH ISO 9001, ISO 45001 & ISO 14001 FRAMEWORKS',
   },
   campaign: {
     label: 'HSE GOVERNANCE & FIELD PROTOCOLS',
@@ -456,46 +459,48 @@ export const AFFILIATIONS_CONTENT = {
   headlineLead: 'ENGINEERING CODES &',
   headlineAccent: 'STANDARDS WE FOLLOW',
   intro:
-    'Our engineers execute civil construction, structural, electrical, mechanical, HVAC, and life-safety works in alignment with established Ethiopian and international technical codes.',
+    'Our engineers execute civil construction, structural, telecom tower, electrical, mechanical, HVAC, environmental, and life-safety works in alignment with established Ethiopian and international technical codes.',
   items: [
     { code: 'IEC & IEEE', name: 'Electrical & Power Standards', tone: 'blue' as const },
-    { code: 'EBCS', name: 'Ethiopian Building Code Standards', tone: 'gold' as const },
-    { code: 'ASHRAE', name: 'HVAC & Mechanical Systems', tone: 'blue' as const },
-    { code: 'NFPA', name: 'Fire & Life Safety Codes', tone: 'gold' as const },
+    { code: 'TIA-222 & ITU-T', name: 'Telecom Tower Structural & Earthing Standards', tone: 'gold' as const },
+    { code: 'EBCS', name: 'Ethiopian Building Code Standards', tone: 'blue' as const },
+    { code: 'ASHRAE', name: 'Data Centre Cooling & HVAC Systems', tone: 'gold' as const },
+    { code: 'NFPA', name: 'Fire & Life Safety Codes', tone: 'blue' as const },
     { code: 'ISO 9001', name: 'Quality Management Framework', tone: 'green' as const },
-    { code: 'ISO 45001', name: 'Occupational Health & Safety', tone: 'gold' as const },
+    { code: 'ISO 45001', name: 'Occupational Health & Safety Framework', tone: 'gold' as const },
+    { code: 'ISO 14001', name: 'Environmental Management Framework', tone: 'green' as const },
   ],
 } as const;
 
 export const COMMUNITY_CONTENT = {
-  kicker: 'CORPORATE STEWARDSHIP',
-  headlineLead: 'COMMUNITIES FOR A CAUSE:',
-  headlineAccent: 'TOUCHING LIVES',
-  headlineTail: 'BEYOND CONSTRUCTION',
+  kicker: 'CORPORATE ESG & STEWARDSHIP',
+  headlineLead: 'CORPORATE STEWARDSHIP:',
+  headlineAccent: 'ESG & WORKFORCE',
+  headlineTail: 'IMPACT ACROSS ETHIOPIA',
   intro:
-    "Nile Horizon General Trading PLC's core commitment to corporate responsibility is built on supporting the communities where we operate. Nile Horizon believes in active community involvement, supporting local outreach, workplace safety awareness, and technical development programmes across Ethiopia.",
+    "Nile Horizon General Trading PLC's corporate stewardship programme aligns environmental governance, hazardous-waste containment, rapid utility restoration readiness, and local Ethiopian technical capacity building across every operating corridor.",
   cards: [
     {
       id: 'stem',
-      eyebrow: 'SKILLS DEVELOPMENT',
-      title: 'YOUTH STEM & TECHNICAL APPRENTICESHIPS',
-      body: 'Supporting and training young civil, electrical, and mechanical technicians through supervised field exposure, safety mentoring, and vocational career pathways across Ethiopia.',
+      eyebrow: 'SOCIAL · WORKFORCE CAPACITY',
+      title: 'TECHNICAL WORKFORCE DEVELOPMENT & STEM APPRENTICESHIPS',
+      body: 'Building local Ethiopian engineering capacity by mentoring young civil, telecom, and electromechanical technicians through supervised field placements, fall-arrest training, and vocational pathways.',
       cta: 'PARTNER ON TRAINING',
       accent: 'blue' as const,
     },
     {
       id: 'disaster-relief',
-      eyebrow: 'OPERATIONAL READINESS',
-      title: 'RAPID GRID & UTILITY RESTORATION SUPPORT',
-      body: 'Maintaining technical readiness to deploy distribution transformers, backup microgrids, and water pumping infrastructure when communities face weather or utility service disruptions.',
+      eyebrow: 'RESILIENCE · UTILITY CONTINUITY',
+      title: 'RAPID INFRASTRUCTURE & GRID RESTORATION SUPPORT',
+      body: 'Maintaining rapid-deployment field readiness to restore distribution feeders, backup generators, telecom power systems, and water pumping assets during regional weather or utility disruptions.',
       cta: 'EMERGENCY SUPPORT DESK',
       accent: 'gold' as const,
     },
     {
       id: 'environment',
-      eyebrow: 'SUSTAINABLE OPERATIONS',
-      title: 'ENVIRONMENTAL STEWARDSHIP & GREEN INITIATIVES',
-      body: 'Committed to responsible site management—protecting local watersheds along project corridors, minimising construction waste, and adopting eco-friendly work practices.',
+      eyebrow: 'ENVIRONMENT · ISO 14001 ALIGNED',
+      title: 'ENVIRONMENTAL COMPLIANCE & SUSTAINABLE SITE OPERATIONS',
+      body: 'Enforcing hazardous waste disposal, used transformer oil secondary containment, spent BESS/lead-acid battery recovery, and local corridor watershed protection across all jobsites.',
       cta: 'LEARN MORE',
       accent: 'green' as const,
     },
@@ -512,14 +517,24 @@ export const TENDER_PORTAL_CONTENT = {
   secondaryCta: 'DOWNLOAD SAFETY & CAPABILITIES BROCHURE',
   formTitle: 'EXPEDITED INQUIRY',
   responseLabel: 'LEVEL 1 RESPONSE',
+  inquiryTypes: [
+    'RFP / Tender Invitation & BOQ Submission',
+    'Vendor Pre-Qualification & Compliance Audit',
+    'Turnkey EPC / Rollout Consultation',
+    'Emergency Field Operations & SLA Support',
+    'OEM / Supply Chain Partnership',
+  ],
   disciplines: [
-    'Distribution & MV/HV Power Works',
-    'Power Line & Substation Civil / EM Works',
-    'Telecom Infrastructure & Tower Works',
-    'Switchgear, Building Automation & Control Panels',
-    'Renewable Energy & Green Grid Systems',
-    'Commercial HVAC & Air Handling Solutions',
-    'Modern Construction & Structural Steelwork',
+    'Vendor Pre-Qualification / Onboarding',
+    'Commercial & Technical Facilities',
+    'Site Access, Trenching & Civil Works',
+    'Telecom Towers & Passive Infrastructure',
+    'Grid Connections & HV/MV Lines',
+    'Substations & Critical Power Systems',
+    'SCADA, Switchgear & Site Telemetry',
+    'Telecom Hybrid Solar & BESS',
+    'Data Centre Cooling & Industrial HVAC',
+    'DC Fast-Charging & Fleet Energy Hubs',
     'High-Grade Material Supply & General Trading',
     'Multi-Disciplinary / Turnkey Project',
     'Other / General Inquiry',
@@ -556,19 +571,19 @@ export const FOOTER_NAV = {
       id: 'legal',
       label: 'Legal & Compliance',
       title: 'Legal & Compliance',
-      body: 'Nile Horizon General Trading PLC is a commercially registered and TIN-verified Ethiopian Grade 5 contractor. All commercial contracts, utility subcontracting works, and material logistics adhere strictly to applicable Ethiopian statutory regulations and operate in alignment with ISO 9001 and ISO 45001 frameworks.',
+      body: 'Nile Horizon General Trading PLC is a commercially registered, TIN & VAT verified Ethiopian Grade 5 contractor. All commercial contracts, telecom passive works, utility subcontracting works, and material logistics adhere strictly to Ethiopian statutory regulations and operate in alignment with ISO 9001, ISO 45001, and ISO 14001 frameworks.',
     },
     {
       id: 'anti-bribery',
       label: 'Anti-Bribery Policy',
-      title: 'Anti-Bribery & Ethical Tendering Policy',
-      body: 'In accordance with our Integrity pillar, Nile Horizon General Trading PLC maintains a zero-tolerance policy toward bribery, facilitation payments, bid rigging, and undisclosed conflicts of interest across government tendering, materials sourcing, and subcontract delivery. Open-book project milestones and transparent risk assessments apply to every contract.',
+      title: 'Ethical Governance & Anti-Corruption Policy',
+      body: 'In accordance with our Ethical Governance & Anti-Corruption value, Nile Horizon General Trading PLC maintains a zero-tolerance policy toward bribery, facilitation payments, kickbacks, bid rigging, and undisclosed conflicts of interest across government and corporate tendering, materials sourcing, and subcontract delivery.',
     },
     {
       id: 'ethics',
       label: 'Ethics Hotline',
       title: 'Confidential Ethics & Stop-Work Hotline',
-      body: 'Every employee, subcontractor, supplier, and client representative holds non-negotiable stop-work authority and confidential access to our governance desk. Report safety hazards, compliance concerns, or ethical matters 24/7 via contact@nilehorizongeneraltrading.com or directly through our Operations Desk at +251913800644.',
+      body: 'Every employee, subcontractor, supplier, and client representative holds unconditional stop-work authority and confidential access to our governance desk. Report safety hazards, compliance concerns, or ethical matters 24/7 via contact@nilehorizongeneraltrading.com or directly through our Operations Desk at +251913800644.',
     },
   ],
 } as const;

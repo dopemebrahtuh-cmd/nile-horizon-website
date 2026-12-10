@@ -27,47 +27,47 @@ const FLAGSHIP_SPECS: readonly FlagshipSpec[] = [
   {
     id: 'sebeta-2-substation',
     category: 'power-grid',
-    discipline: 'Power Line & Substation Civil / EM Works',
+    discipline: 'Substations & Critical Power Systems',
   },
   {
     id: '400kv-transmission-corridor',
     category: 'power-grid',
-    discipline: 'Distribution & MV/HV Power Works',
+    discipline: 'Grid Connections & HV/MV Lines',
   },
   {
     id: 'high-rise-commercial-tower',
     category: 'civil-roads',
-    discipline: 'Modern Construction & Structural Steelwork',
+    discipline: 'Commercial & Technical Facilities',
   },
   {
     id: 'highway-corridor-earthworks',
     category: 'civil-roads',
-    discipline: 'Modern Construction & Structural Steelwork',
+    discipline: 'Site Access, Trenching & Civil Works',
   },
   {
     id: 'box-culvert-drainage',
     category: 'civil-roads',
-    discipline: 'Modern Construction & Structural Steelwork',
+    discipline: 'Site Access, Trenching & Civil Works',
   },
   {
     id: 'lattice-telecom-tower',
     category: 'telecom-mep',
-    discipline: 'Telecom Infrastructure & Tower Works',
+    discipline: 'Telecom Towers & Passive Infrastructure',
   },
   {
     id: 'lv-distribution-board',
     category: 'telecom-mep',
-    discipline: 'Switchgear, Building Automation & Control Panels',
+    discipline: 'SCADA, Switchgear & Site Telemetry',
   },
   {
     id: 'rooftop-mechanical-plant',
     category: 'telecom-mep',
-    discipline: 'Commercial HVAC & Air Handling Solutions',
+    discipline: 'Data Centre Cooling & Industrial HVAC',
   },
   {
     id: 'renewable-grid-tie',
     category: 'power-grid',
-    discipline: 'Renewable Energy & Green Grid Systems',
+    discipline: 'Telecom Hybrid Solar & BESS',
   },
 ] as const;
 

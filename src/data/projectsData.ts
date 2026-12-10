@@ -87,48 +87,48 @@ export const PROJECT_SECTORS: ProjectSector[] = [
   {
     id: 'construction-steelwork',
     label: 'Commercial & Technical Facilities',
-    disciplineOption: 'Modern Construction & Structural Steelwork',
+    disciplineOption: 'Commercial & Technical Facilities',
   },
   {
     id: 'road-civil-works',
     label: 'Site Access, Trenching & Civil Works',
-    disciplineOption: 'Modern Construction & Structural Steelwork',
+    disciplineOption: 'Site Access, Trenching & Civil Works',
   },
   {
     id: 'tower-telecom-works',
     label: 'Telecom Towers & Passive Infrastructure',
-    disciplineOption: 'Telecom Infrastructure & Tower Works',
+    disciplineOption: 'Telecom Towers & Passive Infrastructure',
   },
   // Division 2: Electromechanical Works (6)
   {
     id: 'hv-transmission',
     label: 'Grid Connections & HV/MV Lines',
-    disciplineOption: 'Distribution & MV/HV Power Works',
+    disciplineOption: 'Grid Connections & HV/MV Lines',
   },
   {
     id: 'substations-transformers',
     label: 'Substations & Critical Power Systems',
-    disciplineOption: 'Power Line & Substation Civil / EM Works',
+    disciplineOption: 'Substations & Critical Power Systems',
   },
   {
     id: 'automation-controls',
     label: 'SCADA, Switchgear & Site Telemetry',
-    disciplineOption: 'Switchgear, Building Automation & Control Panels',
+    disciplineOption: 'SCADA, Switchgear & Site Telemetry',
   },
   {
     id: 'renewable-energy',
     label: 'Telecom Hybrid Solar & BESS',
-    disciplineOption: 'Renewable Energy & Green Grid Systems',
+    disciplineOption: 'Telecom Hybrid Solar & BESS',
   },
   {
     id: 'mechanical-hvac',
     label: 'Data Centre Cooling & Industrial HVAC',
-    disciplineOption: 'Commercial HVAC & Air Handling Solutions',
+    disciplineOption: 'Data Centre Cooling & Industrial HVAC',
   },
   {
     id: 'fleet-ev-charging',
     label: 'DC Fast-Charging & Fleet Energy Hubs',
-    disciplineOption: 'Renewable Energy & Green Grid Systems',
+    disciplineOption: 'DC Fast-Charging & Fleet Energy Hubs',
   },
 ];
 
@@ -181,7 +181,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Delivered on programme with Zero Lost-Time Injuries (LTI) under strict PPE compliance.',
       },
     ],
-    disciplineOption: 'Modern Construction & Structural Steelwork',
+    disciplineOption: 'Commercial & Technical Facilities',
   },
   {
     id: 'heavy-rc-foundations',
@@ -219,7 +219,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Full hard-hat, high-vis, and trench access control maintained across all pour cycles.',
       },
     ],
-    disciplineOption: 'Modern Construction & Structural Steelwork',
+    disciplineOption: 'Commercial & Technical Facilities',
   },
   {
     id: 'site-supervision-qaqc',
@@ -253,7 +253,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Auditable handover dossiers delivered to client and consultant specifications.',
       },
     ],
-    disciplineOption: 'Modern Construction & Structural Steelwork',
+    disciplineOption: 'Commercial & Technical Facilities',
   },
 
   // =========================================================================
@@ -300,7 +300,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Subgrade cleared and signed off for granular pavement layers and fibre duct runs on schedule.',
       },
     ],
-    disciplineOption: 'Modern Construction & Structural Steelwork',
+    disciplineOption: 'Site Access, Trenching & Civil Works',
   },
   {
     id: 'asphalt-paving-base-course',
@@ -338,7 +338,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Active traffic management cones, banksmen, and heat-PPE enforced throughout surfacing.',
       },
     ],
-    disciplineOption: 'Modern Construction & Structural Steelwork',
+    disciplineOption: 'Site Access, Trenching & Civil Works',
   },
   {
     id: 'box-culvert-drainage',
@@ -372,7 +372,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Executed under full hard-hat, high-vis, and sloped trench-safety supervision.',
       },
     ],
-    disciplineOption: 'Modern Construction & Structural Steelwork',
+    disciplineOption: 'Site Access, Trenching & Civil Works',
   },
   {
     id: 'borrow-pit-aggregate',
@@ -406,7 +406,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Zero supply bottlenecks across active sub-base and base-course access road fronts.',
       },
     ],
-    disciplineOption: 'Modern Construction & Structural Steelwork',
+    disciplineOption: 'Site Access, Trenching & Civil Works',
   },
 
   // =========================================================================
@@ -445,7 +445,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Handed over RF-ready for operator passive acceptance with zero punch-list safety items.',
       },
     ],
-    disciplineOption: 'Telecom Infrastructure & Tower Works',
+    disciplineOption: 'Telecom Towers & Passive Infrastructure',
   },
   {
     id: 'guyed-mast-microwave-backhaul',
@@ -484,7 +484,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Commissioned backhaul links accepted with complete operator passive-infrastructure handover files.',
       },
     ],
-    disciplineOption: 'Telecom Infrastructure & Tower Works',
+    disciplineOption: 'Telecom Towers & Passive Infrastructure',
   },
 
   // =========================================================================
@@ -529,7 +529,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Passed all pre-commissioning hold points on schedule with Zero Lost-Time Injuries.',
       },
     ],
-    disciplineOption: 'Power Line & Substation Civil / EM Works',
+    disciplineOption: 'Substations & Critical Power Systems',
   },
   {
     id: 'grid-substation-build',
@@ -564,7 +564,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Step-up substation unit energised feeding critical southern grid and industrial distribution feeders.',
       },
     ],
-    disciplineOption: 'Power Line & Substation Civil / EM Works',
+    disciplineOption: 'Substations & Critical Power Systems',
   },
   {
     id: 'distribution-transformer',
@@ -598,7 +598,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Energised safely on first test with certified commissioning dossier for uninterrupted facility power.',
       },
     ],
-    disciplineOption: 'Power Line & Substation Civil / EM Works',
+    disciplineOption: 'Substations & Critical Power Systems',
   },
 
   // =========================================================================
@@ -641,7 +641,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Full working-at-height fall arrest and permit-to-work governance across every span.',
       },
     ],
-    disciplineOption: 'Distribution & MV/HV Power Works',
+    disciplineOption: 'Grid Connections & HV/MV Lines',
   },
   {
     id: 'hv-pylon-erection',
@@ -675,7 +675,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Line geometry verified within utility design tolerances prior to grid connection hand-back.',
       },
     ],
-    disciplineOption: 'Distribution & MV/HV Power Works',
+    disciplineOption: 'Grid Connections & HV/MV Lines',
   },
   {
     id: 'insulator-string-assembly',
@@ -709,7 +709,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Zero flashover defects recorded during initial grid connection energisation tests.',
       },
     ],
-    disciplineOption: 'Distribution & MV/HV Power Works',
+    disciplineOption: 'Grid Connections & HV/MV Lines',
   },
   {
     id: 'live-line-maintenance',
@@ -743,7 +743,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Critical enterprise feeder maintenance executed with zero unplanned network outage.',
       },
     ],
-    disciplineOption: 'Distribution & MV/HV Power Works',
+    disciplineOption: 'Grid Connections & HV/MV Lines',
   },
 
   // =========================================================================
@@ -782,7 +782,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Improved fault discrimination, remote power monitoring, and full electrical re-certification.',
       },
     ],
-    disciplineOption: 'Switchgear, Building Automation & Control Panels',
+    disciplineOption: 'SCADA, Switchgear & Site Telemetry',
   },
 
   // =========================================================================
@@ -824,7 +824,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Cut remote telecom site diesel generator runtime by over 68% with uninterrupted 48V DC uptime.',
       },
     ],
-    disciplineOption: 'Renewable Energy & Green Grid Systems',
+    disciplineOption: 'Telecom Hybrid Solar & BESS',
   },
 
   // =========================================================================
@@ -862,7 +862,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Commissioned to ASHRAE Class A1 thermal loads with documented O&M manuals.',
       },
     ],
-    disciplineOption: 'Commercial HVAC & Air Handling Solutions',
+    disciplineOption: 'Data Centre Cooling & Industrial HVAC',
   },
   {
     id: 'split-system-hvac',
@@ -896,7 +896,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Clean architectural alignment handed over with individual thermal unit commissioning logs.',
       },
     ],
-    disciplineOption: 'Commercial HVAC & Air Handling Solutions',
+    disciplineOption: 'Data Centre Cooling & Industrial HVAC',
   },
 
   // =========================================================================
@@ -938,7 +938,7 @@ export const DELIVERED_PROJECTS: ProjectItem[] = [
         text: 'Turnkey fleet depot engineering package ready for BOQ scoping across commercial charging hubs.',
       },
     ],
-    disciplineOption: 'Renewable Energy & Green Grid Systems',
+    disciplineOption: 'DC Fast-Charging & Fleet Energy Hubs',
   },
 ];
 
@@ -1124,5 +1124,5 @@ export const EV_CAPABILITY_BRIEF = {
     'Protective bollards, wheel stops, bay striping & safety signage',
     'Dynamic load balancing, OCPP metering & utility handover records',
   ],
-  disciplineOption: 'Renewable Energy & Green Grid Systems',
+  disciplineOption: 'DC Fast-Charging & Fleet Energy Hubs',
 } as const;

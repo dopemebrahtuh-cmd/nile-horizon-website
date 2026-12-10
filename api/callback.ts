@@ -101,6 +101,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       : '';
   const phone =
     typeof rawBody.phone === 'string' ? stripHeaderBreaks(rawBody.phone) : '';
+  const inquiryType =
+    typeof rawBody.inquiryType === 'string' ? stripHeaderBreaks(rawBody.inquiryType) : '';
   const discipline =
     typeof rawBody.discipline === 'string' ? stripHeaderBreaks(rawBody.discipline) : '';
   const projectScope =
@@ -119,6 +121,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
   if (phone.length > 40) {
     return res.status(400).json({ ok: false, error: 'Phone number is too long.' });
+  }
+  if (inquiryType.length > 150) {
+    return res.status(400).json({ ok: false, error: 'Inquiry classification is too long.' });
   }
   if (!discipline || discipline.length > 150) {
     return res.status(400).json({ ok: false, error: 'Please select an infrastructure discipline.' });
@@ -195,7 +200,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     });
   }
 
-  const subject = `Engineering Consultation (${discipline}) — ${entityName}`;
+  const subject = inquiryType
+    ? `${inquiryType} (${discipline}) — ${entityName}`
+    : `Engineering Consultation (${discipline}) — ${entityName}`;
   const textBody = [
     'New Engineering Consultation — Nile Horizon General Trading PLC',
     '===============================================================',
@@ -203,6 +210,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     ...(contactName ? [`Contact Name & Title: ${contactName}`] : []),
     `Email: ${executiveEmail}`,
     `Phone: ${phone || 'Not provided'}`,
+    ...(inquiryType ? [`Inquiry Classification: ${inquiryType}`] : []),
     `Infrastructure Discipline: ${discipline}`,
     '',
     'Project Scope / Technical Requirements:',
@@ -221,6 +229,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     ? `<tr>
             <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Name &amp; Title:</td>
             <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(contactName)}</td>
+          </tr>`
+    : '';
+
+  const inquiryTypeRow = inquiryType
+    ? `<tr>
+            <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Classification:</td>
+            <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(inquiryType)}</td>
           </tr>`
     : '';
 
@@ -247,6 +262,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
             <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Phone:</td>
             <td style="padding: 8px 0; color: #0f172a;">${phoneHtml}</td>
           </tr>
+          ${inquiryTypeRow}
           <tr>
             <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Discipline:</td>
             <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(discipline)}</td>

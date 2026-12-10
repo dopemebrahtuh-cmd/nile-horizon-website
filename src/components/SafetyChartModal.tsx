@@ -73,7 +73,6 @@ export function downloadCapabilitiesBrochure() {
   <div class="meta">
     <strong>${COMPANY_INFO.brandFull}</strong><br/>
     Corporate Headquarters: ${COMPANY_INFO.headquarters}<br/>
-    ${COMPANY_INFO.tradeRegistration}<br/>
     Telephone: ${COMPANY_INFO.phones.map((p) => `${p.number} (${p.desk})`).join(' | ')}<br/>
     Email: ${COMPANY_INFO.email} — ${COMPANY_INFO.emailSubtext}<br/>
     ${COMPANY_INFO.complianceTitle} · ${COMPANY_INFO.complianceSub}<br/>

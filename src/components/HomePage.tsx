@@ -41,17 +41,17 @@ export function HomePage({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#0e5a8d]/90 via-[#1f6da3]/58 to-[#12263c]/52"
+            className="absolute inset-0 bg-gradient-to-b from-[#071f36]/96 via-[#0c3d66]/76 to-[#0c2136]/62"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0e4e7c]/82 via-[#155b8d]/42 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-[#061b30]/88 via-[#0c3a62]/54 to-transparent"
           />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1220px] px-6 sm:px-8">
           <div className="max-w-[700px]">
-            <h1 className="font-display font-extrabold tracking-tight leading-[1.06] drop-shadow-[0_2px_10px_rgba(6,24,44,0.28)]">
+            <h1 className="font-display font-extrabold tracking-tight leading-[1.06] drop-shadow-[0_3px_14px_rgba(4,14,28,0.5)]">
               <span className="block text-asher-gold text-[clamp(2.2rem,4.8vw,3.85rem)]">
                 Your Vision,
               </span>{' '}
