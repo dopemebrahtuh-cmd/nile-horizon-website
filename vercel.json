@@ -54,7 +54,19 @@
       "destination": "/about-us.html"
     },
     {
+      "source": "/about",
+      "destination": "/about-us.html"
+    },
+    {
       "source": "/products-and-services",
+      "destination": "/products-and-services.html"
+    },
+    {
+      "source": "/capabilities",
+      "destination": "/products-and-services.html"
+    },
+    {
+      "source": "/services",
       "destination": "/products-and-services.html"
     },
     {
@@ -66,6 +78,14 @@
       "destination": "/vacancy.html"
     },
     {
+      "source": "/vacancies",
+      "destination": "/vacancy.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/vacancy.html"
+    },
+    {
       "source": "/jobs",
       "destination": "/jobs.html"
     },
@@ -74,11 +94,19 @@
       "destination": "/contact-us.html"
     },
     {
+      "source": "/contact",
+      "destination": "/contact-us.html"
+    },
+    {
       "source": "/safety",
       "destination": "/safety.html"
     },
     {
       "source": "/values",
+      "destination": "/values.html"
+    },
+    {
+      "source": "/impact",
       "destination": "/values.html"
     },
     {
