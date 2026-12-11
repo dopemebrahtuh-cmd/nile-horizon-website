@@ -30,7 +30,7 @@ export function HomePage({
   return (
     <div id="top" className="bg-asher-navy text-white">
       {/* 1. ABOVE-THE-FOLD HERO */}
-      <section className="relative min-h-[70svh] lg:min-h-[620px] flex items-center overflow-hidden pt-24 pb-10 lg:pt-28 lg:pb-16">
+      <section className="relative min-h-[100svh] lg:min-h-[max(680px,100svh)] flex items-center overflow-hidden pt-24 pb-12 lg:pt-28 lg:pb-16">
         <div className="absolute inset-0">
           <ResilientImage
             src={SITE_ASSETS.heroBackdrop}

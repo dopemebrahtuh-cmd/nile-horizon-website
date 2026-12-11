@@ -201,20 +201,25 @@ function buildFallbackBody(route: SeoRouteMeta): string {
     .map((item) => `<li style="margin-bottom:8px;">${escapeHtml(item)}</li>`)
     .join('');
 
-  return `<div style="max-width:1120px;margin:0 auto;padding:24px 20px;font-family:system-ui,-apple-system,sans-serif;color:#f8fafc;line-height:1.6;">
-  <header style="border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:16px;margin-bottom:28px;">
-    <a href="/" style="color:#ffffff;font-weight:800;font-size:18px;text-decoration:none;display:inline-block;margin-bottom:12px;">NILE HORIZON GENERAL TRADING PLC</a>
-    <nav aria-label="Primary navigation">${navHtml}</nav>
-  </header>
-  <main>
-    <h1 style="color:#DDA032;font-size:28px;line-height:1.25;margin:0 0 12px;">${escapeHtml(route.h1)}</h1>
-    <p style="font-size:16px;color:#e2e8f0;max-width:68ch;margin:0 0 18px;">${escapeHtml(route.lead)}</p>
-    <ul style="padding-left:20px;color:#cbd5e1;margin:0 0 28px;">${listHtml}</ul>
-  </main>
-  <footer style="border-top:1px solid rgba(255,255,255,0.14);padding-top:16px;font-size:13px;color:#94a3b8;">
-    <nav aria-label="Footer navigation" style="margin-bottom:10px;">${navHtml}</nav>
-    <p style="margin:0;">Nile Horizon General Trading PLC · New Ambo Rd, Melka Nono Sub City, Bero Woreda, Sheger City, 1000, Ethiopia · contact@nilehorizongeneraltrading.com</p>
-  </footer>
+  return `<div style="min-height:100vh;min-height:100svh;background:#0B192C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;font-family:system-ui,-apple-system,sans-serif;">
+  <img src="/assets/extracted/logo.png" alt="Nile Horizon General Trading PLC" style="width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.45));" />
+  <div style="width:28px;height:28px;border-radius:9999px;border:2.5px solid rgba(221,160,50,0.22);border-top-color:#DDA032;animation:nhSpin 0.8s linear infinite;"></div>
+  <style>@keyframes nhSpin{to{transform:rotate(360deg)}}</style>
+  <div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+    <header>
+      <a href="/">NILE HORIZON GENERAL TRADING PLC</a>
+      <nav aria-label="Primary navigation">${navHtml}</nav>
+    </header>
+    <main>
+      <h1>${escapeHtml(route.h1)}</h1>
+      <p>${escapeHtml(route.lead)}</p>
+      <ul>${listHtml}</ul>
+    </main>
+    <footer>
+      <nav aria-label="Footer navigation">${navHtml}</nav>
+      <p>Nile Horizon General Trading PLC · New Ambo Rd, Melka Nono Sub City, Bero Woreda, Sheger City, 1000, Ethiopia · contact@nilehorizongeneraltrading.com</p>
+    </footer>
+  </div>
 </div>`;
 }
 
