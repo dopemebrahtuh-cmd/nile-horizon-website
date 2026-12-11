@@ -2,6 +2,8 @@
   "installCommand": "npm install --legacy-peer-deps",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/",
@@ -46,6 +48,42 @@
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about-us.html"
+    },
+    {
+      "source": "/products-and-services",
+      "destination": "/products-and-services.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects.html"
+    },
+    {
+      "source": "/vacancy",
+      "destination": "/vacancy.html"
+    },
+    {
+      "source": "/jobs",
+      "destination": "/jobs.html"
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact-us.html"
+    },
+    {
+      "source": "/safety",
+      "destination": "/safety.html"
+    },
+    {
+      "source": "/values",
+      "destination": "/values.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
     },
     {
       "source": "/((?!assets/|src/|robots\\.txt|sitemap\\.xml|signature\\.html|site\\.webmanifest|favicon\\.ico|favicon-48x48\\.png|favicon-96x96\\.png|favicon-192x192\\.png|favicon-512x512\\.png|apple-touch-icon\\.png).*)",

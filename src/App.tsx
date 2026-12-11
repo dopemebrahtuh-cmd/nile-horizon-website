@@ -46,7 +46,7 @@ const PAGE_SEO: Record<PageId, { title: string; description: string }> = {
       'Nile Horizon General Trading PLC is a Grade 5 EPC contractor in Ethiopia delivering building, road, bridge construction and electromechanical power works.',
   },
   capabilities: {
-    title: 'Products & Services | Nile Horizon General Trading PLC',
+    title: 'Services | Nile Horizon General Trading PLC',
     description:
       'Explore Nile Horizon civil construction and electromechanical services: buildings, roads, bridges, distribution & MV/HV power works, substations, renewable energy, SCADA, and HVAC.',
   },
@@ -61,7 +61,7 @@ const PAGE_SEO: Record<PageId, { title: string; description: string }> = {
       'Learn about Nile Horizon General Trading PLC — Grade 5 EPC contractor in Sheger City, Ethiopia specialising in construction and electromechanical works.',
   },
   vacancy: {
-    title: 'Vacancy | Nile Horizon General Trading PLC',
+    title: 'Current Vacancies | Nile Horizon General Trading PLC',
     description:
       'Explore current vacancies and career opportunities for civil engineers, electrical engineers, technicians, and HSE officers at Nile Horizon in Ethiopia.',
   },
@@ -73,7 +73,7 @@ const PAGE_SEO: Record<PageId, { title: string; description: string }> = {
   contact: {
     title: 'Contact Us | Nile Horizon General Trading PLC',
     description:
-      'Request an engineering consultation or contact Nile Horizon General Trading PLC in Sheger City, Ethiopia via phone (+251 913 421 883) or contact@nilehorizongeneraltrading.com.',
+      'Request an engineering consultation or contact Nile Horizon General Trading PLC desks in Sheger City, Ethiopia via tenders@, info@, procurement@, or contact@nilehorizongeneraltrading.com.',
   },
   safety: {
     title: 'Safety & Quality | Nile Horizon General Trading PLC',
