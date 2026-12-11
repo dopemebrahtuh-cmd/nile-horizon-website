@@ -20,6 +20,26 @@ import {
 } from '../data/nileHorizonData';
 import type { PageId } from './Header';
 
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
 interface ContactFooterProps {
   selectedDiscipline: string;
   selectedNote?: string;
@@ -785,6 +805,16 @@ export function ContactFooter({
                   <Navigation className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>Get Directions</span>
                 </a>
+                <a
+                  href={COMPANY_INFO.linkedInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0d1d33] text-asher-gold border border-asher-gold/45 hover:bg-asher-gold/12 text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  <LinkedInIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>LinkedIn</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
               </div>
 
               <div className="mt-4 w-full overflow-hidden rounded-xl border border-white/15 bg-asher-navy-deep shadow-inner aspect-[16/10] max-h-[220px]">
@@ -872,6 +902,16 @@ export function ContactFooter({
             >
               <MapPin className="h-3.5 w-3.5 text-asher-gold shrink-0" aria-hidden="true" />
               <span>Google Maps Profile</span>
+              <ExternalLink className="h-2.5 w-2.5 opacity-80 shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href={COMPANY_INFO.linkedInUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-white/22 bg-[#0d1d33]/80 text-slate-100 hover:border-asher-gold hover:text-asher-gold underline underline-offset-4 decoration-white/40 transition-colors"
+            >
+              <LinkedInIcon className="h-3.5 w-3.5 text-asher-gold shrink-0" />
+              <span>LinkedIn Company Page</span>
               <ExternalLink className="h-2.5 w-2.5 opacity-80 shrink-0" aria-hidden="true" />
             </a>
           </div>

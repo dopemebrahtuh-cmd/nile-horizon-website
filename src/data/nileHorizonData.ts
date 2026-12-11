@@ -44,6 +44,7 @@ export const COMPANY_INFO = {
     'https://www.google.com/maps/dir/?api=1&destination=Nile+Horizon+General+Trading+PLC&destination_place_id=ChIJE-UEqT6FSxYRYP1BUW_22YY',
   googleMapsEmbedUrl: 'https://www.google.com/maps?cid=9717068628993637728&output=embed',
   googleReviewUrl: 'https://g.page/r/CWD9QVFv9tmGEBI/review',
+  linkedInUrl: 'https://www.linkedin.com/company/nile-horizon-general-trading-plc',
   phones: [
     {
       number: '+251 92 034 3596',
