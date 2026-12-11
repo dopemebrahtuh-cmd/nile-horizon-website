@@ -179,7 +179,16 @@ function escapeHtml(text: string): string {
 }
 
 function buildFallbackBody(route: SeoRouteMeta): string {
-  const navLinks = [
+  const desktopLinks = [
+    {label: 'About Us', href: '/about-us'},
+    {label: 'Services', href: '/products-and-services'},
+    {label: 'Projects', href: '/projects'},
+    {label: 'Careers', href: '/vacancy'},
+    {label: 'Safety', href: '/safety'},
+    {label: 'FAQ', href: '/faq'},
+  ];
+
+  const allNavLinks = [
     {label: 'About Us', href: '/about-us'},
     {label: 'Services', href: '/products-and-services'},
     {label: 'Projects', href: '/projects'},
@@ -190,36 +199,113 @@ function buildFallbackBody(route: SeoRouteMeta): string {
     {label: 'Contact Us', href: '/contact-us'},
   ];
 
-  const navHtml = navLinks
+  const desktopNavHtml = desktopLinks
     .map(
       (link) =>
-        `<a href="${link.href}" style="color:#DDA032;margin-right:16px;text-decoration:none;font-weight:600;">${escapeHtml(link.label)}</a>`
+        `<a href="${link.href}" class="py-1 underline-offset-8 decoration-2 decoration-asher-gold transition-colors duration-150 whitespace-nowrap shrink-0 hover:text-asher-gold hover:underline">${escapeHtml(link.label)}</a>`
     )
     .join('');
 
-  const listHtml = route.highlights
-    .map((item) => `<li style="margin-bottom:8px;">${escapeHtml(item)}</li>`)
+  const srLinksHtml = allNavLinks
+    .map((link) => `<a href="${link.href}">${escapeHtml(link.label)}</a>`)
     .join('');
 
-  return `<div style="min-height:100vh;min-height:100svh;background:#0B192C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;font-family:system-ui,-apple-system,sans-serif;">
-  <img src="/assets/extracted/logo.png" alt="Nile Horizon General Trading PLC" style="width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.45));" />
-  <div style="width:28px;height:28px;border-radius:9999px;border:2.5px solid rgba(221,160,50,0.22);border-top-color:#DDA032;animation:nhSpin 0.8s linear infinite;"></div>
-  <style>@keyframes nhSpin{to{transform:rotate(360deg)}}</style>
-  <div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
-    <header>
-      <a href="/">NILE HORIZON GENERAL TRADING PLC</a>
-      <nav aria-label="Primary navigation">${navHtml}</nav>
-    </header>
-    <main>
-      <h1>${escapeHtml(route.h1)}</h1>
-      <p>${escapeHtml(route.lead)}</p>
-      <ul>${listHtml}</ul>
-    </main>
-    <footer>
-      <nav aria-label="Footer navigation">${navHtml}</nav>
-      <p>Nile Horizon General Trading PLC · New Ambo Rd, Melka Nono Sub City, Bero Woreda, Sheger City, 1000, Ethiopia · contact@nilehorizongeneraltrading.com</p>
-    </footer>
+  const headerHtml = `<header class="fixed top-0 inset-x-0 z-50 transition-all duration-200 border-b bg-[#091c34]/95 backdrop-blur-md border-white/10">
+  <div class="mx-auto max-w-[1220px] px-5 sm:px-8 flex items-center justify-between gap-4 sm:gap-6 h-[62px] sm:h-[66px]">
+    <a href="/" class="inline-flex items-center gap-3 sm:gap-3.5 text-left whitespace-nowrap shrink-0">
+      <img src="/assets/extracted/logo.png" alt="Nile Horizon logo" class="h-[28px] w-auto sm:h-[32px] object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" />
+      <span class="inline-flex flex-col items-start justify-center leading-none">
+        <span class="font-display text-[15.5px] sm:text-[17px] font-extrabold tracking-[0.04em] text-white leading-none whitespace-nowrap">NILE HORIZON</span>
+        <span class="mt-1 font-display text-[8px] sm:text-[8.5px] font-semibold tracking-[0.16em] sm:tracking-[0.18em] text-asher-gold uppercase leading-none whitespace-nowrap">GENERAL TRADING PLC</span>
+      </span>
+    </a>
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 text-sm font-semibold text-white/92">${desktopNavHtml}</nav>
+    <div class="flex items-center shrink-0">
+      <a href="/contact-us" class="hidden lg:inline-flex items-center justify-center px-5 py-2 text-sm font-bold text-asher-gold border-2 border-asher-gold rounded-md whitespace-nowrap shrink-0">Submit Tender / Inquiry</a>
+      <span aria-hidden="true" class="lg:hidden inline-flex items-center justify-center h-10 w-10 -mr-1.5 rounded-md text-asher-gold">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </span>
+    </div>
   </div>
+</header>`;
+
+  const srFooterHtml = `<footer style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+  <nav aria-label="Footer navigation">${srLinksHtml}</nav>
+  <p>Nile Horizon General Trading PLC · New Ambo Rd, Melka Nono Sub City, Bero Woreda, Sheger City, 1000, Ethiopia · contact@nilehorizongeneraltrading.com</p>
+</footer>`;
+
+  if (route.path === '/') {
+    return `<div class="min-h-screen bg-asher-navy text-white flex flex-col">
+  ${headerHtml}
+  <main class="flex-1 bg-asher-navy text-white">
+    <section class="relative min-h-[100svh] lg:min-h-[max(680px,100svh)] flex items-center overflow-hidden pt-24 pb-12 lg:pt-28 lg:pb-16">
+      <div class="absolute inset-0">
+        <img src="/src/assets/images/hero_industrial_power_1796499143180.jpg" alt="Electrical substation and power infrastructure illuminated at dusk" class="h-full w-full object-cover object-right sm:object-center brightness-110 contrast-105" />
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-[#071f36]/96 via-[#0c3d66]/76 to-[#0c2136]/62"></div>
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-[#061b30]/88 via-[#0c3a62]/54 to-transparent"></div>
+      </div>
+      <div class="relative z-10 mx-auto w-full max-w-[1220px] px-6 sm:px-8">
+        <div class="max-w-[700px]">
+          <h1 class="font-display font-extrabold tracking-tight leading-[1.06] drop-shadow-[0_3px_14px_rgba(4,14,28,0.5)]">
+            <span class="block text-asher-gold text-[clamp(2.2rem,4.8vw,3.85rem)]">Your Vision,</span>
+            <span class="block text-white text-[clamp(2.55rem,5.6vw,4.5rem)] leading-[1.03] mt-0.5">Our Horizon</span>
+          </h1>
+          <p class="mt-3.5 font-display text-sm sm:text-base font-semibold tracking-wide text-asher-gold/95 uppercase drop-shadow-[0_1px_4px_rgba(6,24,44,0.45)]">
+            Engineering, Construction &amp; Electromechanical Contracting.
+          </p>
+          <p class="mt-2.5 text-[1rem] sm:text-lg text-white/92 leading-[1.5] max-w-[44ch] font-light drop-shadow-[0_1px_6px_rgba(6,24,44,0.35)]">
+            Building durable structures and reliable electromechanical systems—delivered safely and on schedule.
+          </p>
+          <div class="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:items-center gap-3 max-w-[290px] sm:max-w-none">
+            <a href="/contact-us" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[14.5px] font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors shadow-[0_10px_24px_rgba(3,12,24,0.35)] whitespace-nowrap">
+              <span>Request a Tender / Proposal</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+            <div class="flex items-center gap-2.5 w-full sm:w-auto">
+              <a href="mailto:contact@nilehorizongeneraltrading.com" class="flex-1 sm:flex-none h-[48px] inline-flex items-center justify-center px-6 text-[14.5px] font-medium text-white border border-white/45 bg-asher-navy/30 rounded-md backdrop-blur-[2px]">
+                Email Us
+              </a>
+              <a href="tel:+251913421883" aria-label="Call Nile Horizon Corporate Office" class="h-[48px] w-[48px] shrink-0 rounded-md border border-white/45 bg-asher-navy/30 text-asher-gold inline-flex items-center justify-center backdrop-blur-[2px]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div aria-label="Company credentials" class="mt-6 pt-3.5 border-t border-white/18 inline-flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono uppercase tracking-[0.12em] text-white/85 select-none">
+            <span class="inline-flex items-center gap-2">GRADE 5 · EPC</span>
+            <span aria-hidden="true" class="h-3 w-px bg-white/30"></span>
+            <span class="inline-flex items-center gap-2">Safety First</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  ${srFooterHtml}
+</div>`;
+  }
+
+  return `<div class="min-h-screen bg-asher-navy text-white flex flex-col">
+  ${headerHtml}
+  <main class="flex-1 bg-asher-navy text-white">
+    <section class="relative min-h-[100svh] flex items-center overflow-hidden pt-[100px] pb-11 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16 bg-asher-navy text-white">
+      <div class="absolute inset-0">
+        <img src="/src/assets/images/hero_industrial_power_1796499143180.jpg" alt="${escapeHtml(route.label)}" class="h-full w-full object-cover object-center" />
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-[#0e5a8d]/88 via-[#1f6da3]/62 to-asher-navy"></div>
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-[#0e4e7c]/85 via-[#155b8d]/45 to-transparent"></div>
+      </div>
+      <div class="relative z-10 mx-auto w-full max-w-[1220px] px-5 sm:px-8">
+        <a href="/" class="mb-5 inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-asher-gold hover:text-white transition-colors">
+          <span>Back to Home</span>
+        </a>
+        <div class="max-w-3xl">
+          <p class="inline-flex items-center gap-2 font-display text-xs sm:text-sm font-bold tracking-widest text-asher-gold uppercase mb-2.5">${escapeHtml(route.label)}</p>
+          <h1 class="font-display font-extrabold tracking-tight text-[clamp(1.78rem,6.4vw,3.45rem)] leading-[1.08] text-balance break-words text-white">${escapeHtml(route.h1)}</h1>
+          <div class="mt-4 h-[3px] w-24 bg-asher-gold" aria-hidden="true"></div>
+          <p class="mt-5 text-base sm:text-lg text-white/92 leading-relaxed max-w-[60ch]">${escapeHtml(route.lead)}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  ${srFooterHtml}
 </div>`;
 }
 
@@ -257,6 +343,11 @@ function buildRouteHtml(baseHtml: string, route: SeoRouteMeta): string {
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
   );
 
+  const preloadTags = [
+    '<link rel="preload" as="image" href="/assets/extracted/logo.png" />',
+    '<link rel="preload" as="image" href="/src/assets/images/hero_industrial_power_1796499143180.jpg" />',
+  ];
+
   if (route.path !== '/') {
     const breadcrumbLd = {
       '@context': 'https://schema.org',
@@ -287,9 +378,12 @@ function buildRouteHtml(baseHtml: string, route: SeoRouteMeta): string {
         ],
       },
     };
-    const ldTag = `    <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>\n  </head>`;
-    html = html.replace('</head>', ldTag);
+    preloadTags.push(
+      `<script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>`
+    );
   }
+
+  html = html.replace('</head>', `    ${preloadTags.join('\n    ')}\n  </head>`);
 
   html = html.replace(
     '<div id="root"></div>',
