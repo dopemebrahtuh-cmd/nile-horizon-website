@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  Camera,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -197,13 +196,13 @@ export function FlagshipCaseStudiesSection({
     <section
       id="case-studies"
       aria-labelledby="case-studies-heading"
-      className="bg-asher-navy border-b border-white/10 py-10 sm:py-14 lg:py-16"
+      className="bg-asher-navy border-b border-white/10 py-8 sm:py-11 lg:py-12"
     >
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.16em] text-asher-gold uppercase mb-2">
-              <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-[0.14em] text-asher-gold uppercase mb-2">
+              <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Executed Portfolio &amp; Work Scopes</span>
             </p>
             <h2
@@ -257,8 +256,7 @@ export function FlagshipCaseStudiesSection({
             })}
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-3 text-[11px] font-mono uppercase tracking-wider text-slate-400 shrink-0">
-            <span className="md:hidden">Swipe cards horizontally</span>
+          <div className="flex items-center justify-end gap-3 text-xs font-mono font-semibold uppercase tracking-wider text-slate-300 shrink-0">
             <span className="text-asher-gold tabular-nums">
               {formatNum(activeIndex + 1)} — {formatNum(visibleItems.length)}
             </span>
@@ -326,23 +324,16 @@ export function FlagshipCaseStudiesSection({
                       <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                       <span>{project.statusLabel}</span>
                     </span>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#091524]/95 via-[#091524]/70 to-transparent px-3 pt-5 pb-2 flex items-center gap-2">
-                      {project.verifiedBadge ? (
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] font-bold tracking-wider uppercase text-emerald-300 truncate">
-                          <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0" aria-hidden="true" />
-                          <span className="truncate">{project.verifiedBadge}</span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-medium tracking-wider uppercase text-slate-300/95 truncate">
-                          <Camera className="h-3 w-3 text-asher-gold/80 shrink-0" aria-hidden="true" />
-                          <span className="truncate">{project.photoProvenance}</span>
-                        </span>
-                      )}
-                    </div>
+                    {project.verifiedBadge && (
+                      <span className="pointer-events-none absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-mono text-[9.5px] font-bold tracking-wider uppercase bg-[#091524]/88 text-emerald-300 border border-emerald-400/40 shadow-md backdrop-blur-sm">
+                        <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0" aria-hidden="true" />
+                        <span>{project.verifiedBadge}</span>
+                      </span>
+                    )}
                   </div>
 
                   <div className="p-5 flex flex-col flex-1">
-                    <div className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-asher-gold uppercase">
+                    <div className="font-mono text-[11px] font-bold tracking-[0.12em] text-asher-gold uppercase">
                       {project.sectorBadge}
                     </div>
                     <h3 className="mt-1 font-display text-lg font-extrabold text-white tracking-tight leading-snug">
@@ -351,34 +342,34 @@ export function FlagshipCaseStudiesSection({
 
                     <div className="mt-3.5 grid grid-cols-2 rounded-md bg-asher-navy-deep/90 border border-white/10 text-left overflow-hidden">
                       <div className="px-2.5 py-2 border-r border-b border-white/10 min-w-0">
-                        <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
+                        <div className="font-mono text-[10px] font-bold tracking-wider uppercase text-slate-300">
                           Location
                         </div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-white leading-snug break-words">
+                        <div className="mt-0.5 text-[11.5px] font-semibold text-white leading-snug break-words">
                           {project.location}
                         </div>
                       </div>
                       <div className="px-2.5 py-2 border-b border-white/10 min-w-0">
-                        <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
+                        <div className="font-mono text-[10px] font-bold tracking-wider uppercase text-slate-300">
                           Capacity / Spec
                         </div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-asher-gold leading-snug break-words">
+                        <div className="mt-0.5 text-[11.5px] font-semibold text-asher-gold leading-snug break-words">
                           {specs.technicalCapacity}
                         </div>
                       </div>
                       <div className="px-2.5 py-2 border-r border-white/10 min-w-0">
-                        <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
+                        <div className="font-mono text-[10px] font-bold tracking-wider uppercase text-slate-300">
                           Delivery Role
                         </div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-slate-100 leading-snug break-words">
+                        <div className="mt-0.5 text-[11.5px] font-semibold text-slate-100 leading-snug break-words">
                           {specs.executionRole}
                         </div>
                       </div>
                       <div className="px-2.5 py-2 min-w-0">
-                        <div className="font-mono text-[9px] font-bold tracking-wider uppercase text-slate-400">
+                        <div className="font-mono text-[10px] font-bold tracking-wider uppercase text-slate-300">
                           Outcome
                         </div>
-                        <div className="mt-0.5 text-[11px] font-semibold text-emerald-300 leading-snug break-words">
+                        <div className="mt-0.5 text-[11.5px] font-semibold text-emerald-300 leading-snug break-words">
                           {specs.completionRecord}
                         </div>
                       </div>
@@ -416,12 +407,15 @@ export function FlagshipCaseStudiesSection({
           })}
         </div>
 
-        <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+        <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-300">
           <span className="inline-flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-asher-gold shrink-0" aria-hidden="true" />
             <span>
               Technical credentials, handover certificates, and client references available upon tender request.
             </span>
+          </span>
+          <span className="text-xs text-slate-300">
+            Representative engineering visuals shown unless noted as verified field photography.
           </span>
         </div>
       </div>

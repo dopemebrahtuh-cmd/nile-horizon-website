@@ -129,7 +129,7 @@ const SEO_ROUTES: SeoRouteMeta[] = [
     primaryCtaLabel: 'VIEW SAFETY CHART',
     secondaryCtaLabel: 'REQUEST PROPOSAL',
     highlights: [
-      'Continuous Zero Lost-Time Injury culture across civil and energized electrical sites',
+      'Continuous Zero Lost-Time Injury culture across civil and energised electrical sites',
       'Aligned with ISO 9001 Quality, ISO 45001 OH&S, and ISO 14001 Environmental standards',
       'TIA-222 & ITU-T engineering quality supervision and formal FAT/SAT commissioning logs',
     ],
@@ -343,7 +343,7 @@ function buildFallbackBody(route: SeoRouteMeta): string {
     return `<div class="min-h-screen bg-asher-navy text-white flex flex-col">
   ${headerHtml}
   <main class="flex-1 bg-asher-navy text-white">
-    <section class="relative min-h-[100svh] lg:min-h-[max(680px,100svh)] flex items-center overflow-hidden pt-24 pb-12 lg:pt-28 lg:pb-16">
+    <section class="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex items-center overflow-hidden pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-28 lg:pb-14">
       <div class="absolute inset-0">
         <img src="/src/assets/images/hero_industrial_power_1796499143180.jpg" alt="Electrical substation and power infrastructure illuminated at dusk" class="h-full w-full object-cover object-right sm:object-center brightness-110 contrast-105" />
         <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-[#071f36]/96 via-[#0c3d66]/76 to-[#0c2136]/62"></div>

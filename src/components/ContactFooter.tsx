@@ -119,6 +119,9 @@ export function ContactFooter({
   const [submitting, setSubmitting] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [showOptionalDetails, setShowOptionalDetails] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 640 : true
+  );
   const [inquiryTypeOpen, setInquiryTypeOpen] = useState(false);
   const [disciplineOpen, setDisciplineOpen] = useState(false);
   const inquiryTypeRef = useRef<HTMLDivElement | null>(null);
@@ -285,7 +288,7 @@ export function ContactFooter({
           <h2 className="font-display text-2xl sm:text-[1.85rem] font-extrabold text-asher-gold tracking-tight leading-[1.15]">
             Request an Engineering Consultation
           </h2>
-          <p className="mt-1.5 font-mono text-[11px] font-semibold tracking-widest text-slate-300/85 uppercase">
+          <p className="mt-1.5 font-mono text-xs font-bold tracking-[0.14em] text-slate-200 uppercase">
             24-HOUR TENDER &amp; PROJECT RESPONSE
           </p>
 
@@ -321,7 +324,7 @@ export function ContactFooter({
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5 sm:space-y-4">
               {/* Hidden spam-protection honeypot field */}
               <input
                 type="text"
@@ -337,7 +340,7 @@ export function ContactFooter({
               <div>
                 <label
                   htmlFor="entityName"
-                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
+                  className="block text-xs sm:text-[13.5px] font-bold text-asher-gold mb-1.5"
                 >
                   Company / Organisation Name *
                 </label>
@@ -366,27 +369,8 @@ export function ContactFooter({
 
               <div>
                 <label
-                  htmlFor="contactName"
-                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
-                >
-                  Your Name &amp; Job Title{' '}
-                  <span className="font-normal text-slate-400">(Optional)</span>
-                </label>
-                <input
-                  id="contactName"
-                  name="contactName"
-                  type="text"
-                  placeholder="e.g., Abebe Kebede — Project Manager"
-                  value={form.contactName}
-                  onChange={(e) => setForm({ ...form, contactName: e.target.value })}
-                  className={`${fieldBoxBase} border-white/18`}
-                />
-              </div>
-
-              <div>
-                <label
                   htmlFor="executiveEmail"
-                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
+                  className="block text-xs sm:text-[13.5px] font-bold text-asher-gold mb-1.5"
                 >
                   Work Email *
                 </label>
@@ -414,147 +398,180 @@ export function ContactFooter({
                 )}
               </div>
 
-              {/* Clean Ethiopian flag +251 country code dropdown + distinct phone input box */}
-              <div>
-                <label
-                  htmlFor="callbackPhone"
-                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
-                >
-                  Phone / WhatsApp{' '}
-                  <span className="font-normal text-slate-400">(Optional)</span>
-                </label>
-                <div className="flex items-stretch rounded-lg bg-[#0d1d33] border border-white/18 focus-within:border-asher-gold focus-within:ring-1 focus-within:ring-asher-gold/40 transition-colors overflow-hidden">
-                  <select
-                    aria-label="Country calling code"
-                    value={form.countryCode}
-                    onChange={(e) => setForm({ ...form, countryCode: e.target.value })}
-                    className="bg-[#122640] text-white text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-3 border-r border-white/15 focus:outline-none cursor-pointer shrink-0 [color-scheme:dark]"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div ref={inquiryTypeRef} className="relative">
+                  <label
+                    id="inquiry-type-label"
+                    htmlFor="inquiry-type-trigger"
+                    className="block text-xs sm:text-[13.5px] font-bold text-asher-gold mb-1.5"
                   >
-                    {COUNTRY_CODES.map((c) => (
-                      <option
-                        key={c.label}
-                        value={c.code}
-                        className="bg-asher-navy-deep text-white"
-                      >
-                        {c.label}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    id="callbackPhone"
-                    name="phone"
-                    type="tel"
-                    inputMode="tel"
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder={
-                      form.countryCode === '+251' ? '9XX XXX XXX' : 'Enter phone number'
-                    }
-                    className="flex-1 min-w-0 bg-transparent px-3.5 py-3 text-sm sm:text-[15px] text-white placeholder:text-slate-400/60 focus:outline-none font-mono"
-                  />
-                </div>
-                {form.countryCode === '+251' && (
-                  <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
-                    9 digits without leading zero (e.g., 911…, 711…, or 11…).
-                  </p>
-                )}
-              </div>
-
-              <div ref={inquiryTypeRef} className="relative">
-                <label
-                  id="inquiry-type-label"
-                  htmlFor="inquiry-type-trigger"
-                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
-                >
-                  Inquiry Classification *
-                </label>
-                <input type="hidden" name="inquiryType" value={form.inquiryType} />
-                <button
-                  id="inquiry-type-trigger"
-                  type="button"
-                  aria-haspopup="listbox"
-                  aria-expanded={inquiryTypeOpen}
-                  aria-labelledby="inquiry-type-label inquiry-type-trigger"
-                  onClick={() => {
-                    setDisciplineOpen(false);
-                    setInquiryTypeOpen((prev) => !prev);
-                  }}
-                  className={`${fieldBoxBase} flex items-center justify-between gap-3 text-left cursor-pointer ${
-                    inquiryTypeOpen
-                      ? 'border-asher-gold ring-1 ring-asher-gold/40'
-                      : 'border-white/18 hover:border-white/30'
-                  }`}
-                >
-                  <span className="truncate">{form.inquiryType}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-asher-gold shrink-0 transition-transform duration-200 ${
-                      inquiryTypeOpen ? 'rotate-180' : ''
+                    Inquiry Classification *
+                  </label>
+                  <input type="hidden" name="inquiryType" value={form.inquiryType} />
+                  <button
+                    id="inquiry-type-trigger"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={inquiryTypeOpen}
+                    aria-labelledby="inquiry-type-label inquiry-type-trigger"
+                    onClick={() => {
+                      setDisciplineOpen(false);
+                      setInquiryTypeOpen((prev) => !prev);
+                    }}
+                    className={`${fieldBoxBase} flex items-center justify-between gap-2 text-left cursor-pointer ${
+                      inquiryTypeOpen
+                        ? 'border-asher-gold ring-1 ring-asher-gold/40'
+                        : 'border-white/18 hover:border-white/30'
                     }`}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                {inquiryTypeOpen && (
-                  <ul
-                    role="listbox"
-                    aria-labelledby="inquiry-type-label"
-                    className="absolute left-0 right-0 z-40 mt-1.5 max-h-64 overflow-y-auto rounded-lg bg-[#0b192c] border border-asher-gold/45 shadow-[0_18px_42px_rgba(3,10,20,0.82)] divide-y divide-white/8 py-1"
                   >
-                    {TENDER_PORTAL_CONTENT.inquiryTypes.map((opt) => {
-                      const isSelected = form.inquiryType === opt;
-                      return (
-                        <li key={opt} role="option" aria-selected={isSelected}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setForm((prev) => ({
-                                ...prev,
-                                inquiryType: opt,
-                                bidDeadline:
-                                  opt === TENDER_PORTAL_CONTENT.inquiryTypes[0]
-                                    ? prev.bidDeadline
-                                    : '',
-                              }));
-                              setInquiryTypeOpen(false);
-                            }}
-                            className={`w-full px-3.5 py-2.5 text-left text-[13.5px] sm:text-sm flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                              isSelected
-                                ? 'bg-asher-gold/15 text-asher-gold font-semibold'
-                                : 'text-slate-100 hover:bg-white/6 hover:text-white'
-                            }`}
-                          >
-                            <span className="leading-snug">{opt}</span>
-                            {isSelected ? (
-                              <Check
-                                className="h-4 w-4 text-asher-gold shrink-0"
-                                strokeWidth={2.5}
-                                aria-hidden="true"
-                              />
-                            ) : (
-                              <span
-                                className="h-3.5 w-3.5 rounded-full border border-white/25 shrink-0"
-                                aria-hidden="true"
-                              />
-                            )}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
+                    <span className="truncate">{form.inquiryType}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-asher-gold shrink-0 transition-transform duration-200 ${
+                        inquiryTypeOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {inquiryTypeOpen && (
+                    <ul
+                      role="listbox"
+                      aria-labelledby="inquiry-type-label"
+                      className="absolute left-0 right-0 z-40 mt-1.5 max-h-64 overflow-y-auto rounded-lg bg-[#0b192c] border border-asher-gold/45 shadow-[0_18px_42px_rgba(3,10,20,0.82)] divide-y divide-white/8 py-1"
+                    >
+                      {TENDER_PORTAL_CONTENT.inquiryTypes.map((opt) => {
+                        const isSelected = form.inquiryType === opt;
+                        return (
+                          <li key={opt} role="option" aria-selected={isSelected}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setForm((prev) => ({
+                                  ...prev,
+                                  inquiryType: opt,
+                                  bidDeadline:
+                                    opt === TENDER_PORTAL_CONTENT.inquiryTypes[0]
+                                      ? prev.bidDeadline
+                                      : '',
+                                }));
+                                setInquiryTypeOpen(false);
+                              }}
+                              className={`w-full px-3.5 py-2.5 text-left text-[13.5px] sm:text-sm flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-asher-gold/15 text-asher-gold font-semibold'
+                                  : 'text-slate-100 hover:bg-white/6 hover:text-white'
+                              }`}
+                            >
+                              <span className="leading-snug">{opt}</span>
+                              {isSelected ? (
+                                <Check
+                                  className="h-4 w-4 text-asher-gold shrink-0"
+                                  strokeWidth={2.5}
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <span
+                                  className="h-3.5 w-3.5 rounded-full border border-white/25 shrink-0"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+
+                <div ref={disciplineRef} className="relative">
+                  <label
+                    id="discipline-label"
+                    htmlFor="discipline-trigger"
+                    className="block text-xs sm:text-[13.5px] font-bold text-asher-gold mb-1.5"
+                  >
+                    Infrastructure Discipline *
+                  </label>
+                  <input type="hidden" name="discipline" value={form.discipline} />
+                  <button
+                    id="discipline-trigger"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={disciplineOpen}
+                    aria-labelledby="discipline-label discipline-trigger"
+                    onClick={() => {
+                      setInquiryTypeOpen(false);
+                      setDisciplineOpen((prev) => !prev);
+                    }}
+                    className={`${fieldBoxBase} flex items-center justify-between gap-2 text-left cursor-pointer ${
+                      disciplineOpen
+                        ? 'border-asher-gold ring-1 ring-asher-gold/40'
+                        : 'border-white/18 hover:border-white/30'
+                    }`}
+                  >
+                    <span className="truncate">{form.discipline}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-asher-gold shrink-0 transition-transform duration-200 ${
+                        disciplineOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {disciplineOpen && (
+                    <ul
+                      role="listbox"
+                      aria-labelledby="discipline-label"
+                      className="absolute left-0 right-0 z-30 mt-1.5 max-h-72 overflow-y-auto rounded-lg bg-[#0b192c] border border-asher-gold/45 shadow-[0_18px_42px_rgba(3,10,20,0.82)] divide-y divide-white/8 py-1"
+                    >
+                      {TENDER_PORTAL_CONTENT.disciplines.map((opt) => {
+                        const isSelected = form.discipline === opt;
+                        return (
+                          <li key={opt} role="option" aria-selected={isSelected}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setForm((prev) => ({ ...prev, discipline: opt }));
+                                setDisciplineOpen(false);
+                              }}
+                              className={`w-full px-3.5 py-2.5 text-left text-[13.5px] sm:text-sm flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-asher-gold/15 text-asher-gold font-semibold'
+                                  : 'text-slate-100 hover:bg-white/6 hover:text-white'
+                              }`}
+                            >
+                              <span className="leading-snug">{opt}</span>
+                              {isSelected ? (
+                                <Check
+                                  className="h-4 w-4 text-asher-gold shrink-0"
+                                  strokeWidth={2.5}
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <span
+                                  className="h-3.5 w-3.5 rounded-full border border-white/25 shrink-0"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
               </div>
 
               {isRfpSelected && (
                 <div>
                   <label
                     htmlFor="bidDeadline"
-                    className="flex items-center justify-between gap-2 text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
+                    className="flex items-center justify-between gap-2 text-xs sm:text-[13.5px] font-bold text-asher-gold mb-1.5"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>Bid Submission Deadline</span>
                     </span>
-                    <span className="text-[11px] font-normal text-slate-400">Optional</span>
+                    <span className="text-xs font-normal text-slate-300">Optional</span>
                   </label>
                   <input
                     id="bidDeadline"
@@ -564,100 +581,23 @@ export function ContactFooter({
                     onChange={(e) => setForm({ ...form, bidDeadline: e.target.value })}
                     className={`${fieldBoxBase} border-white/18 [color-scheme:dark]`}
                   />
-                  <p className="mt-1 text-[11px] text-slate-400">
-                    Helps our Tender &amp; Bid Management Desk prioritize urgent submissions.
+                  <p className="mt-1 text-xs text-slate-300">
+                    Helps our Tender &amp; Bid Management Desk prioritise urgent submissions.
                   </p>
                 </div>
               )}
 
-              <div ref={disciplineRef} className="relative">
-                <label
-                  id="discipline-label"
-                  htmlFor="discipline-trigger"
-                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
-                >
-                  Infrastructure Discipline *
-                </label>
-                <input type="hidden" name="discipline" value={form.discipline} />
-                <button
-                  id="discipline-trigger"
-                  type="button"
-                  aria-haspopup="listbox"
-                  aria-expanded={disciplineOpen}
-                  aria-labelledby="discipline-label discipline-trigger"
-                  onClick={() => {
-                    setInquiryTypeOpen(false);
-                    setDisciplineOpen((prev) => !prev);
-                  }}
-                  className={`${fieldBoxBase} flex items-center justify-between gap-3 text-left cursor-pointer ${
-                    disciplineOpen
-                      ? 'border-asher-gold ring-1 ring-asher-gold/40'
-                      : 'border-white/18 hover:border-white/30'
-                  }`}
-                >
-                  <span className="truncate">{form.discipline}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-asher-gold shrink-0 transition-transform duration-200 ${
-                      disciplineOpen ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                {disciplineOpen && (
-                  <ul
-                    role="listbox"
-                    aria-labelledby="discipline-label"
-                    className="absolute left-0 right-0 z-30 mt-1.5 max-h-72 overflow-y-auto rounded-lg bg-[#0b192c] border border-asher-gold/45 shadow-[0_18px_42px_rgba(3,10,20,0.82)] divide-y divide-white/8 py-1"
-                  >
-                    {TENDER_PORTAL_CONTENT.disciplines.map((opt) => {
-                      const isSelected = form.discipline === opt;
-                      return (
-                        <li key={opt} role="option" aria-selected={isSelected}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setForm((prev) => ({ ...prev, discipline: opt }));
-                              setDisciplineOpen(false);
-                            }}
-                            className={`w-full px-3.5 py-2.5 text-left text-[13.5px] sm:text-sm flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                              isSelected
-                                ? 'bg-asher-gold/15 text-asher-gold font-semibold'
-                                : 'text-slate-100 hover:bg-white/6 hover:text-white'
-                            }`}
-                          >
-                            <span className="leading-snug">{opt}</span>
-                            {isSelected ? (
-                              <Check
-                                className="h-4 w-4 text-asher-gold shrink-0"
-                                strokeWidth={2.5}
-                                aria-hidden="true"
-                              />
-                            ) : (
-                              <span
-                                className="h-3.5 w-3.5 rounded-full border border-white/25 shrink-0"
-                                aria-hidden="true"
-                              />
-                            )}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </div>
-
               <div>
                 <label
                   htmlFor="projectScope"
-                  className="block text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
+                  className="block text-xs sm:text-[13.5px] font-bold text-asher-gold mb-1.5"
                 >
                   Project Scope / Technical Requirements *
                 </label>
                 <textarea
                   id="projectScope"
                   name="message"
-                  rows={5}
+                  rows={4}
                   required
                   placeholder="Share project scope, site location, timeline, or tender documents needed..."
                   value={form.projectScope}
@@ -666,7 +606,7 @@ export function ContactFooter({
                     if (errors.projectScope)
                       setErrors({ ...errors, projectScope: undefined });
                   }}
-                  className={`${fieldBoxBase} min-h-[136px] pb-4 resize-y leading-relaxed ${
+                  className={`${fieldBoxBase} min-h-[108px] sm:min-h-[124px] pb-3 resize-y leading-relaxed ${
                     errors.projectScope ? 'border-rose-400' : 'border-white/18'
                   }`}
                 />
@@ -675,6 +615,93 @@ export function ContactFooter({
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{errors.projectScope}</span>
                   </p>
+                )}
+              </div>
+
+              {/* Compact optional details group (collapsed on mobile by default to cut drop-off) */}
+              <div className="rounded-lg border border-white/12 bg-[#0d1d33]/65">
+                <button
+                  type="button"
+                  aria-expanded={showOptionalDetails}
+                  onClick={() => setShowOptionalDetails((prev) => !prev)}
+                  className="w-full min-h-[42px] px-3.5 py-2.5 flex items-center justify-between gap-2 text-left text-xs sm:text-[13px] font-semibold text-slate-200 hover:text-asher-gold transition-colors cursor-pointer"
+                >
+                  <span>
+                    Contact Name &amp; Phone / WhatsApp{' '}
+                    <span className="font-normal text-slate-300">(Optional)</span>
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-asher-gold shrink-0 transition-transform duration-200 ${
+                      showOptionalDetails ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {showOptionalDetails && (
+                  <div className="px-3.5 pb-3.5 pt-1 space-y-3 border-t border-white/10">
+                    <div>
+                      <label
+                        htmlFor="contactName"
+                        className="block text-xs font-bold text-asher-gold mb-1.5"
+                      >
+                        Your Name &amp; Job Title
+                      </label>
+                      <input
+                        id="contactName"
+                        name="contactName"
+                        type="text"
+                        placeholder="e.g., Abebe Kebede — Project Manager"
+                        value={form.contactName}
+                        onChange={(e) => setForm({ ...form, contactName: e.target.value })}
+                        className={`${fieldBoxBase} border-white/18`}
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="callbackPhone"
+                        className="block text-xs font-bold text-asher-gold mb-1.5"
+                      >
+                        Phone / WhatsApp
+                      </label>
+                      <div className="flex items-stretch rounded-lg bg-[#0d1d33] border border-white/18 focus-within:border-asher-gold focus-within:ring-1 focus-within:ring-asher-gold/40 transition-colors overflow-hidden">
+                        <select
+                          aria-label="Country calling code"
+                          value={form.countryCode}
+                          onChange={(e) => setForm({ ...form, countryCode: e.target.value })}
+                          className="bg-[#122640] text-white text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-2.5 border-r border-white/15 focus:outline-none cursor-pointer shrink-0 [color-scheme:dark]"
+                        >
+                          {COUNTRY_CODES.map((c) => (
+                            <option
+                              key={c.label}
+                              value={c.code}
+                              className="bg-asher-navy-deep text-white"
+                            >
+                              {c.label}
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          id="callbackPhone"
+                          name="phone"
+                          type="tel"
+                          inputMode="tel"
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          placeholder={
+                            form.countryCode === '+251' ? '9XX XXX XXX' : 'Enter phone number'
+                          }
+                          className="flex-1 min-w-0 bg-transparent px-3.5 py-2.5 text-sm sm:text-[15px] text-white placeholder:text-slate-400/65 focus:outline-none font-mono"
+                        />
+                      </div>
+                      {form.countryCode === '+251' && (
+                        <p className="mt-1 text-xs text-slate-300 leading-snug">
+                          9 digits without leading zero (e.g., 911…, 711…, or 11…).
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 )}
               </div>
 
@@ -743,23 +770,23 @@ export function ContactFooter({
         {/* Unified Contact & Corporate Headquarters Card */}
         <div id="contact" className="mt-10 scroll-mt-24 text-center">
           <div className="bg-asher-card/75 border border-white/12 rounded-2xl px-4 sm:px-7 py-6 shadow-[0_18px_40px_rgba(3,10,20,0.4)]">
-            <p className="font-mono text-[10.5px] font-semibold tracking-[0.16em] text-asher-gold uppercase">
+            <p className="font-mono text-xs font-bold tracking-[0.14em] text-asher-gold uppercase">
               DIRECT DEPARTMENT DESKS
             </p>
-            <div className="mt-3.5 grid grid-cols-1 gap-2.5 text-left">
+            <div className="mt-4 grid grid-cols-1 gap-3 text-left">
               {COMPANY_INFO.phones.map((item) => (
                 <div
                   key={item.href}
-                  className="flex flex-col gap-1.5 px-3.5 sm:px-4 py-3 rounded-lg bg-[#0d1d33]/90 border border-asher-gold/25 hover:border-asher-gold/60 transition-colors"
+                  className="flex flex-col gap-2 px-3.5 sm:px-4 py-3.5 rounded-lg bg-[#0d1d33]/90 border border-asher-gold/25 hover:border-asher-gold/60 transition-colors"
                 >
-                  <span className="text-[10px] font-mono font-bold tracking-[0.14em] text-slate-300 uppercase">
+                  <span className="text-[11px] font-mono font-bold tracking-[0.12em] text-slate-200 uppercase">
                     {item.desk}
                   </span>
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
                     <a
                       href={`mailto:${item.email}`}
                       aria-label={`Email ${item.desk}: ${item.email}`}
-                      className="inline-flex items-center gap-1.5 text-[11px] min-[390px]:text-[12px] sm:text-[13px] font-medium text-asher-gold hover:text-white underline underline-offset-4 decoration-asher-gold/50 whitespace-nowrap transition-colors"
+                      className="min-h-[42px] inline-flex items-center gap-2 px-2.5 py-2 -mx-1 sm:mx-0 rounded-md bg-white/[0.04] hover:bg-asher-gold/12 text-xs sm:text-[13px] font-medium text-asher-gold hover:text-white underline underline-offset-4 decoration-asher-gold/50 whitespace-nowrap transition-colors"
                     >
                       <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{item.email}</span>
@@ -770,7 +797,7 @@ export function ContactFooter({
                     <a
                       href={item.href}
                       aria-label={`Call ${item.desk}: ${item.number}`}
-                      className="inline-flex items-center gap-1.5 font-mono text-[12.5px] sm:text-[13px] font-semibold tabular-nums text-white hover:text-asher-gold whitespace-nowrap shrink-0 transition-colors"
+                      className="min-h-[42px] inline-flex items-center gap-2 px-2.5 py-2 -mx-1 sm:mx-0 rounded-md bg-white/[0.04] hover:bg-asher-gold/12 font-mono text-[13px] font-semibold tabular-nums text-white hover:text-asher-gold whitespace-nowrap shrink-0 transition-colors"
                     >
                       <Phone className="h-3.5 w-3.5 text-asher-gold shrink-0" aria-hidden="true" />
                       <span>{item.number}</span>
@@ -781,15 +808,15 @@ export function ContactFooter({
             </div>
 
             <div className="mt-4 pt-4 border-t border-white/10 space-y-3">
-              <div className="flex flex-col gap-1.5 px-3.5 sm:px-4 py-3 rounded-lg bg-[#0d1d33]/75 border border-white/10 hover:border-asher-gold/55 transition-colors text-left">
-                <span className="text-[10px] font-mono font-bold tracking-[0.14em] text-slate-400 uppercase">
+              <div className="flex flex-col gap-2 px-3.5 sm:px-4 py-3.5 rounded-lg bg-[#0d1d33]/75 border border-white/10 hover:border-asher-gold/55 transition-colors text-left">
+                <span className="text-[11px] font-mono font-bold tracking-[0.12em] text-slate-200 uppercase">
                   {COMPANY_INFO.ceoDeskLabel}
                 </span>
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
                     aria-label={`Email Main Corporate Address: ${COMPANY_INFO.email}`}
-                    className="inline-flex items-center gap-1.5 text-[11px] min-[390px]:text-[12px] sm:text-[13px] font-medium text-asher-gold hover:text-white underline underline-offset-4 decoration-asher-gold/50 whitespace-nowrap transition-colors"
+                    className="min-h-[42px] inline-flex items-center gap-2 px-2.5 py-2 -mx-1 sm:mx-0 rounded-md bg-white/[0.04] hover:bg-asher-gold/12 text-xs sm:text-[13px] font-medium text-asher-gold hover:text-white underline underline-offset-4 decoration-asher-gold/50 whitespace-nowrap transition-colors"
                   >
                     <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{COMPANY_INFO.email}</span>
@@ -800,7 +827,7 @@ export function ContactFooter({
                   <a
                     href={COMPANY_INFO.ceoPhoneHref}
                     aria-label={`Call Corporate Office: ${COMPANY_INFO.ceoPhone}`}
-                    className="inline-flex items-center gap-1.5 font-mono text-[12.5px] sm:text-[13px] font-semibold tabular-nums text-white hover:text-asher-gold whitespace-nowrap shrink-0 transition-colors"
+                    className="min-h-[42px] inline-flex items-center gap-2 px-2.5 py-2 -mx-1 sm:mx-0 rounded-md bg-white/[0.04] hover:bg-asher-gold/12 font-mono text-[13px] font-semibold tabular-nums text-white hover:text-asher-gold whitespace-nowrap shrink-0 transition-colors"
                   >
                     <Phone className="h-3.5 w-3.5 text-asher-gold shrink-0" aria-hidden="true" />
                     <span>{COMPANY_INFO.ceoPhone}</span>
@@ -809,56 +836,56 @@ export function ContactFooter({
               </div>
 
               <div className="pt-1 flex flex-col items-center gap-1">
-                <p className="text-[11.5px] text-slate-300">{COMPANY_INFO.emailSubtext}</p>
-                <p className="text-[11px] font-medium text-asher-gold/90">
+                <p className="text-xs text-slate-200">{COMPANY_INFO.emailSubtext}</p>
+                <p className="text-xs font-medium text-asher-gold">
                   {COMPANY_INFO.emergencySupportNote}
                 </p>
               </div>
             </div>
 
             <div className="mt-5 pt-5 border-t border-white/12 flex flex-col items-center">
-              <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
+              <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-slate-200 uppercase">
                 {COMPANY_INFO.headquartersLabel}
               </p>
               <a
                 href={COMPANY_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-start gap-1.5 text-sm sm:text-[15px] text-white hover:text-asher-gold underline decoration-asher-gold/45 underline-offset-4 font-light leading-relaxed max-w-[34ch] transition-colors"
+                className="mt-2 min-h-[42px] px-2 py-1.5 inline-flex items-start gap-1.5 text-sm sm:text-[15px] text-white hover:text-asher-gold underline decoration-asher-gold/45 underline-offset-4 font-light leading-relaxed max-w-[34ch] transition-colors"
               >
                 <MapPin className="h-4 w-4 text-asher-gold shrink-0 mt-1" aria-hidden="true" />
                 <span>{COMPANY_INFO.headquarters}</span>
               </a>
 
-              <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5">
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={COMPANY_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-asher-gold text-asher-navy-deep hover:bg-asher-gold-light text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-asher-gold text-asher-navy-deep hover:bg-asher-gold-light text-xs sm:text-[13px] font-bold transition-colors shadow-sm"
                 >
-                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>View on Google Maps</span>
-                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
                 <a
                   href={COMPANY_INFO.googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0d1d33] text-asher-gold border border-asher-gold/45 hover:bg-asher-gold/12 text-xs font-bold uppercase tracking-wider transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-[#0d1d33] text-asher-gold border border-asher-gold/55 hover:bg-asher-gold/12 text-xs sm:text-[13px] font-bold transition-colors"
                 >
-                  <Navigation className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Get Directions</span>
                 </a>
                 <a
                   href={COMPANY_INFO.linkedInUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0d1d33] text-asher-gold border border-asher-gold/45 hover:bg-asher-gold/12 text-xs font-bold uppercase tracking-wider transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-[#0d1d33] text-asher-gold border border-asher-gold/55 hover:bg-asher-gold/12 text-xs sm:text-[13px] font-bold transition-colors"
                 >
-                  <LinkedInIcon className="h-3.5 w-3.5 shrink-0" />
+                  <LinkedInIcon className="h-4 w-4 shrink-0" />
                   <span>LinkedIn</span>
-                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
 

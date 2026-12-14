@@ -161,7 +161,7 @@ export function FaqSection({
   return (
     <section
       id="faq"
-      className="bg-asher-navy-deep py-10 sm:py-14 lg:py-16 border-t border-white/8"
+      className="bg-asher-navy-deep py-8 sm:py-11 lg:py-12 border-t border-white/8"
     >
       <div className="mx-auto max-w-[920px] px-5 sm:px-8">
         {showHeading && (

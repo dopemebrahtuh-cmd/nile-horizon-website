@@ -30,7 +30,7 @@ export function HomePage({
   return (
     <div id="top" className="bg-asher-navy text-white">
       {/* 1. ABOVE-THE-FOLD HERO */}
-      <section className="relative min-h-[100svh] lg:min-h-[max(680px,100svh)] flex items-center overflow-hidden pt-24 pb-12 lg:pt-28 lg:pb-16">
+      <section className="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex items-center overflow-hidden pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-28 lg:pb-14">
         <div className="absolute inset-0">
           <ResilientImage
             src={SITE_ASSETS.heroBackdrop}
@@ -97,15 +97,15 @@ export function HomePage({
 
             <div
               aria-label="Company credentials"
-              className="mt-6 pt-3.5 border-t border-white/18 inline-flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono uppercase tracking-[0.12em] text-white/85 select-none"
+              className="mt-6 pt-3.5 border-t border-white/25 inline-flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono font-semibold uppercase tracking-[0.12em] text-white/95 select-none"
             >
               <span className="inline-flex items-center gap-2">
-                <Award className="h-3.5 w-3.5 text-asher-gold shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                <Award className="h-4 w-4 text-asher-gold shrink-0" strokeWidth={2.2} aria-hidden="true" />
                 <span>GRADE 5 · EPC</span>
               </span>{' '}
-              <span aria-hidden="true" className="h-3 w-px bg-white/30" />{' '}
+              <span aria-hidden="true" className="h-3 w-px bg-white/35" />{' '}
               <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-3.5 w-3.5 text-asher-gold shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-asher-gold shrink-0" strokeWidth={2.2} aria-hidden="true" />
                 <span>Safety First</span>
               </span>
             </div>
@@ -117,11 +117,11 @@ export function HomePage({
       <ExpertiseSlider onNavigate={onNavigate} />
 
       {/* 3. SECTORS SERVED + EXECUTIVE QUOTE (TIGHTENED VERTICAL RHYTHM) */}
-      <section className="bg-asher-navy-deep py-8 sm:py-11 lg:py-12">
+      <section className="bg-asher-navy-deep py-6 sm:py-8 lg:py-10">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="rounded-xl bg-asher-card/80 border border-asher-gold/25 px-5 py-3.5 sm:px-7 sm:py-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4">
-              <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-asher-gold uppercase shrink-0">
+              <span className="font-mono text-xs font-bold tracking-[0.14em] text-asher-gold uppercase shrink-0">
                 SECTORS SERVED
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-x-6 gap-y-1.5 text-xs sm:text-[13px] font-semibold text-slate-200">
@@ -140,7 +140,7 @@ export function HomePage({
             </div>
           </div>
 
-          <figure className="mt-7 sm:mt-9 max-w-2xl lg:max-w-3xl mx-auto text-center px-1">
+          <figure className="mt-5 sm:mt-7 max-w-2xl lg:max-w-3xl mx-auto text-center px-1">
             <blockquote className="font-display text-[1.18rem] sm:text-2xl lg:text-[1.8rem] font-extrabold text-asher-gold text-balance leading-[1.3] tracking-tight">
               “{CAPABILITIES_CONTENT.quote}”
             </blockquote>
@@ -148,10 +148,10 @@ export function HomePage({
               <span className="font-display text-sm font-bold tracking-wide text-white">
                 — {CAPABILITIES_CONTENT.quoteAuthor}
               </span>{' '}
-              <span className="font-mono text-[10.5px] sm:text-[11px] tracking-[0.12em] uppercase text-slate-300 leading-snug">
+              <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-[0.1em] uppercase text-slate-200 leading-snug">
                 {CAPABILITIES_CONTENT.quoteRole}
               </span>{' '}
-              <span className="mt-0.5 inline-flex items-center font-mono text-[9.5px] sm:text-[10px] tracking-[0.16em] uppercase text-asher-gold/90 bg-asher-gold/10 border border-asher-gold/25 rounded-sm px-2.5 py-0.5">
+              <span className="mt-0.5 inline-flex items-center font-mono text-[10.5px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-asher-gold bg-asher-gold/12 border border-asher-gold/35 rounded-sm px-2.5 py-0.5">
                 {CAPABILITIES_CONTENT.quoteBadge}
               </span>
             </figcaption>
