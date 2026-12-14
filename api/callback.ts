@@ -103,6 +103,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     typeof rawBody.phone === 'string' ? stripHeaderBreaks(rawBody.phone) : '';
   const inquiryType =
     typeof rawBody.inquiryType === 'string' ? stripHeaderBreaks(rawBody.inquiryType) : '';
+  const bidDeadline =
+    typeof rawBody.bidDeadline === 'string' ? stripHeaderBreaks(rawBody.bidDeadline) : '';
   const discipline =
     typeof rawBody.discipline === 'string' ? stripHeaderBreaks(rawBody.discipline) : '';
   const projectScope =
@@ -124,6 +126,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
   if (inquiryType.length > 150) {
     return res.status(400).json({ ok: false, error: 'Inquiry classification is too long.' });
+  }
+  if (bidDeadline.length > 40) {
+    return res.status(400).json({ ok: false, error: 'Bid submission deadline is invalid.' });
   }
   if (!discipline || discipline.length > 150) {
     return res.status(400).json({ ok: false, error: 'Please select an infrastructure discipline.' });
@@ -211,6 +216,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     `Email: ${executiveEmail}`,
     `Phone: ${phone || 'Not provided'}`,
     ...(inquiryType ? [`Inquiry Classification: ${inquiryType}`] : []),
+    ...(bidDeadline ? [`Bid Submission Deadline: ${bidDeadline}`] : []),
     `Infrastructure Discipline: ${discipline}`,
     '',
     'Project Scope / Technical Requirements:',
@@ -239,6 +245,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           </tr>`
     : '';
 
+  const bidDeadlineRow = bidDeadline
+    ? `<tr>
+            <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Bid Deadline:</td>
+            <td style="padding: 8px 0; color: #b45309; font-weight: bold;">${escapeHtml(bidDeadline)}</td>
+          </tr>`
+    : '';
+
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; color: #112136; max-width: 600px; margin: 0 auto; border: 1px solid #d9e2ec; border-radius: 10px; overflow: hidden;">
       <div style="background: #112136; color: #e3a734; padding: 20px 24px; border-bottom: 3px solid #e3a734;">
@@ -263,6 +276,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
             <td style="padding: 8px 0; color: #0f172a;">${phoneHtml}</td>
           </tr>
           ${inquiryTypeRow}
+          ${bidDeadlineRow}
           <tr>
             <td style="padding: 8px 12px 8px 0; color: #475569; font-weight: bold; vertical-align: top;">Discipline:</td>
             <td style="padding: 8px 0; color: #0f172a;">${escapeHtml(discipline)}</td>

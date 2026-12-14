@@ -545,7 +545,6 @@ export const TENDER_PORTAL_CONTENT = {
     'OEM / Supply Chain Partnership',
   ],
   disciplines: [
-    'Vendor Pre-Qualification / Onboarding',
     'Commercial & Technical Facilities',
     'Site Access, Trenching & Civil Works',
     'Telecom Towers & Passive Infrastructure',

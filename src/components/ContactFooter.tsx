@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, type FormEvent } from 'react';
 import {
   AlertCircle,
   ArrowRight,
+  Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -53,6 +54,7 @@ interface InquiryFormState {
   countryCode: string;
   phone: string;
   inquiryType: string;
+  bidDeadline: string;
   discipline: string;
   projectScope: string;
   website: string;
@@ -108,6 +110,7 @@ export function ContactFooter({
     countryCode: '+251',
     phone: '',
     inquiryType: TENDER_PORTAL_CONTENT.inquiryTypes[0],
+    bidDeadline: '',
     discipline: selectedDiscipline || TENDER_PORTAL_CONTENT.disciplines[0],
     projectScope: '',
     website: '',
@@ -193,6 +196,7 @@ export function ContactFooter({
     setSendError(null);
     if (Object.keys(nextErrors).length > 0) return;
 
+    const isRfpInquiry = form.inquiryType === TENDER_PORTAL_CONTENT.inquiryTypes[0];
     setSubmitting(true);
     try {
       const response = await fetch('/api/callback', {
@@ -204,6 +208,7 @@ export function ContactFooter({
           executiveEmail: form.executiveEmail.trim(),
           phone: fullPhone,
           inquiryType: form.inquiryType,
+          ...(isRfpInquiry && form.bidDeadline ? { bidDeadline: form.bidDeadline } : {}),
           discipline: form.discipline,
           projectScope: form.projectScope.trim(),
           _website: form.website,
@@ -241,6 +246,7 @@ export function ContactFooter({
       countryCode: '+251',
       phone: '',
       inquiryType: TENDER_PORTAL_CONTENT.inquiryTypes[0],
+      bidDeadline: '',
       discipline: TENDER_PORTAL_CONTENT.disciplines[0],
       projectScope: '',
       website: '',
@@ -250,10 +256,16 @@ export function ContactFooter({
     setSubmitted(false);
   };
 
+  const isRfpSelected = form.inquiryType === TENDER_PORTAL_CONTENT.inquiryTypes[0];
+  const bidDeadlineLine =
+    isRfpSelected && form.bidDeadline
+      ? `\nBid Submission Deadline: ${form.bidDeadline}`
+      : '';
+
   const mailtoHref = `mailto:${COMPANY_INFO.tendersEmail}?subject=${encodeURIComponent(
     `${form.inquiryType} (${form.discipline}) — ${form.entityName}`
   )}&body=${encodeURIComponent(
-    `Company / Organisation: ${form.entityName}\nContact Name & Title: ${form.contactName || 'Not provided'}\nEmail: ${form.executiveEmail}\nPhone: ${fullPhone || 'Not provided'}\nInquiry Classification: ${form.inquiryType}\nInfrastructure Discipline: ${form.discipline}\n\nProject Scope / Technical Requirements:\n${form.projectScope}`
+    `Company / Organisation: ${form.entityName}\nContact Name & Title: ${form.contactName || 'Not provided'}\nEmail: ${form.executiveEmail}\nPhone: ${fullPhone || 'Not provided'}\nInquiry Classification: ${form.inquiryType}${bidDeadlineLine}\nInfrastructure Discipline: ${form.discipline}\n\nProject Scope / Technical Requirements:\n${form.projectScope}`
   )}`;
 
   const fieldBoxBase =
@@ -495,7 +507,14 @@ export function ContactFooter({
                           <button
                             type="button"
                             onClick={() => {
-                              setForm((prev) => ({ ...prev, inquiryType: opt }));
+                              setForm((prev) => ({
+                                ...prev,
+                                inquiryType: opt,
+                                bidDeadline:
+                                  opt === TENDER_PORTAL_CONTENT.inquiryTypes[0]
+                                    ? prev.bidDeadline
+                                    : '',
+                              }));
                               setInquiryTypeOpen(false);
                             }}
                             className={`w-full px-3.5 py-2.5 text-left text-[13.5px] sm:text-sm flex items-center justify-between gap-3 transition-colors cursor-pointer ${
@@ -524,6 +543,32 @@ export function ContactFooter({
                   </ul>
                 )}
               </div>
+
+              {isRfpSelected && (
+                <div>
+                  <label
+                    htmlFor="bidDeadline"
+                    className="flex items-center justify-between gap-2 text-xs sm:text-[13.5px] font-semibold text-asher-gold mb-1.5"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>Bid Submission Deadline</span>
+                    </span>
+                    <span className="text-[11px] font-normal text-slate-400">Optional</span>
+                  </label>
+                  <input
+                    id="bidDeadline"
+                    name="bidDeadline"
+                    type="date"
+                    value={form.bidDeadline}
+                    onChange={(e) => setForm({ ...form, bidDeadline: e.target.value })}
+                    className={`${fieldBoxBase} border-white/18 [color-scheme:dark]`}
+                  />
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    Helps our Tender &amp; Bid Management Desk prioritize urgent submissions.
+                  </p>
+                </div>
+              )}
 
               <div ref={disciplineRef} className="relative">
                 <label
