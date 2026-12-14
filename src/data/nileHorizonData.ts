@@ -204,8 +204,8 @@ export const CAPABILITIES_CONTENT = {
     'Nile Horizon partners with telecom operators, commercial enterprises, and public utilities (including EEP and EEU programmes) across Ethiopia as a Grade 5 civil and electromechanical contractor—structured across all 9 engineering disciplines below.',
   quote:
     'Every structure we build and every system we wire is driven by uncompromising safety, technical excellence, and integrity.',
-  quoteAuthor: 'Executive Management',
-  quoteRole: 'Nile Horizon General Trading PLC',
+  quoteAuthor: 'Eng. Leul Mebrahtu',
+  quoteRole: 'General Manager & CEO · Nile Horizon General Trading PLC',
   quoteBadge: 'Quality & Safety Commitment',
   actions: [
     { id: 'build', title: 'Build', subtitle: 'Deliver reliable site & civil infrastructure' },
