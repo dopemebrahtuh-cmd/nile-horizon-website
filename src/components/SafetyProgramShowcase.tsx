@@ -43,7 +43,7 @@ export function SafetyProgramShowcase({
             <span>HSE Governance &amp; Compliance</span>
           </div>
           <p className="mt-1 text-xs font-semibold tracking-wide text-slate-200/90">
-            Aligned with ISO 9001 &amp; ISO 45001 Frameworks
+            Aligned with ISO 9001, ISO 45001 &amp; ISO 14001 Frameworks
           </p>
         </div>
 
@@ -72,9 +72,9 @@ export function SafetyProgramShowcase({
               </h3>
               <ul className="mt-3 space-y-2 text-[13.5px] sm:text-sm text-slate-200/95 leading-snug">
                 {[
-                  'Structured hazard identification and formal Permit-to-Work (PTW) authorisation.',
-                  'Spill containment and hazardous waste disposal aligned with ISO 14001.',
-                  'Mandatory daily Pre-Task Hazard Analysis (PTHA) before mobilisation.',
+                  'Structured risk assessments and formal Permit-to-Work (PTW) governance.',
+                  'Environmental spill containment and compliant waste disposal across active sites.',
+                  'Scheduled field inspections verifying QA/QC hold points and compliance.',
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2">
                     <Check
@@ -100,9 +100,9 @@ export function SafetyProgramShowcase({
               </h3>
               <ul className="mt-3 space-y-2 text-[13.5px] sm:text-sm text-slate-200/95 leading-snug">
                 {[
-                  'Daily site safety briefings with arc-flash and Lockout/Tagout (LOTO) verification.',
-                  'Certified tower-climbing gear, harnesses, and double-lanyard fall arrest checks.',
-                  'Active emergency rescue plans and continuous supervisory oversight on site.',
+                  'Mandatory daily Pre-Task Hazard Analysis (PTHA) before every shift.',
+                  'Strict electrical Lockout/Tagout (LOTO) and working-at-height protection.',
+                  'Active emergency rescue readiness and continuous site supervision.',
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2">
                     <Check

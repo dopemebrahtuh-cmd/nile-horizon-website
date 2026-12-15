@@ -410,7 +410,7 @@ export const GOLDEN_TRIAD_CONTENT = {
       'Disciplined hazard identification, formal Permit-to-Work (PTW) authorisation, site-wide stop-work authority, and environmental spill containment & compliant waste disposal (transformer oils, spent batteries, and site debris aligned with ISO 14001) protect crews and keep infrastructure schedules on track.',
     goalTitle: 'ZERO INJURIES IS ALWAYS THE GOAL',
     goalBody:
-      'Every jobsite undergoes daily pre-task hazard analysis (PTHA), mandatory arc-flash inspections, certified tower climbing gear, double-lanyard fall arrest checks, high-angle harness checks & rescue plans, and lockout/tagout verification before work starts.',
+      'Every jobsite undergoes daily pre-task hazard analysis (PTHA), mandatory arc-flash inspections, certified tower-climbing gear, double-lanyard fall arrest checks, high-angle harness checks & rescue plans, and lockout/tagout verification before work starts.',
   },
   steps: [
     {
@@ -422,7 +422,7 @@ export const GOLDEN_TRIAD_CONTENT = {
       cta: 'VIEW SAFETY PROTOCOL',
       checklist: [
         'Daily Pre-Task Hazard Analysis (PTHA) & toolbox talks logged prior to shift start',
-        'Working at Height & Fall Arrest: certified tower climbing gear, double-lanyard checks, high-angle harnesses & rescue plans',
+        'Working at Height & Fall Arrest: certified tower-climbing gear, double-lanyard checks, high-angle harnesses & rescue plans',
         'Formal Permit-to-Work (PTW), Lockout/Tagout (LOTO) & arc-flash PPE for MV/HV energisation',
         'Environmental spill containment & compliant disposal of transformer oils, batteries, and construction debris (aligned with ISO 14001)',
         'Non-negotiable stop-work authority empowering every worker on active sites',

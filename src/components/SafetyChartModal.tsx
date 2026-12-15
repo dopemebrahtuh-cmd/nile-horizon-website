@@ -61,7 +61,7 @@ export function downloadCapabilitiesBrochure() {
       .join('')}
   </div>
 
-  <h2>HSE Governance &amp; Quality Standards (Aligned with ISO 9001 &amp; ISO 45001)</h2>
+  <h2>HSE Governance &amp; Quality Standards (Aligned with ISO 9001, ISO 45001 &amp; ISO 14001)</h2>
   <p>${GOLDEN_TRIAD_CONTENT.intro}</p>
   <p><strong>${GOLDEN_TRIAD_CONTENT.campaign.goalTitle}</strong> ${GOLDEN_TRIAD_CONTENT.campaign.goalBody}</p>
   <p>${GOLDEN_TRIAD_CONTENT.synthesis.body}</p>
@@ -142,11 +142,11 @@ export function SafetyChartModal({ open, onClose }: SafetyChartModalProps) {
                 key={step.id}
                 className="rounded-lg bg-asher-navy-deep/80 border border-white/10 p-4 space-y-2.5 sm:last:col-span-2"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3">
                   <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-asher-gold">
                     {step.protocolName}
                   </h4>
-                  <span className="font-mono text-[10px] text-slate-400 uppercase">
+                  <span className="font-mono text-[10px] sm:text-[10.5px] font-medium text-slate-300 uppercase shrink-0">
                     {step.standardTag}
                   </span>
                 </div>
@@ -165,27 +165,27 @@ export function SafetyChartModal({ open, onClose }: SafetyChartModalProps) {
             ))}
           </div>
 
-          <p className="text-[11px] font-mono text-slate-400">
+          <p className="text-[11px] font-mono text-slate-300 leading-relaxed">
             Note: Project-specific HSE dossiers, subcontract references, and completion certificates are furnished directly during formal tender pre-qualification.
           </p>
 
-          <p className="mt-6 pt-5 border-t border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed">
-            {GOLDEN_TRIAD_CONTENT.campaign.goalBody}
+          <p className="pt-4 border-t border-white/10 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Download our HSE &amp; Capabilities profile for pre-qualification and tender documentation.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <button
               type="button"
               onClick={downloadCapabilitiesBrochure}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-lg transition-colors cursor-pointer"
+              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-lg transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Safety &amp; Capabilities Brochure</span>
+              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Download Safety Brochure</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 text-sm font-semibold text-asher-gold border border-asher-gold/60 hover:bg-asher-gold/10 rounded-lg transition-colors cursor-pointer"
+              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 text-xs sm:text-sm font-semibold text-asher-gold border border-asher-gold/60 hover:bg-asher-gold/10 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
             >
               Close
             </button>
