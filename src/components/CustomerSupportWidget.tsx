@@ -259,7 +259,7 @@ export function CustomerSupportWidget({
   };
 
   return (
-    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end">
+    <div className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-2.5 sm:bottom-6 sm:right-6 z-30 flex flex-col items-end">
       {open && (
         <section
           aria-label="Customer Support Chat"
@@ -405,21 +405,21 @@ export function CustomerSupportWidget({
         </section>
       )}
 
-      {/* Compact floating launcher — auto-hides smoothly while scrolling or at the contact/footer band */}
+      {/* Compact floating launcher — tucks neatly at corner and auto-hides while scrolling or near footer */}
       <button
         type="button"
         onClick={handleToggle}
         aria-label={open ? 'Close Customer Support chat' : 'Open Customer Support chat'}
-        className={`relative h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep border-2 border-asher-navy-deep ring-1 ring-white/35 shadow-[0_10px_28px_rgba(2,8,18,0.75)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
+        className={`relative h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep border-2 border-asher-navy-deep ring-1 ring-white/30 shadow-[0_8px_22px_rgba(2,8,18,0.65)] inline-flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
           !open && (scrolling || nearFooter)
             ? 'opacity-0 pointer-events-none translate-y-4 scale-90'
-            : 'opacity-95 hover:opacity-100 translate-y-0 scale-100'
+            : 'opacity-85 hover:opacity-100 translate-y-0 scale-100'
         }`}
       >
         {open ? (
-          <X className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.4} aria-hidden="true" />
+          <X className="h-4 w-4 sm:h-4.5 sm:w-4.5" strokeWidth={2.4} aria-hidden="true" />
         ) : (
-          <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 sm:h-4.5 sm:w-4.5" strokeWidth={2.2} aria-hidden="true" />
         )}
       </button>
     </div>

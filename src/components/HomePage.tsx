@@ -61,11 +61,11 @@ export function HomePage({
             </h1>
 
             <p className="mt-3.5 font-display text-sm sm:text-base font-semibold tracking-wide text-asher-gold/95 uppercase drop-shadow-[0_1px_4px_rgba(6,24,44,0.45)]">
-              Engineering, Construction &amp; Electromechanical Contracting.
+              Engineering, Construction &amp; Electromechanical Contracting
             </p>
 
             <p className="mt-2.5 text-[1rem] sm:text-lg text-white/92 leading-[1.5] max-w-[44ch] font-light drop-shadow-[0_1px_6px_rgba(6,24,44,0.35)]">
-              Building durable structures and reliable electromechanical systems—delivered safely and on schedule.
+              Building durable structures and reliable electromechanical systems, delivered safely and on schedule.
             </p>
 
             <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:items-center gap-3 max-w-[290px] sm:max-w-none">

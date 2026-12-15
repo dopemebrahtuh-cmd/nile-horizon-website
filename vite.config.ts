@@ -333,8 +333,8 @@ function buildFallbackBody(route: SeoRouteMeta): string {
   <p>Nile Horizon General Trading PLC · New Ambo Rd, Melka Nono Sub City, Bero Woreda, Sheger City, 1000, Ethiopia · contact@nilehorizongeneraltrading.com</p>
 </footer>`;
 
-  const chatWidgetHtml = `<div aria-hidden="true" class="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end">
-  <span class="relative h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-asher-gold text-asher-navy-deep border-2 border-asher-navy-deep ring-1 ring-white/35 shadow-[0_10px_28px_rgba(2,8,18,0.75)] inline-flex items-center justify-center opacity-95">
+  const chatWidgetHtml = `<div aria-hidden="true" class="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-2.5 sm:bottom-6 sm:right-6 z-30 flex flex-col items-end">
+  <span class="relative h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-asher-gold text-asher-navy-deep border-2 border-asher-navy-deep ring-1 ring-white/30 shadow-[0_8px_22px_rgba(2,8,18,0.65)] inline-flex items-center justify-center opacity-85">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
   </span>
 </div>`;
@@ -356,10 +356,10 @@ function buildFallbackBody(route: SeoRouteMeta): string {
             <span class="block text-white text-[clamp(2.55rem,5.6vw,4.5rem)] leading-[1.03] mt-0.5">Our Horizon</span>
           </h1>
           <p class="mt-3.5 font-display text-sm sm:text-base font-semibold tracking-wide text-asher-gold/95 uppercase drop-shadow-[0_1px_4px_rgba(6,24,44,0.45)]">
-            Engineering, Construction &amp; Electromechanical Contracting.
+            Engineering, Construction &amp; Electromechanical Contracting
           </p>
           <p class="mt-2.5 text-[1rem] sm:text-lg text-white/92 leading-[1.5] max-w-[44ch] font-light drop-shadow-[0_1px_6px_rgba(6,24,44,0.35)]">
-            Building durable structures and reliable electromechanical systems—delivered safely and on schedule.
+            Building durable structures and reliable electromechanical systems, delivered safely and on schedule.
           </p>
           <div class="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:items-center gap-3 max-w-[290px] sm:max-w-none">
             <a href="/contact-us" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[14.5px] font-bold text-asher-navy-deep bg-asher-gold hover:bg-asher-gold-light rounded-md transition-colors shadow-[0_10px_24px_rgba(3,12,24,0.35)] whitespace-nowrap">

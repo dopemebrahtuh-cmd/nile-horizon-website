@@ -142,7 +142,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
           <div
             role="tablist"
             aria-label="Core capability categories"
-            className="grid grid-cols-3 sm:inline-flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto"
+            className="flex items-center gap-1.5 sm:inline-flex sm:gap-2 w-full sm:w-auto"
           >
             {SLIDES.map((slide, index) => {
               const isActive = index === activeIndex;
@@ -156,7 +156,7 @@ export function ExpertiseSlider({ onNavigate }: ExpertiseSliderProps) {
                     setActiveIndex(index);
                     setPaused(true);
                   }}
-                  className={`px-2 sm:px-4 py-2 rounded-md font-display text-[11.5px] sm:text-xs font-bold tracking-normal whitespace-nowrap text-center truncate border transition-colors cursor-pointer ${
+                  className={`flex-auto sm:flex-none px-2 min-[380px]:px-3 sm:px-4 py-2 rounded-md font-display text-[11px] min-[390px]:text-xs font-bold tracking-normal whitespace-nowrap text-center border transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-asher-gold text-asher-navy-deep border-asher-gold shadow-sm'
                       : 'bg-asher-card/85 text-slate-200 border-white/12 hover:border-asher-gold/60 hover:text-asher-gold'
