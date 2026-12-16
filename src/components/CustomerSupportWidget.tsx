@@ -43,19 +43,48 @@ function buildInitialMessage(): ChatMessage {
   };
 }
 
-function generateSupportReply(rawInput: string): {
+const ACTION_CATALOG: Record<string, SupportAction> = {
+  request_quote: { label: 'Request a Quote', type: 'quote', value: 'tenders' },
+  contact_us: { label: 'Contact Us', type: 'navigate', value: 'contact' },
+  view_projects: { label: 'View Projects', type: 'navigate', value: 'projects' },
+  view_capabilities: { label: 'Explore Services', type: 'navigate', value: 'capabilities' },
+  view_safety: { label: 'Safety & Quality', type: 'navigate', value: 'safety' },
+  view_vacancies: { label: 'View Vacancies', type: 'navigate', value: 'vacancy' },
+  call_tender: { label: 'Call Tender Desk', type: 'tel', value: '+251920343596' },
+  call_ops: { label: 'Call Operations', type: 'tel', value: '+251913800644' },
+  email_corporate: { label: 'Email Us', type: 'mailto', value: COMPANY_INFO.email },
+  email_careers: { label: 'Email Careers', type: 'mailto', value: COMPANY_INFO.careersEmail },
+};
+
+const ETHIOPIC_SCRIPT_RE = /[\u1200-\u137F]/;
+const ROMANISED_AMHARIC_RE =
+  /\b(selam|salam|tena\s*yistilign|tenayistilign|dehna|indet|endiet|ameseginalehu|amesegenalew|betam|waga|sint|ginbata|genbata|sira|silk|adrasha|yichalal|mebrat|hayl|kefiya|birr|tichilalachihu|echilalehu|amharic|amarigna|egna|ante|anchi|erswo|min)\b/i;
+
+function isAmharicOrMix(rawInput: string): boolean {
+  return ETHIOPIC_SCRIPT_RE.test(rawInput) || ROMANISED_AMHARIC_RE.test(rawInput);
+}
+
+const COMPLEX_AI_SIGNAL_RE =
+  /\b(limit|ceiling|maximum|compare|difference|cost|how much|how long|duration|timeline|when|why|remember|addis|sheger|sebeta|400kv|solar|bess|substation|scada|hvac|ev\b|tower|telecom|hv\b|mv\b|crac|ups|generator)\b|\bg\s*\+?\s*\d+\b|storey|story|high[- ]?rise|multi[- ]?storey/;
+
+function tryInstantRuleReply(rawInput: string): {
   text: string;
   actions?: SupportAction[];
-} {
-  const q = rawInput.toLowerCase().trim();
+} | null {
+  if (isAmharicOrMix(rawInput)) {
+    return null;
+  }
 
-  if (/^(hi|hey|hello|selam|salam|good morning|good afternoon|good evening)\b/.test(q)) {
+  const trimmed = rawInput.trim();
+  const q = trimmed.toLowerCase();
+
+  if (/^(hi|hey|hello|good morning|good afternoon|good evening)[!.\s]*$/.test(q)) {
     return {
       text: 'Hello! How can I help with your project today?',
     };
   }
 
-  if (/(thank|thanks|thx|appreciate|bye|goodbye)/.test(q)) {
+  if (/^(thank you|thanks|thx|appreciate it|bye|goodbye)[!.\s]*$/.test(q)) {
     return {
       text: `You're welcome! Feel free to reach out anytime at ${COMPANY_INFO.email} or call +251 913 421 883. We look forward to working with you.`,
     };
@@ -69,9 +98,9 @@ function generateSupportReply(rawInput: string): {
     return {
       text: `If you're looking to speak with a Project Manager about an upcoming build, please use Request a Quote. If you're inquiring about career opportunities, please check our Vacancies page or send your CV to ${COMPANY_INFO.careersEmail}.`,
       actions: [
-        { label: 'View Vacancies', type: 'navigate', value: 'vacancy' },
-        { label: 'Request a Quote', type: 'quote', value: 'tenders' },
-        { label: 'Email Careers', type: 'mailto', value: COMPANY_INFO.careersEmail },
+        ACTION_CATALOG.view_vacancies,
+        ACTION_CATALOG.request_quote,
+        ACTION_CATALOG.email_careers,
       ],
     };
   }
@@ -84,115 +113,10 @@ function generateSupportReply(rawInput: string): {
     return {
       text: 'You can reach our engineering and project management team directly through our Contact page, by phone (+251 91 380 0644 or +251 913 421 883), or by submitting your details via the Request a Quote form so a Project Manager can follow up.',
       actions: [
-        { label: 'Contact Us', type: 'navigate', value: 'contact' },
-        { label: 'Request a Quote', type: 'quote', value: 'tenders' },
-        { label: 'Call Operations', type: 'tel', value: '+251913800644' },
+        ACTION_CATALOG.contact_us,
+        ACTION_CATALOG.request_quote,
+        ACTION_CATALOG.call_ops,
       ],
-    };
-  }
-
-  if (/(quote|price|pricing|cost|estimate|tender|bid|proposal|rfp|rfq|hire|callback)/.test(q)) {
-    return {
-      text: `We prepare fast, tailored proposals for both civil construction and electromechanical tenders. Share your project scope, location, and timeline through our Request an Engineering Consultation form, email ${COMPANY_INFO.tendersEmail}, or call our Tender & Bid Management Desk at +251 92 034 3596.`,
-      actions: [
-        { label: 'Request a Quote', type: 'quote', value: 'tenders' },
-        { label: 'Email Tenders Desk', type: 'mailto', value: COMPANY_INFO.tendersEmail },
-      ],
-    };
-  }
-
-  if (/(phone|call|number|email|mail|contact|reach|desk|whatsapp|telegram)/.test(q)) {
-    return {
-      text: `You can reach our desks directly:\n• Tender & Bid Management Desk: ${COMPANY_INFO.tendersEmail} | +251 92 034 3596\n• Operations Desk: ${COMPANY_INFO.infoEmail} | +251 91 380 0644\n• Projects & Procurement Desk: ${COMPANY_INFO.procurementEmail} | +251 91 900 7225\n• Corporate & General: ${COMPANY_INFO.email} | +251 91 342 1883`,
-      actions: [
-        { label: 'Contact Us', type: 'navigate', value: 'contact' },
-        { label: 'Call Tender Desk', type: 'tel', value: '+251920343596' },
-        { label: 'Send Email', type: 'mailto', value: COMPANY_INFO.email },
-      ],
-    };
-  }
-
-  if (/(location|address|where|office|headquarter|hq|sheger|addis|city|map|direction)/.test(q)) {
-    return {
-      text: `Our corporate headquarters is located at ${COMPANY_INFO.headquarters}. We deliver projects across Addis Ababa, Sheger City, and throughout Ethiopia.`,
-      actions: [{ label: 'Request Consultation', type: 'quote', value: 'tenders' }],
-    };
-  }
-
-  if (/(grade|epc|licen|certif|qualif|register|contractor|turnkey)/.test(q)) {
-    return {
-      text: 'Nile Horizon General Trading PLC operates as a Grade 5 EPC Contractor — handling full turnkey Engineering, Procurement, and Construction for public utilities, commercial developments, and industrial clients across Ethiopia.',
-      actions: [
-        { label: 'View Projects', type: 'navigate', value: 'projects' },
-        { label: 'About Us', type: 'navigate', value: 'about' },
-      ],
-    };
-  }
-
-  if (/(safety|iso|hse|quality|injury|standard|incident|vigilant)/.test(q)) {
-    return {
-      text: 'Safety is our core value under the Golden Triad (Safety, Quality & Productivity). Operations are managed in strict alignment with ISO 9001 quality and ISO 45001 occupational health & safety frameworks with daily pre-task hazard analysis (PTHA), Permit-to-Work (PTW) controls, and a zero-LTI site culture.',
-      actions: [{ label: 'Safety & Quality', type: 'navigate', value: 'safety' }],
-    };
-  }
-
-  if (/\bg\s*\+?\s*\d+\b|storey|story|high[- ]?rise|multi[- ]?storey|apartment|warehouse|factory|building/.test(q)) {
-    const directPrefix =
-      'Yes — as a licensed Grade 5 EPC & Building Contractor, Nile Horizon delivers multi-storey commercial, institutional, and industrial building projects from foundation and structural steelwork through full MEP and finishing.';
-    return {
-      text: `${directPrefix}\n\nOur Construction & Building capabilities include:\n• Reinforced Concrete & Multi-Storey Buildings\n• Structural Steelwork & Industrial Facilities\n• Site Access, Drainage & Civil Works\n• Integrated Electrical, HVAC & Fire Safety Works\n\nShare your drawings or BOQ with our Tender Desk for a tailored project review.`,
-      actions: [
-        { label: 'Request a Quote', type: 'quote', value: 'tenders' },
-        { label: 'View Construction Projects', type: 'navigate', value: 'projects' },
-      ],
-    };
-  }
-
-  if (
-    /(construction|civil|road|highway|bridge|culvert|steel|concrete|earthwork|asphalt|water|drainage|tower|telecom|mast)/.test(
-      q
-    )
-  ) {
-    const prefix = /\b(can you|do you|could you|will you|are you)\b/.test(q)
-      ? 'Yes — within our Grade 5 EPC scope, our Construction Works division delivers:\n'
-      : 'Our Construction Works division covers:\n';
-    return {
-      text: `${prefix}• Building & Commercial Construction\n• Road & Highway Construction\n• Bridge & Culvert Structures\n• Structural Steelwork & Industrial\n• Water, Drainage & Civil Works\n• Telecom Towers & Masts`,
-      actions: [
-        { label: 'View Construction Projects', type: 'navigate', value: 'projects' },
-        { label: 'Request a Quote', type: 'quote', value: 'tenders' },
-      ],
-    };
-  }
-
-  if (
-    /(electro|mechanical|em\b|power|electric|hv\b|mv\b|lv\b|high voltage|transmission|distribution|substation|transformer|solar|renewable|wind|street ?light|scada|automation|low[- ]current|hvac|ev\b|charg|switchgear|pole)/.test(
-      q
-    )
-  ) {
-    const prefix = /\b(can you|do you|could you|will you|are you)\b/.test(q)
-      ? 'Yes — within our Grade 5 EPC scope, our Electromechanical Works division delivers:\n'
-      : 'Our Electromechanical Works division covers:\n';
-    return {
-      text: `${prefix}• Grid Connections & HV/MV Lines\n• Substations & Critical Power Systems\n• Telecom Hybrid Solar & BESS\n• SCADA, Switchgear & Site Telemetry\n• Data Centre Cooling & Industrial HVAC\n• DC Fast-Charging & Fleet Energy Hubs`,
-      actions: [
-        { label: 'Explore Capabilities', type: 'navigate', value: 'capabilities' },
-        { label: 'Request a Quote', type: 'quote', value: 'tenders' },
-      ],
-    };
-  }
-
-  if (/(project|portfolio|work|experience|delivered|past|sebeta|400kv|client)/.test(q)) {
-    return {
-      text: 'We deliver projects across all 9 Construction & Electromechanical disciplines — Commercial & Technical Facilities, Site Access & Civil Works, Telecom Towers & Passive Infrastructure, Grid Connections & HV/MV Lines, Substations & Critical Power Systems (including Sebeta 2), SCADA & Telemetry, Telecom Hybrid Solar & BESS, Data Centre Cooling & HVAC, and DC Fast-Charging Hubs.',
-      actions: [{ label: 'View Our Projects', type: 'navigate', value: 'projects' }],
-    };
-  }
-
-  if (/(hour|open|time|24\/7|emergency|dispatch|weekend)/.test(q)) {
-    return {
-      text: 'Our Procurement and Operations desks respond during business hours with a 24-hour target on tender inquiries. Call +251 91 380 0644 for operations or +251 91 900 7225 for procurement.',
-      actions: [{ label: 'Call Operations', type: 'tel', value: '+251913800644' }],
     };
   }
 
@@ -202,59 +126,93 @@ function generateSupportReply(rawInput: string): {
     };
   }
 
-  const introMatch = rawInput
-    .trim()
-    .match(/\b(?:my name is|name's|i am|i'm|this is)\s+([a-zA-Z]{2,20})\b/i);
-  if (introMatch) {
-    const candidate = introMatch[1];
-    const nonNameWords = new Set([
-      'an',
-      'the',
-      'from',
-      'here',
-      'looking',
-      'searching',
-      'inquiring',
-      'enquiring',
-      'asking',
-      'calling',
-      'writing',
-      'trying',
-      'hoping',
-      'planning',
-      'interested',
-      'fine',
-      'good',
-      'great',
-      'okay',
-      'ok',
-      'well',
-      'doing',
-      'working',
-      'building',
-      'based',
-      'located',
-      'new',
-    ]);
-    const formattedName = !nonNameWords.has(candidate.toLowerCase())
-      ? candidate.charAt(0).toUpperCase() + candidate.slice(1).toLowerCase()
-      : null;
+  if (!COMPLEX_AI_SIGNAL_RE.test(q) && q.split(/\s+/).length <= 8) {
+    const introMatch = trimmed.match(/\b(?:my name is|name's|i am|i'm|this is)\s+([a-zA-Z]{2,20})\b/i);
+    if (introMatch) {
+      const candidate = introMatch[1];
+      const nonNameWords = new Set([
+        'an',
+        'the',
+        'from',
+        'here',
+        'looking',
+        'searching',
+        'inquiring',
+        'enquiring',
+        'asking',
+        'calling',
+        'writing',
+        'trying',
+        'hoping',
+        'planning',
+        'interested',
+        'fine',
+        'good',
+        'great',
+        'okay',
+        'ok',
+        'well',
+        'doing',
+        'working',
+        'building',
+        'based',
+        'located',
+        'new',
+      ]);
+      const formattedName = !nonNameWords.has(candidate.toLowerCase())
+        ? candidate.charAt(0).toUpperCase() + candidate.slice(1).toLowerCase()
+        : null;
 
+      return {
+        text: formattedName
+          ? `Nice to meet you, ${formattedName}! How can our engineering and construction team assist you today?`
+          : 'Nice to meet you! How can our engineering and construction team assist you today?',
+      };
+    }
+  }
+
+  // Defer nuanced technical or cost questions to Gemini AI
+  if (COMPLEX_AI_SIGNAL_RE.test(q)) {
+    return null;
+  }
+
+  if (/(quote|proposal|rfp|rfq|tender|bid|boq|callback|consultation)/.test(q)) {
     return {
-      text: formattedName
-        ? `Nice to meet you, ${formattedName}! How can our engineering and construction team assist you today?`
-        : 'Nice to meet you! How can our engineering and construction team assist you today?',
+      text: `We prepare tailored proposals for both civil construction and electromechanical tenders. Share your project scope, location, and timeline through our Request a Quote form, email ${COMPANY_INFO.tendersEmail}, or call our Tender & Bid Management Desk at +251 92 034 3596.`,
+      actions: [
+        ACTION_CATALOG.request_quote,
+        { label: 'Email Tenders Desk', type: 'mailto', value: COMPANY_INFO.tendersEmail },
+        ACTION_CATALOG.call_tender,
+      ],
     };
   }
 
-  return {
-    text: `Thanks for your question! For specific project or technical details, our engineering desk can help you directly at ${COMPANY_INFO.email} or +251 913 421 883 — or send us a message through the Request an Engineering Consultation form.`,
-    actions: [
-      { label: 'Request Consultation', type: 'quote', value: 'tenders' },
-      { label: 'Email Us', type: 'mailto', value: COMPANY_INFO.email },
-      { label: 'Call Desk', type: 'tel', value: '+251913421883' },
-    ],
-  };
+  if (/(phone|call|number|email|mail|contact|desk|whatsapp|telegram)/.test(q)) {
+    return {
+      text: `You can reach our desks directly:\n• Tender & Bid Management Desk: ${COMPANY_INFO.tendersEmail} | +251 92 034 3596\n• Operations Desk: ${COMPANY_INFO.infoEmail} | +251 91 380 0644\n• Projects & Procurement Desk: ${COMPANY_INFO.procurementEmail} | +251 91 900 7225\n• Corporate & General: ${COMPANY_INFO.email} | +251 91 342 1883`,
+      actions: [
+        ACTION_CATALOG.contact_us,
+        ACTION_CATALOG.call_tender,
+        ACTION_CATALOG.email_corporate,
+      ],
+    };
+  }
+
+  if (/^(where.*(office|located|hq|headquarter)|location|address)\b/.test(q)) {
+    return {
+      text: `Our corporate headquarters is located at ${COMPANY_INFO.headquarters}. We deliver projects across Addis Ababa, Sheger City, and throughout Ethiopia.`,
+      actions: [ACTION_CATALOG.request_quote, ACTION_CATALOG.contact_us],
+    };
+  }
+
+  if (/(office hour|business hour|working hour|open time|opening hour)/.test(q)) {
+    return {
+      text: 'Our Procurement and Operations desks respond during business hours (Mon–Fri 8:30 AM–5:30 PM, Sat 9:00 AM–12:30 PM EAT) with a 24-hour target on tender inquiries. Call +251 91 380 0644 for operations or +251 91 900 7225 for procurement.',
+      actions: [ACTION_CATALOG.call_ops],
+    };
+  }
+
+  return null;
 }
 
 export function CustomerSupportWidget({
@@ -268,6 +226,7 @@ export function CustomerSupportWidget({
   const [typing, setTyping] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [buildInitialMessage()]);
   const endRef = useRef<HTMLDivElement | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     let scrollTimer: number | undefined;
@@ -302,13 +261,19 @@ export function CustomerSupportWidget({
     }
   }, [messages, typing, open]);
 
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort();
+    };
+  }, []);
+
   const handleToggle = () => {
     setOpen((prev) => !prev);
   };
 
-  const sendMessage = (text: string) => {
+  const sendMessage = async (text: string) => {
     const trimmed = text.trim();
-    if (!trimmed) return;
+    if (!trimmed || typing) return;
 
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
@@ -317,32 +282,123 @@ export function CustomerSupportWidget({
       time: getTimeLabel(),
     };
 
+    const priorHistory = messages.slice(-6).map((m) => ({
+      sender: m.sender,
+      text: m.text,
+    }));
+
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
     setTyping(true);
 
-    window.setTimeout(() => {
-      const reply = generateSupportReply(trimmed);
+    const instantReply = tryInstantRuleReply(trimmed);
+    if (instantReply) {
+      window.setTimeout(() => {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `s-${Date.now()}`,
+            sender: 'support',
+            text: instantReply.text,
+            time: getTimeLabel(),
+            actions: instantReply.actions,
+          },
+        ]);
+        setTyping(false);
+      }, 220);
+      return;
+    }
+
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    try {
+      const response = await fetch('/api/support-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: trimmed,
+          history: priorHistory,
+        }),
+        signal: controller.signal,
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        reply?: string;
+        actionKeys?: string[];
+        error?: string;
+      };
+
+      if (!response.ok || !data.ok || !data.reply) {
+        const errorText =
+          data.error ||
+          `Unable to reach our AI support assistant right now. Please contact our desk directly at ${COMPANY_INFO.email} or +251 913 421 883.`;
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `s-${Date.now()}`,
+            sender: 'support',
+            text: errorText,
+            time: getTimeLabel(),
+            actions: [
+              ACTION_CATALOG.request_quote,
+              ACTION_CATALOG.email_corporate,
+              ACTION_CATALOG.call_ops,
+            ],
+          },
+        ]);
+        setTyping(false);
+        return;
+      }
+
+      const mappedActions = Array.isArray(data.actionKeys)
+        ? data.actionKeys
+            .map((key) => ACTION_CATALOG[key])
+            .filter((action): action is SupportAction => Boolean(action))
+        : [];
+
       setMessages((prev) => [
         ...prev,
         {
           id: `s-${Date.now()}`,
           sender: 'support',
-          text: reply.text,
+          text: data.reply!,
           time: getTimeLabel(),
-          actions: reply.actions,
+          actions: mappedActions.length > 0 ? mappedActions : undefined,
         },
       ]);
       setTyping(false);
-    }, 320);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        return;
+      }
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `s-${Date.now()}`,
+          sender: 'support',
+          text: `Connection interrupted while reaching our support assistant. You can try again or reach our desk directly at ${COMPANY_INFO.email} or +251 913 421 883.`,
+          time: getTimeLabel(),
+          actions: [
+            ACTION_CATALOG.request_quote,
+            ACTION_CATALOG.email_corporate,
+            ACTION_CATALOG.call_ops,
+          ],
+        },
+      ]);
+      setTyping(false);
+    }
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    sendMessage(input);
+    void sendMessage(input);
   };
 
   const handleReset = () => {
+    abortControllerRef.current?.abort();
     setMessages([buildInitialMessage()]);
     setTyping(false);
     setInput('');
@@ -489,13 +545,13 @@ export function CustomerSupportWidget({
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Type your question..."
-              aria-label="Type your support question"
+              placeholder="Ask in English or አማርኛ..."
+              aria-label="Type your support question in English or Amharic"
               className="flex-1 min-w-0 bg-asher-card text-xs text-white placeholder:text-slate-400 rounded-md px-2.5 py-2 border border-white/10 focus:outline-none focus:border-asher-gold transition-colors"
             />
             <button
               type="submit"
-              disabled={!input.trim()}
+              disabled={typing || !input.trim()}
               aria-label="Send message"
               className="h-8 w-8 rounded-md bg-asher-gold hover:bg-asher-gold-light text-asher-navy-deep inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shrink-0"
             >
