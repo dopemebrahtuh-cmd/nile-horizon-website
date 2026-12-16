@@ -51,13 +51,43 @@ function generateSupportReply(rawInput: string): {
 
   if (/^(hi|hey|hello|selam|salam|good morning|good afternoon|good evening)\b/.test(q)) {
     return {
-      text: 'Hello! Thank you for contacting Nile Horizon General Trading PLC. You can ask me about our Construction Works, Electromechanical Works, delivered projects, Grade 5 EPC qualifications, quotes, or contact details.',
+      text: 'Hello! How can I help with your project today?',
     };
   }
 
   if (/(thank|thanks|thx|appreciate|bye|goodbye)/.test(q)) {
     return {
       text: `You're welcome! Feel free to reach out anytime at ${COMPANY_INFO.email} or call +251 913 421 883. We look forward to working with you.`,
+    };
+  }
+
+  if (
+    /\b(job|jobs|career|careers|vacancy|vacancies|apply|applying|application|cv|resume|intern|internship|recruit|recruitment|hiring)\b|work (for|with) your team/.test(
+      q
+    )
+  ) {
+    return {
+      text: `If you're looking to speak with a Project Manager about an upcoming build, please use Request a Quote. If you're inquiring about career opportunities, please check our Vacancies page or send your CV to ${COMPANY_INFO.careersEmail}.`,
+      actions: [
+        { label: 'View Vacancies', type: 'navigate', value: 'vacancy' },
+        { label: 'Request a Quote', type: 'quote', value: 'tenders' },
+        { label: 'Email Careers', type: 'mailto', value: COMPANY_INFO.careersEmail },
+      ],
+    };
+  }
+
+  if (
+    /\b(manager|human|agent|representative|person|someone|ceo|general manager|director|project lead)\b|speak (to|with)|talk (to|with)|connect me/.test(
+      q
+    )
+  ) {
+    return {
+      text: 'You can reach our engineering and project management team directly through our Contact page, by phone (+251 91 380 0644 or +251 913 421 883), or by submitting your details via the Request a Quote form so a Project Manager can follow up.',
+      actions: [
+        { label: 'Contact Us', type: 'navigate', value: 'contact' },
+        { label: 'Request a Quote', type: 'quote', value: 'tenders' },
+        { label: 'Call Operations', type: 'tel', value: '+251913800644' },
+      ],
     };
   }
 
@@ -75,6 +105,7 @@ function generateSupportReply(rawInput: string): {
     return {
       text: `You can reach our desks directly:\n• Tender & Bid Management Desk: ${COMPANY_INFO.tendersEmail} | +251 92 034 3596\n• Operations Desk: ${COMPANY_INFO.infoEmail} | +251 91 380 0644\n• Projects & Procurement Desk: ${COMPANY_INFO.procurementEmail} | +251 91 900 7225\n• Corporate & General: ${COMPANY_INFO.email} | +251 91 342 1883`,
       actions: [
+        { label: 'Contact Us', type: 'navigate', value: 'contact' },
         { label: 'Call Tender Desk', type: 'tel', value: '+251920343596' },
         { label: 'Send Email', type: 'mailto', value: COMPANY_INFO.email },
       ],
@@ -105,13 +136,28 @@ function generateSupportReply(rawInput: string): {
     };
   }
 
+  if (/\bg\s*\+?\s*\d+\b|storey|story|high[- ]?rise|multi[- ]?storey|apartment|warehouse|factory|building/.test(q)) {
+    const directPrefix =
+      'Yes — as a licensed Grade 5 EPC & Building Contractor, Nile Horizon delivers multi-storey commercial, institutional, and industrial building projects from foundation and structural steelwork through full MEP and finishing.';
+    return {
+      text: `${directPrefix}\n\nOur Construction & Building capabilities include:\n• Reinforced Concrete & Multi-Storey Buildings\n• Structural Steelwork & Industrial Facilities\n• Site Access, Drainage & Civil Works\n• Integrated Electrical, HVAC & Fire Safety Works\n\nShare your drawings or BOQ with our Tender Desk for a tailored project review.`,
+      actions: [
+        { label: 'Request a Quote', type: 'quote', value: 'tenders' },
+        { label: 'View Construction Projects', type: 'navigate', value: 'projects' },
+      ],
+    };
+  }
+
   if (
-    /(construction|civil|building|road|highway|bridge|culvert|steel|concrete|earthwork|asphalt|water|drainage|tower|telecom|mast)/.test(
+    /(construction|civil|road|highway|bridge|culvert|steel|concrete|earthwork|asphalt|water|drainage|tower|telecom|mast)/.test(
       q
     )
   ) {
+    const prefix = /\b(can you|do you|could you|will you|are you)\b/.test(q)
+      ? 'Yes — within our Grade 5 EPC scope, our Construction Works division delivers:\n'
+      : 'Our Construction Works division covers:\n';
     return {
-      text: 'Our Construction Works division covers:\n• Building & Commercial Construction\n• Road & Highway Construction\n• Bridge & Culvert Structures\n• Structural Steelwork & Industrial\n• Water, Drainage & Civil Works\n• Telecom Towers & Masts',
+      text: `${prefix}• Building & Commercial Construction\n• Road & Highway Construction\n• Bridge & Culvert Structures\n• Structural Steelwork & Industrial\n• Water, Drainage & Civil Works\n• Telecom Towers & Masts`,
       actions: [
         { label: 'View Construction Projects', type: 'navigate', value: 'projects' },
         { label: 'Request a Quote', type: 'quote', value: 'tenders' },
@@ -124,8 +170,11 @@ function generateSupportReply(rawInput: string): {
       q
     )
   ) {
+    const prefix = /\b(can you|do you|could you|will you|are you)\b/.test(q)
+      ? 'Yes — within our Grade 5 EPC scope, our Electromechanical Works division delivers:\n'
+      : 'Our Electromechanical Works division covers:\n';
     return {
-      text: 'Our Electromechanical Works division covers:\n• Grid Connections & HV/MV Lines\n• Substations & Critical Power Systems (incl. Sebeta 2)\n• Telecom Hybrid Solar & BESS\n• SCADA, Switchgear & Site Telemetry\n• Data Centre Cooling & Industrial HVAC\n• DC Fast-Charging & Fleet Energy Hubs',
+      text: `${prefix}• Grid Connections & HV/MV Lines\n• Substations & Critical Power Systems\n• Telecom Hybrid Solar & BESS\n• SCADA, Switchgear & Site Telemetry\n• Data Centre Cooling & Industrial HVAC\n• DC Fast-Charging & Fleet Energy Hubs`,
       actions: [
         { label: 'Explore Capabilities', type: 'navigate', value: 'capabilities' },
         { label: 'Request a Quote', type: 'quote', value: 'tenders' },
@@ -144,6 +193,57 @@ function generateSupportReply(rawInput: string): {
     return {
       text: 'Our Procurement and Operations desks respond during business hours with a 24-hour target on tender inquiries. Call +251 91 380 0644 for operations or +251 91 900 7225 for procurement.',
       actions: [{ label: 'Call Operations', type: 'tel', value: '+251913800644' }],
+    };
+  }
+
+  if (/\bhow are you\b|\bhow('s| is) it going\b/.test(q)) {
+    return {
+      text: 'Doing well, thank you for asking! How can our engineering and construction team assist you today?',
+    };
+  }
+
+  const introMatch = rawInput
+    .trim()
+    .match(/\b(?:my name is|name's|i am|i'm|this is)\s+([a-zA-Z]{2,20})\b/i);
+  if (introMatch) {
+    const candidate = introMatch[1];
+    const nonNameWords = new Set([
+      'an',
+      'the',
+      'from',
+      'here',
+      'looking',
+      'searching',
+      'inquiring',
+      'enquiring',
+      'asking',
+      'calling',
+      'writing',
+      'trying',
+      'hoping',
+      'planning',
+      'interested',
+      'fine',
+      'good',
+      'great',
+      'okay',
+      'ok',
+      'well',
+      'doing',
+      'working',
+      'building',
+      'based',
+      'located',
+      'new',
+    ]);
+    const formattedName = !nonNameWords.has(candidate.toLowerCase())
+      ? candidate.charAt(0).toUpperCase() + candidate.slice(1).toLowerCase()
+      : null;
+
+    return {
+      text: formattedName
+        ? `Nice to meet you, ${formattedName}! How can our engineering and construction team assist you today?`
+        : 'Nice to meet you! How can our engineering and construction team assist you today?',
     };
   }
 
@@ -263,10 +363,10 @@ export function CustomerSupportWidget({
       {open && (
         <section
           aria-label="Customer Support Chat"
-          className="mb-2.5 w-[calc(100vw-3rem)] max-w-[285px] sm:max-w-[305px] max-h-[46svh] flex flex-col rounded-xl overflow-hidden bg-asher-navy-deep border border-asher-gold/40 shadow-[0_18px_42px_rgba(3,10,20,0.72)]"
+          className="mb-3.5 w-[calc(100vw-2.25rem)] max-w-[310px] sm:max-w-[330px] max-h-[54svh] sm:max-h-[58svh] flex flex-col rounded-xl overflow-hidden bg-asher-navy-deep border border-asher-gold/45 shadow-[0_20px_48px_rgba(3,10,20,0.78)]"
         >
           {/* Header */}
-          <header className="flex items-center justify-between gap-2 px-3 py-2 bg-gradient-to-r from-[#d99a2e] to-[#c47f20] text-asher-navy-deep">
+          <header className="shrink-0 flex items-center justify-between gap-2 px-3 py-2 bg-gradient-to-r from-[#d99a2e] to-[#c47f20] text-asher-navy-deep">
             <div className="flex items-center gap-2 min-w-0">
               <img
                 src={SITE_ASSETS.logo}
@@ -304,7 +404,7 @@ export function CustomerSupportWidget({
           </header>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2.5 bg-asher-navy min-h-[120px]">
+          <div className="flex-1 overflow-y-auto px-3.5 pt-4 pb-3.5 scroll-pt-4 space-y-3 bg-asher-navy min-h-[140px]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -383,7 +483,7 @@ export function CustomerSupportWidget({
           {/* Input */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-1.5 p-2 bg-asher-navy-deep border-t border-white/10"
+            className="shrink-0 flex items-center gap-1.5 p-2 bg-asher-navy-deep border-t border-white/10"
           >
             <input
               type="text"
